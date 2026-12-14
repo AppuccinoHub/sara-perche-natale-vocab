@@ -212,6 +212,25 @@ body.minion #app{padding-bottom:84px}
 .vlink{color:var(--gold);font-size:18px;padding:10px 14px}
 @media(max-width:520px){.hud{gap:5px}.chip{padding:0 8px;font-size:17px;gap:3px}.chip b{font-size:21px}.iconbtn{width:46px;height:46px;font-size:21px}.speedbtn{width:46px!important;height:46px}.pb{width:64px;height:64px}.pb.big{width:88px;height:88px}.mb{width:46px;height:46px}.mb.pl-play{width:52px;height:52px}.mini{gap:4px;padding-left:6px;padding-right:6px}}
 
+
+/* ---------- version switch + listen round ---------- */
+.vswitch{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.35);border:3px solid var(--gold);width:min(100%,460px);margin:8px 0 6px}
+.vs{flex:1;min-height:60px;border-radius:999px;font-family:var(--disp);font-size:clamp(19px,4.6vw,26px);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap;transition:transform .08s}
+.vs .vi{font-size:1.15em;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.vs.on{background:var(--gold);color:var(--plum);box-shadow:0 4px 0 #b66a07}
+.vs.on::after{content:"✓";font-family:var(--body);font-size:.8em;margin-left:2px}
+.vs:not(.on):active{transform:scale(.97)}
+.spk.xl{width:104px;height:104px;font-size:48px;margin-top:6px}
+.lcard{min-height:200px;justify-content:center}
+.lhint{font-size:54px;line-height:1}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px;margin-top:16px}
+.ltile{min-height:clamp(96px,16vh,140px);border-radius:22px;background:var(--cream);color:var(--plum);box-shadow:0 6px 0 var(--orange),0 9px 14px rgba(0,0,0,.3);display:grid;place-items:center;border:4px solid transparent;transition:transform .08s}
+.ltile:active{transform:translateY(4px)}
+.ltile .em{font-size:clamp(46px,8vh,72px)}.ltile .em.two{font-size:clamp(34px,6vh,52px)}
+.ltile.yes{background:var(--gold);border-color:var(--teal);box-shadow:0 0 0 5px rgba(31,158,138,.5)}
+.ltile.no{opacity:.35;transform:scale(.94);pointer-events:none;box-shadow:none}
+@media(max-height:830px),(max-width:520px){.lcard{min-height:150px}.spk.xl{width:84px;height:84px;font-size:38px}.lhint{font-size:40px}.ltile{min-height:clamp(84px,12vh,110px)}.vs{min-height:52px}}
+
 @media(max-width:520px){:root{--off:4px}.hud{gap:7px;padding:0 10px 6px}.chip{padding:0 11px;font-size:18px}.speedbtn span{display:none}.speedbtn{padding:0;width:52px;justify-content:center;font-size:24px}#stage{padding:10px 12px 22px}}
 @media(max-height:830px),(max-width:520px){
   #lights{height:52px;margin-bottom:-12px}
@@ -259,7 +278,7 @@ body.minion #app{padding-bottom:84px}
 
 <script>
 /* ============ data ============ */
-const V=[
+const V_N=[
  {id:'luci',it:'luci',en:'lights',e:'🏮'},
  {id:'balcone',it:'il balcone',en:'balcony',e:'🏠🪴'},
  {id:'accende',it:'si accende',en:'lights up',e:'💡'},
@@ -290,7 +309,7 @@ const V=[
  {id:'due',it:'due',en:'two',e:'2️⃣'},
  {id:'natale',it:'Natale',en:'Christmas',e:'🎄'}
 ];
-const N=[ /* Neapolitan corner: nap -> standard Italian -> English */
+const N_N=[ /* Neapolitan corner: nap -> standard Italian -> English */
  {id:'luce',nap:"luce",say:'luce',ita:'luci',en:'lights',e:'🏮'},
  {id:'ncopp',nap:"'ncopp' 'o",say:'ncopp o',ita:'sopra il',en:'on the',e:'🔝'},
  {id:'napule',nap:"Napule",say:'Napule',ita:'Napoli',en:'Naples',e:'🌋'},
@@ -315,7 +334,7 @@ const N=[ /* Neapolitan corner: nap -> standard Italian -> English */
  {id:'jamme',nap:"jamme jà",say:'iamme ià',ita:'dai, andiamo',en:'come on, let’s go',e:'🏃'},
  {id:'ue',nap:"uè",say:'uè',ita:'ehi',en:'hey!',e:'👋'}
 ];
-const L=[ /* lyric lines, one blank each */
+const L_N=[ /* lyric lines, one blank each */
  {pre:'Sarà perché ',a:'Natale',post:'!',en:'Maybe it’s because it’s Christmas!',e:'🎄',d:['stella','cafè']},
  {pre:'fammi più ',a:'vicino',post:'!',en:'Let me get closer!',e:'🤗',d:['Natale','nonno']},
  {pre:'stanotte resta ',a:'qua',post:'!',en:'Tonight, stay here!',e:'🌙',d:['balcone','foto']},
@@ -338,12 +357,66 @@ const L=[ /* lyric lines, one blank each */
  {pre:'e nun se ferma ',a:'cchiù',post:'!',en:'and doesn’t stop anymore!',e:'⏩',d:['Natale','stella']},
  {pre:"Tutte 'nzieme... jamme ",a:'jà',post:'!',en:'All together... let’s go!',e:'👯',d:['uè','bum']}
 ];
-const ROUNDS=[
+let V=V_N,N=N_N,L=L_N;
+const V_C=[ /* Classica: standard Italian only */
+ {id:'luci',it:'luci',en:'lights',e:'🏮'},
+ {id:'balcone',it:'il balcone',en:'balcony',e:'🏠🪴'},
+ {id:'accende',it:'si accende',en:'lights up',e:'💡'},
+ {id:'napoli',it:'Napoli',en:'Naples',e:'🌋'},
+ {id:'amici',it:'gli amici',en:'friends',e:'🧑‍🤝‍🧑'},
+ {id:'sottocasa',it:'sotto casa',en:'outside the house / downstairs',e:'🏠⬇️',short:'downstairs'},
+ {id:'scendi',it:'scendi',en:'come down',e:'🚶⬇️'},
+ {id:'struffoli',it:'gli struffoli',en:'honey-ball Christmas sweets',e:'🍯',short:'honey balls'},
+ {id:'zeppole',it:'le zeppole',en:'fried dough sweets',e:'🍩',short:'fried dough'},
+ {id:'musica',it:'la musica',en:'music',e:'🎵'},
+ {id:'caffe',it:'il caffè',en:'coffee',e:'☕'},
+ {id:'cuore',it:'il cuore',en:'heart',e:'❤️'},
+ {id:'vola',it:'vola',en:'flies',e:'🕊️'},
+ {id:'vicino',it:'vicino',en:'close / near',e:'🤗'},
+ {id:'stanotte',it:'stanotte',en:'tonight',e:'🌙'},
+ {id:'restaqua',it:'resta qua',en:'stay here',e:'📍'},
+ {id:'mani',it:'mani in alto',en:'hands up',e:'🙌'},
+ {id:'giu',it:'giù',en:'down',e:'👇'},
+ {id:'gira',it:'gira',en:'spin / turn',e:'🔄'},
+ {id:'vieni',it:'vieni con me',en:'come with me',e:'👋'},
+ {id:'mamma',it:'la mamma',en:'mom',e:'👩'},
+ {id:'foto',it:'la foto',en:'photo',e:'📸'},
+ {id:'ridete',it:'ridete',en:'laugh! (you all)',e:'😂',short:'laugh!'},
+ {id:'nonno',it:'il nonno',en:'grandpa',e:'👴'},
+ {id:'balla',it:'balla',en:'dances',e:'💃'},
+ {id:'stella',it:'la stella',en:'star',e:'⭐'},
+ {id:'bella',it:'bella',en:'beautiful',e:'😍'},
+ {id:'insieme',it:'tutti insieme',en:'all together',e:'👯'},
+ {id:'due',it:'due',en:'two',e:'2️⃣'},
+ {id:'natale',it:'Natale',en:'Christmas',e:'🎄'}
+];
+const L_C=[ /* Classica lyric lines: standard Italian only (no uè / jà / guagliù / twist / darling / click ...) */
+ {pre:'Luci sul ',a:'balcone',post:' (oh oh!)',en:'Lights on the balcony',e:'🏮',d:['caffè','stella']},
+ {pre:'Napoli si ',a:'accende',post:' (oh oh!)',en:'Naples lights up',e:'💡',d:['ridete','balcone']},
+ {pre:'gli ',a:'amici',post:' sotto casa:',en:'friends outside the house:',e:'🧑‍🤝‍🧑',d:['stella','foto']},
+ {pre:'Struffoli, ',a:'zeppole',post:' (mmm!)',en:'Struffoli, zeppole',e:'🍩',d:['balcone','vicino']},
+ {pre:'musica e ',a:'caffè',post:' (eh!)',en:'music and coffee',e:'☕',d:['scendi','bella']},
+ {pre:'il ',a:'cuore',post:' fa bum bum...',en:'the heart goes boom boom...',e:'❤️',d:['balcone','zeppole']},
+ {pre:'e io lo so ',a:'perché',post:'!',en:'and I know why!',e:'🧠',d:['balcone','caffè']},
+ {pre:'Sarà perché ',a:'Natale',post:'!',en:'Maybe it’s because it’s Christmas!',e:'🎄',d:['stella','caffè']},
+ {pre:'Vola vola si ',a:'va',post:',',en:'Fly, fly, off we go,',e:'🕊️',d:['caffè','stella']},
+ {pre:'fammi più ',a:'vicino',post:'!',en:'Let me get closer!',e:'🤗',d:['Natale','nonno']},
+ {pre:'stanotte resta ',a:'qua',post:'!',en:'Tonight, stay here!',e:'🌙',d:['balcone','foto']},
+ {pre:'Giù, giù, giù, ',a:'Natale',post:' è!',en:'Down, down, down, it’s Christmas!',e:'👇',d:['caffè','stella']},
+ {pre:'Gira, gira, vieni con ',a:'me',post:',',en:'Spin, spin, come with me,',e:'🔄',d:['stella','caffè']},
+ {pre:'Gira, gira, ',a:'vieni',post:' con me,',en:'Spin, spin, come with me,',e:'👋',d:['balcone','musica']},
+ {pre:'Uno, ',a:'due',post:', tre, stella!',en:'One, two, three, star!',e:'2️⃣',d:['Natale','caffè']},
+ {pre:'Uno, due, tre, ',a:'stella',post:'!',en:'One, two, three, star!',e:'⭐',d:['balcone','scendi']},
+ {pre:'Mamma mia, che ',a:'bella',post:'!',en:'Mamma mia, how beautiful!',e:'😍',d:['scendi','gira']}
+];
+const ROUNDS_N=[
  {n:1,ico:'🃏',name:'Carte',en:'Flip cards'},
  {n:2,ico:'🧩',name:'Abbina',en:'Match it'},
  {n:3,ico:'🎭',name:'Napoletano?',en:'Neapolitan or Italian?'},
  {n:4,ico:'🎤',name:'Canta!',en:'Complete the song'}
 ];
+const ROUNDS_C=ROUNDS_N.map((r,i)=>i===2?{n:3,ico:'🎧',name:'Ascolta',en:'Listen & choose'}:r);
+let ROUNDS=ROUNDS_N;
 const PRAISE=[['Perfetto!','Perfect!'],['Bravissimo!','Super!'],['Che bello!','Nice one!'],['Uè, grande!','Hey, great!'],['Fantastico!','Fantastic!'],['Bravo!','Well done!'],['Sì sì sì!','Yes yes yes!']];
 const TRY=[['Quasi! Riprova 💛','Almost! Try again'],['Ci sei quasi! 💛','So close! Try again'],['Niente paura! 💛','No worries! Try again']];
 
@@ -355,7 +428,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seg=(()=>{try{const s=new Intl.Segmenter();return t=>Array.from(s.segment(t)).length}catch(e){return t=>Array.from(t).length>2?2:1}})();
 const emo=(e,cls='')=>'<span class="em '+(seg(e)>1?'two ':'')+cls+'" aria-hidden="true">'+e+'</span>';
-const ST={mini:false,screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,doneRounds:0};
+const ST={ver:'classica',mini:false,screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,doneRounds:0};
 try{ST.best=+localStorage.getItem('spn_best')||0;const s=localStorage.getItem('spn_slow');if(s!==null)ST.slow=s==='1'}catch(e){}
 
 /* ============ speech ============ */
@@ -363,6 +436,7 @@ let VOICE=null;const HAS=('speechSynthesis' in window);
 function pickVoice(){if(!HAS)return;const vs=speechSynthesis.getVoices();
   VOICE=vs.find(v=>/^it[-_]IT/i.test(v.lang)&&/google|natural|premium|enhanced|alice|elsa|federica|luca/i.test(v.name))||vs.find(v=>/^it[-_]IT/i.test(v.lang))||vs.find(v=>/^it/i.test(v.lang))||null}
 if(HAS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+try{const sv=localStorage.getItem('spn_ver');if(sv==='napoli'||sv==='classica')ST.ver=sv}catch(e){}
 let speakBtn=null,cur=null,ducked=false;
 const AUDIO={
  "luci": "a_a7b33e0a8c.mp3",
@@ -489,11 +563,51 @@ const AUDIO={
  "Tutte 'nzieme... jamme jà!": "a_a8b2998c9c.mp3",
  "Tutte 'nzieme... jamme": "a_090d68f2c6.mp3",
  "jà": "a_22c7c06a6c.mp3",
+ "gli amici": "a_57db88c945.mp3",
+ "sotto casa": "a_db565a7523.mp3",
+ "Luci sul balcone": "a_26de299673.mp3",
+ "Luci sul": "a_bea4db81d9.mp3",
+ "caffè": "a_d575593a48.mp3",
+ "Napoli si accende": "a_7ef7099785.mp3",
+ "Napoli si": "a_9babd0c802.mp3",
+ "accende": "a_18638e9749.mp3",
+ "gli amici sotto casa:": "a_3eb315f093.mp3",
+ "gli": "a_7548216b18.mp3",
+ "sotto casa:": "a_5f0d718db8.mp3",
+ "amici": "a_dc1862e1b2.mp3",
+ "Struffoli, zeppole": "a_f6e0e22ba7.mp3",
+ "Struffoli,": "a_e67c1f5cce.mp3",
+ "zeppole": "a_867d6b321c.mp3",
+ "musica e caffè": "a_c0b590d747.mp3",
+ "musica e": "a_aa4530ad28.mp3",
+ "il cuore fa bum bum...": "a_677418ee86.mp3",
+ "il": "a_53c1d6afa3.mp3",
+ "fa bum bum...": "a_f8a56cf03b.mp3",
+ "cuore": "a_b353f6e074.mp3",
+ "e io lo so perché!": "a_7fd91cf275.mp3",
+ "e io lo so": "a_1e510f8002.mp3",
+ "perché": "a_b8b6666054.mp3",
+ "Vola vola si va,": "a_0819b95433.mp3",
+ "Vola vola si": "a_26a4dee8e3.mp3",
+ "va": "a_665a4dc918.mp3",
+ "Giù, giù, giù, Natale è!": "a_84c07820f6.mp3",
+ "Giù, giù, giù,": "a_84714d5119.mp3",
+ "Gira, gira, vieni con me,": "a_892297d4e7.mp3",
+ "Gira, gira, vieni con": "a_a225cf6b0a.mp3",
+ "Gira, gira,": "a_b27014b2ac.mp3",
+ "con me,": "a_68f95206c7.mp3",
+ "vieni": "a_e98606c38a.mp3",
+ "musica": "a_ea425b7fc1.mp3",
+ "Uno, due, tre, stella!": "a_6fb3a227e2.mp3",
+ "Uno, due, tre,": "a_afefbe4d07.mp3",
  "Sarà perché Natale! Vola vola si va": "a_19ef724578.mp3",
  "Sarà perché Natale": "a_2cc6ce4fd2.mp3"
 };
-const CLIPS={"Sarà perché Natale!":[52.61,54.61],"fammi più vicino!":[57.84,59.94],"stanotte resta qua!":[64.89,66.99],"Mane 'ncielo, uè uè uè!":[66.97,68.86],"'o core fa bum bum...":[44.7,46.38],"“Redite, guagliù!”":[83.93,85.21],"Nonno abballa 'o twist":[85.42,87.2],"Uno, doje, tre, stella!":[124.24000000000001,126.25],"Luce 'ncopp' 'o balcone":[24.75,28.21],"Napule s'appiccia":[28.43,30.82],"'e guagliune sotto 'o palazzo:":[31.65,34.02],"“Uè, scinne, darling, jà!”":[33.870000000000005,38.12],"'na tazzulella 'e cafè":[42.730000000000004,45],"e io 'o saccio pecché!":[46.11,49.42],"Abbascio, abbascio, Natale è!":[68.60000000000001,70.61],"Gira, gira, vieni cu me,":[70.49000000000001,72.4],"Merry Christmas, ammore, a te!":[72.34,74.22],"Mammà fa 'a foto":[81.84,84.23],"Mamma mia, che bella!":[126.11,127.82],"e nun se ferma cchiù!":[87.10000000000001,88.79],"Tutte 'nzieme... jamme jà!":[129.72,131.62]};
-const SL=[[5.28,7.45,"Da da da da, da da da da!"],[7.58,13.559999999999999,"Uè! Jamme jà! È Natale!"],[24.8,28.16,"Luce 'ncopp' 'o balcone (oh oh!)"],[28.48,30.77,"Napule s'appiccia (oh oh!)"],[31.7,33.970000000000006,"'e guagliune sotto 'o palazzo:"],[33.92,38.07,"\"Uè, scinne, darling, jà!\""],[39.23,42.03,"Struffoli, zeppole (mmm!)"],[42.78,44.95,"'na tazzulella 'e cafè (eh!)"],[44.75,46.330000000000005,"'o core fa bum bum..."],[46.16,49.370000000000005,"e io 'o saccio pecché!"],[52.66,54.56,"Sarà perché Natale!"],[54.4,55.95,"Vola vola si va,"],[56.13,57.92,"da da da da, da da da da,"],[57.89,59.89,"fammi più vicino!"],[59.95,61.760000000000005,"Sarà perché Natale!"],[61.6,63.21,"Vola vola si va,"],[63.39,65.09,"da da da da, da da da da,"],[64.94,66.94,"stanotte resta qua!"],[67.02,68.81,"Mane 'ncielo, uè uè uè!"],[68.65,70.56,"Abbascio, abbascio, Natale è!"],[70.54,72.35000000000001,"Gira, gira, vieni cu me,"],[72.39,74.17,"Merry Christmas, ammore, a te!"],[81.89,84.18,"Mammà fa 'a foto (click click!)"],[83.98,85.16,"\"Redite, guagliù!\""],[85.47,87.15,"Nonno abballa 'o twist (oh oh!)"],[87.15,88.74000000000001,"e nun se ferma cchiù!"],[89,91.32000000000001,"Struffoli, zeppole (mmm!)"],[92.52,94.68,"'na tazzulella 'e cafè (eh!)"],[94.48,96.01,"'o core fa bum bum..."],[95.83,98.91,"e io 'o saccio pecché!"],[102.34,104.23,"Sarà perché Natale!"],[104.06,105.61,"Vola vola si va,"],[105.81,107.60000000000001,"da da da da, da da da da,"],[107.56,109.56,"fammi più vicino!"],[109.61,111.43,"Sarà perché Natale!"],[111.26,112.83,"Vola vola si va,"],[113.07,114.75,"da da da da, da da da da,"],[114.55,116.60000000000001,"stanotte resta qua!"],[116.65,118.45,"Mane 'ncielo, uè uè uè!"],[118.34,120.17,"Abbascio, abbascio, Natale è!"],[120.21,122.01,"Gira, gira, vieni cu me,"],[122.07,123.85000000000001,"Merry Christmas, ammore, a te!"],[124.29,126.2,"Uno, doje, tre, stella!"],[126.16,127.77,"Mamma mia, che bella!"],[127.9,129.85,"Uno, doje, tre, stella!"],[129.77,131.57,"Tutte 'nzieme... jamme jà!"],[137.52,139.36999999999998,"Sarà perché Natale!"],[139.19,140.82,"Vola vola si va,"],[141,142.81,"da da da da, da da da da,"],[142.75,144.73,"fammi più vicino!"],[144.73,146.57,"Sarà perché Natale!"],[146.38,148,"Vola vola si va,"],[148.2,149.89,"da da da da, da da da da,"],[149.73,151.73,"stanotte resta qua!"],[151.82,153.56,"Mane 'ncielo, uè uè uè!"],[153.45,155.35999999999999,"Abbascio, abbascio, Natale è!"],[155.33,157.11999999999998,"Gira, gira, vieni cu me,"],[157.18,158.97,"Merry Christmas, ammore, a te!"],[162.59,170.57999999999998,"Da da da da, da da da da... NATALE!"]];
+const CLIPS_C={"Luci sul balcone":[13.649999999999999,17.15],"Napoli si accende":[17.24,19.95],"gli amici sotto casa:":[20.95,22.94],"Struffoli, zeppole":[28.52,31.41],"musica e caffè":[30.52,32.230000000000004],"il cuore fa bum bum...":[32.190000000000005,33.89],"e io lo so perché!":[33.620000000000005,35.91],"Sarà perché Natale!":[38.1,40.59],"Vola vola si va,":[40.31,42.01],"fammi più vicino!":[43.78,46],"stanotte resta qua!":[51.09,53.09],"Giù, giù, giù, Natale è!":[55.010000000000005,57.01],"Gira, gira, vieni con me,":[56.870000000000005,58.89],"Uno, due, tre, stella!":[102.71000000000001,104.74],"Mamma mia, che bella!":[104.64,106.59]};
+const CLIPS_N={"Sarà perché Natale!":[52.61,54.61],"fammi più vicino!":[57.84,59.94],"stanotte resta qua!":[64.89,66.99],"Mane 'ncielo, uè uè uè!":[66.97,68.86],"'o core fa bum bum...":[44.7,46.38],"“Redite, guagliù!”":[83.93,85.21],"Nonno abballa 'o twist":[85.42,87.2],"Uno, doje, tre, stella!":[124.24000000000001,126.25],"Luce 'ncopp' 'o balcone":[24.75,28.21],"Napule s'appiccia":[28.43,30.82],"'e guagliune sotto 'o palazzo:":[31.65,34.02],"“Uè, scinne, darling, jà!”":[33.870000000000005,38.12],"'na tazzulella 'e cafè":[42.730000000000004,45],"e io 'o saccio pecché!":[46.11,49.42],"Abbascio, abbascio, Natale è!":[68.60000000000001,70.61],"Gira, gira, vieni cu me,":[70.49000000000001,72.4],"Merry Christmas, ammore, a te!":[72.34,74.22],"Mammà fa 'a foto":[81.84,84.23],"Mamma mia, che bella!":[126.11,127.82],"e nun se ferma cchiù!":[87.10000000000001,88.79],"Tutte 'nzieme... jamme jà!":[129.72,131.62]};
+const SL_C=[[2.83,6.9,"Da da da da, da da da da!"],[8.04,10.04,"Uè! Uè! Natale!"],[13.7,17.1,"Luci sul balcone (oh oh!)"],[17.29,19.9,"Napoli si accende (oh oh!)"],[21,22.89,"gli amici sotto casa:"],[23.07,27.16,"\"Uè, scendi, darling, jà!\""],[28.57,31.36,"Struffoli, zeppole (mmm!)"],[30.57,32.18,"musica e caffè (eh!)"],[32.24,33.84,"il cuore fa bum bum..."],[33.67,35.86,"e io lo so perché!"],[38.15,40.54,"Sarà perché Natale!"],[40.36,41.96,"Vola vola si va,"],[42.08,43.92,"da da da da, da da da da,"],[43.83,45.95,"fammi più vicino!"],[45.75,47.97,"Sarà perché Natale!"],[47.8,49.39,"Vola vola si va,"],[49.45,51.34,"da da da da, da da da da,"],[51.14,53.04,"stanotte resta qua!"],[53.26,55.21,"Mani in alto, uè uè uè!"],[55.06,56.96,"Giù, giù, giù, Natale è!"],[56.92,58.84,"Gira, gira, vieni con me,"],[58.83,61.59,"Merry Christmas, ammore, a te!"],[62.13,64.38,"Mamma fa la foto (click click!)"],[64.19,65.43,"\"Ridete, guagliù!\""],[65.64,67.85,"Nonno balla il twist (oh oh!)"],[67.5,69.09,"e nun se ferma cchiù!"],[69.36,71.43,"Struffoli, zeppole (mmm!)"],[71.32,72.98,"musica e caffè (eh!)"],[73.05,74.62,"il cuore fa bum bum..."],[74.42,76.62,"e io lo so perché!"],[78.94,81.24,"Sarà perché Natale!"],[81.09,82.67,"Vola vola si va,"],[82.8,84.65,"da da da da, da da da da,"],[84.57,86.64,"fammi più vicino!"],[86.46,88.6,"Sarà perché Natale!"],[88.53,90.06,"Vola vola si va,"],[90.16,92,"da da da da, da da da da,"],[91.85,93.75,"stanotte resta qua!"],[93.98,95.84,"Mani in alto, uè uè uè!"],[95.77,97.68,"Giù, giù, giù, Natale è!"],[97.62,99.51,"Gira, gira, vieni con me,"],[99.48,102.24,"Merry Christmas, ammore, a te!"],[102.76,104.69,"Uno, due, tre, stella!"],[104.69,106.54,"Mamma mia, che bella!"],[106.51,108.39,"Uno, due, tre, stella!"],[108.39,110.46,"Tutti insieme... jamme jà!"],[114.07,116.28,"Sarà perché Natale!"],[116.21,117.89,"Vola vola si va,"],[117.84,119.74,"da da da da, da da da da,"],[119.62,121.59,"fammi più vicino!"],[121.51,123.64,"Sarà perché Natale!"],[123.56,125.06,"Vola vola si va,"],[125.2,126.92,"da da da da, da da da da,"],[126.98,128.96,"stanotte resta qua!"],[128.82,131,"Sarà perché Natale!"],[130.92,132.41,"Vola vola si va,"],[132.56,134.02,"da da da da, da da da da,"],[134.34,136.33,"fammi più vicino!"],[136.23,138.36,"Sarà perché Natale!"],[138.28,139.76,"Vola vola si va,"],[139.92,141.63,"da da da da, da da da da,"],[141.61,143.49,"stanotte resta qua!"],[143.71,145.52,"Mani in alto, uè uè uè!"],[145.46,147.33,"Giù, giù, giù, Natale è!"],[147.31,149.21,"Gira, gira, vieni con me,"],[149.16,152.02,"Merry Christmas, ammore, a te!"],[153.26,160.02,"Da da da da, da da da da... NATALE!"]];
+const SL_N=[[5.28,7.45,"Da da da da, da da da da!"],[7.58,13.559999999999999,"Uè! Jamme jà! È Natale!"],[24.8,28.16,"Luce 'ncopp' 'o balcone (oh oh!)"],[28.48,30.77,"Napule s'appiccia (oh oh!)"],[31.7,33.970000000000006,"'e guagliune sotto 'o palazzo:"],[33.92,38.07,"\"Uè, scinne, darling, jà!\""],[39.23,42.03,"Struffoli, zeppole (mmm!)"],[42.78,44.95,"'na tazzulella 'e cafè (eh!)"],[44.75,46.330000000000005,"'o core fa bum bum..."],[46.16,49.370000000000005,"e io 'o saccio pecché!"],[52.66,54.56,"Sarà perché Natale!"],[54.4,55.95,"Vola vola si va,"],[56.13,57.92,"da da da da, da da da da,"],[57.89,59.89,"fammi più vicino!"],[59.95,61.760000000000005,"Sarà perché Natale!"],[61.6,63.21,"Vola vola si va,"],[63.39,65.09,"da da da da, da da da da,"],[64.94,66.94,"stanotte resta qua!"],[67.02,68.81,"Mane 'ncielo, uè uè uè!"],[68.65,70.56,"Abbascio, abbascio, Natale è!"],[70.54,72.35000000000001,"Gira, gira, vieni cu me,"],[72.39,74.17,"Merry Christmas, ammore, a te!"],[81.89,84.18,"Mammà fa 'a foto (click click!)"],[83.98,85.16,"\"Redite, guagliù!\""],[85.47,87.15,"Nonno abballa 'o twist (oh oh!)"],[87.15,88.74000000000001,"e nun se ferma cchiù!"],[89,91.32000000000001,"Struffoli, zeppole (mmm!)"],[92.52,94.68,"'na tazzulella 'e cafè (eh!)"],[94.48,96.01,"'o core fa bum bum..."],[95.83,98.91,"e io 'o saccio pecché!"],[102.34,104.23,"Sarà perché Natale!"],[104.06,105.61,"Vola vola si va,"],[105.81,107.60000000000001,"da da da da, da da da da,"],[107.56,109.56,"fammi più vicino!"],[109.61,111.43,"Sarà perché Natale!"],[111.26,112.83,"Vola vola si va,"],[113.07,114.75,"da da da da, da da da da,"],[114.55,116.60000000000001,"stanotte resta qua!"],[116.65,118.45,"Mane 'ncielo, uè uè uè!"],[118.34,120.17,"Abbascio, abbascio, Natale è!"],[120.21,122.01,"Gira, gira, vieni cu me,"],[122.07,123.85000000000001,"Merry Christmas, ammore, a te!"],[124.29,126.2,"Uno, doje, tre, stella!"],[126.16,127.77,"Mamma mia, che bella!"],[127.9,129.85,"Uno, doje, tre, stella!"],[129.77,131.57,"Tutte 'nzieme... jamme jà!"],[137.52,139.36999999999998,"Sarà perché Natale!"],[139.19,140.82,"Vola vola si va,"],[141,142.81,"da da da da, da da da da,"],[142.75,144.73,"fammi più vicino!"],[144.73,146.57,"Sarà perché Natale!"],[146.38,148,"Vola vola si va,"],[148.2,149.89,"da da da da, da da da da,"],[149.73,151.73,"stanotte resta qua!"],[151.82,153.56,"Mane 'ncielo, uè uè uè!"],[153.45,155.35999999999999,"Abbascio, abbascio, Natale è!"],[155.33,157.11999999999998,"Gira, gira, vieni cu me,"],[157.18,158.97,"Merry Christmas, ammore, a te!"],[162.59,170.57999999999998,"Da da da da, da da da da... NATALE!"]];
+let CLIPS=CLIPS_N,SL=SL_N;
 const norm=t=>t.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
 function btnOn(b,on){if(b)b.classList.toggle('on',on)}
 function speak(text,btn,done){ /* Web Speech: fallback only if an audio file fails */
@@ -544,7 +658,7 @@ function playClip(q,btn){
   stopVoice();
   if(clip){stopClip(true);return}
   songWas=!song.paused;song.pause();
-  const a=new Audio('media/song.mp3');clip=a;clipBtn=btn;btnOn(btn,true);
+  const a=new Audio(SONGSRC[ST.ver]);clip=a;clipBtn=btn;btnOn(btn,true);
   const go=()=>{try{a.currentTime=c[0]}catch(e){}a.play().catch(()=>stopClip(true))};
   a.addEventListener('loadedmetadata',go,{once:true});
   a.addEventListener('timeupdate',()=>{if(a.currentTime>=c[1])stopClip(true)});
@@ -552,7 +666,8 @@ function playClip(q,btn){
   a.load();
 }
 /* ============ song player ============ */
-const song=new Audio('media/song.mp3');song.preload='metadata';
+const SONGSRC={napoli:'media/song.mp3',classica:'media/song_classica.mp3'};
+const song=new Audio(SONGSRC[ST.ver]);song.preload='metadata';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 let seeking=false;
 function lyricNow(t){let i=-1;for(let k=0;k<SL.length;k++){if(SL[k][0]<=t+0.15)i=k;else break}
@@ -581,7 +696,7 @@ if('mediaSession' in navigator){try{
   navigator.mediaSession.setActionHandler('seekbackward',()=>skip(-10));navigator.mediaSession.setActionHandler('seekforward',()=>skip(10));
 }catch(e){}}
 function playerHTML(){return '<section class="retro player" aria-label="La canzone">'+
-  '<div class="ptitle">🎵 La canzone · Napoli Mix</div>'+
+  '<div class="ptitle">🎵 La canzone · '+(ST.ver==='napoli'?'Napoli Mix':'Classica')+'</div>'+
   '<div class="pl-line" aria-live="off">Premi ▶ per cantare!</div>'+
   '<input class="pl-seek" type="range" min="0" max="182" step="0.1" value="0" aria-label="Posizione / Seek">'+
   '<div class="ptimes"><span class="pl-cur">0:00</span><span class="pl-dur">3:02</span></div>'+
@@ -590,7 +705,8 @@ function playerHTML(){return '<section class="retro player" aria-label="La canzo
   '<button class="pb sk" data-act="pfwd" aria-label="Avanti 10 secondi">⏩<small>10 s</small></button></div>'+
   '<button class="ploop pl-loop" data-act="ploop" aria-pressed="false"><span class="ck">🔁</span><span class="lt">Ripeti: no</span></button></section>'}
 /* ============ video ============ */
-function openVideo(){const m=$('#vmodal'),v=$('#vid');if(!v.getAttribute('src'))v.src='media/video.mp4';song.pause();stopVoice();stopClip();m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});$('.vclose').focus()}
+const VIDS={napoli:['media/video.mp4','media/poster.jpg'],classica:['media/video_classica.mp4','media/poster_classica.jpg']};
+function openVideo(){const m=$('#vmodal'),v=$('#vid'),d=VIDS[ST.ver];if(v.dataset.ver!==ST.ver){v.pause();v.dataset.ver=ST.ver;v.src=d[0];v.poster=d[1]}document.querySelector('.vlink').href='video.html?v='+ST.ver;song.pause();stopVoice();stopClip();m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});$('.vclose').focus()}
 function closeVideo(){const m=$('#vmodal'),v=$('#vid');v.pause();m.hidden=true;document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vmodal').hidden)closeVideo()});
 /* warm the audio cache quietly */
@@ -669,15 +785,15 @@ function go(screen,round){
   ST.screen=screen;ST.round=round||0;if(screen!=='start'&&!song.paused)ST.mini=true;hud();showMini();
   if(screen==='start')start();else if(screen==='end')endScreen();
   else if(screen==='done')roundDone();
-  else [null,flipRound,matchRound,napRound,songRound][round]();
+  else [null,flipRound,matchRound,(ST.ver==='classica'?listenRound:napRound),songRound][round]();
   window.scrollTo(0,0);
 }
 function start(){setTimeout(syncPlayers,0);
-  stage.innerHTML='<div class="view">'+
+  stage.innerHTML='<div class="view">'+switchHTML()+
    '<div class="record" aria-hidden="true"><div class="lab">🎄</div></div>'+
    '<h1 class="bigtitle">Sarà perché<span>Natale</span></h1>'+
    '<div class="dada" aria-hidden="true">da da da da!</div>'+
-   '<p class="sub">Il vocabolario del tormentone — Napoli mix<br><small style="font-weight:700;opacity:.8;font-size:.8em">The vocab party for the Christmas hit</small></p>'+
+   '<p class="sub">Il vocabolario del tormentone'+(ST.ver==='napoli'?' — Napoli mix':'')+'<br><small style="font-weight:700;opacity:.8;font-size:.8em">The vocab party for the Christmas hit</small></p>'+
    '<div class="row"><button class="btn" data-act="begin">Cominciamo! 🎶</button><button class="btn red" data-act="video">🎬 Guarda il video</button></div>'+
    playerHTML()+
    '<div class="hook"><button class="spk sm" data-say="Sarà perché Natale! Vola vola si va" aria-label="Ascolta">🔊</button><q>Sarà perché Natale!</q></div>'+
@@ -687,8 +803,9 @@ function start(){setTimeout(syncPlayers,0);
 /* --- 1 flip cards --- */
 let FL=null;
 function flipRound(){
-  const pool=V.map(v=>({it:v.it,say:v.it,en:v.en,e:v.e})).concat(N.map(n=>({it:n.nap,say:n.say,en:n.en,e:n.e,nap:n.ita})));
-  FL={cards:shuffle(V.map(v=>({it:v.it,say:v.it,en:v.en,e:v.e}))).slice(0,5).concat(shuffle(N.filter(n=>n.id!=='ue'||1).map(n=>({it:n.nap,say:n.say,en:n.en,e:n.e,nap:n.ita}))).slice(0,3)),i:0,back:false,seen:new Set()};
+  const std=V.map(v=>({it:v.it,say:v.it,en:v.en,e:v.e}));
+  const cards=ST.ver==='classica'?shuffle(std).slice(0,8):shuffle(std).slice(0,5).concat(shuffle(N.map(n=>({it:n.nap,say:n.say,en:n.en,e:n.e,nap:n.ita}))).slice(0,3));
+  FL={cards:cards,i:0,back:false,seen:new Set()};
   drawFlip();
 }
 function drawFlip(){
@@ -793,15 +910,57 @@ function endScreen(){
    '<div class="row" style="margin-top:6px"><button class="btn red" style="font-size:20px;min-height:54px" data-act="home">Inizio 🏠</button></div></div>';
   rain(3200);burst(innerWidth*.25,innerHeight*.4,80,1.4);burst(innerWidth*.75,innerHeight*.4,80,1.4);
 }
+/* ============ version switch + Classica rounds ============ */
+function setVersion(v,init){
+  ST.ver=v;try{localStorage.setItem('spn_ver',v)}catch(e){}
+  const C=v==='classica';
+  V=C?V_C:V_N;N=C?[]:N_N;L=C?L_C:L_N;CLIPS=C?CLIPS_C:CLIPS_N;SL=C?SL_C:SL_N;ROUNDS=C?ROUNDS_C:ROUNDS_N;
+  document.body.dataset.ver=v;
+  if(init)return;
+  stopVoice();stopClip();song.pause();song.src=SONGSRC[v];song.load();
+  ST.streak=0;ST.stars=0;ST.rstars=0;ST.doneRounds=0;ST.round=0;syncPlayers(0);
+}
+function switchHTML(){return '<div class="vswitch" role="radiogroup" aria-label="Versione / Version">'+
+  [['classica','🎄','Classica'],['napoli','🍕','Napoli Mix']].map(x=>'<button class="vs '+(ST.ver===x[0]?'on':'')+'" role="radio" aria-checked="'+(ST.ver===x[0])+'" data-ver="'+x[0]+'"><span class="vi">'+x[1]+'</span> '+x[2]+'</button>').join('')+'</div>'}
+let LS=null;
+function listenRound(){
+  const pool=shuffle(V).slice(0,6),modes=shuffle(['pic','pic','pic','word','word','word']);
+  LS={qs:pool.map((v,i)=>({v,mode:modes[i]})),i:0};drawListen();
+}
+function drawListen(){
+  const q=LS.qs[LS.i],v=q.v;LS.q=q;LS.ok=false;LS.tried=false;
+  const others=shuffle(V.filter(x=>x.id!==v.id&&x.e!==v.e&&x.it!==v.it)).slice(0,2),opts=shuffle([v].concat(others));
+  const pic=q.mode==='pic';
+  stage.innerHTML='<div class="view"><h2 class="rtitle">Ascolta! 🎧</h2><p class="how">'+(pic?'Listen, then tap the picture.':'Listen, then tap the word.')+'<small>'+(LS.i+1)+' / '+LS.qs.length+'</small></p>'+
+   '<div class="qcard retro lcard"><div id="lcont"><div class="lhint">🎧</div><div class="gloss">Tocca 🔊 · Tap 🔊 to hear the word</div></div>'+
+   '<button class="spk xl" id="lsn" data-say="'+v.it+'" aria-label="Ascolta">🔊</button></div>'+
+   (pic?'<div class="lgrid">'+opts.map(o=>'<button class="ltile" data-lid="'+o.id+'" aria-label="'+o.en+'">'+emo(o.e)+'</button>').join('')+'</div>'
+       :'<div class="choices">'+opts.map(o=>'<div class="choice"><button class="spk sm" data-say="'+o.it+'" aria-label="Ascolta '+o.it+'">🔊</button><button class="opt" data-lid="'+o.id+'">'+o.it+'</button></div>').join('')+'</div>')+
+   '<div class="fbrow"><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div></div>';
+  setTimeout(()=>{if(LS&&LS.q===q&&ST.screen==='round'&&ST.round===3)say(v.it,$('#lsn'))},350);
+}
+function listenTap(btn){
+  if(LS.ok)return;const v=LS.q.v;
+  if(btn.dataset.lid===v.id){
+    LS.ok=true;const first=!LS.tried;btn.classList.add('yes');
+    document.querySelectorAll('[data-lid]').forEach(o=>{if(o!==btn)o.classList.add('no')});
+    $('#lcont').innerHTML=emo(v.e)+'<div class="line">'+v.it+'</div><div class="gloss">'+v.en+'</div>';
+    gotRight(first,btn);fb('good',pick(PRAISE));say(v.it,$('#lsn'));
+    $('#nx').innerHTML='<button class="btn" data-act="lnext">'+(LS.i===LS.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
+  }else{LS.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY));setTimeout(()=>{if(!LS.ok)say(v.it,$('#lsn'))},700)}
+}
 /* ============ events ============ */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='lineSpk'){sayLine(S.q,S.ok,t);return}
+  if(t.dataset.ver){if(t.dataset.ver!==ST.ver){setVersion(t.dataset.ver);hud();start();syncPlayers()}return}
+  if(t.dataset.lid){listenTap(t);return}
   if(t.dataset.say){say(t.dataset.say,t);return}
   if(t.dataset.opt){songTap(t);return}
   if(t.dataset.side){matchTap(t);return}
   if(t.dataset.round){ST.rstars=0;go('round',+t.dataset.round);return}
   switch(t.dataset.act){
+    case'lnext':if(LS.i<LS.qs.length-1){LS.i++;drawListen()}else go('done',3);break;
     case'pplay':togglePlay();break;
     case'pback':skip(-10);break;
     case'pfwd':skip(10);break;
@@ -822,7 +981,7 @@ document.addEventListener('click',async e=>{
     case'again':ST.streak=0;ST.stars=0;ST.rstars=0;ST.doneRounds=0;go('round',1);break;
   }
 });
-lights();hud();start();syncPlayers();
+setVersion(ST.ver,true);lights();hud();start();syncPlayers();
 </script>
 </body>
 </html>

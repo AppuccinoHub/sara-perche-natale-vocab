@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Shrikhand&display=swap" rel="stylesheet">
-<meta property="og:title" content="Sarà perché Natale · Napoli Mix">
-<meta property="og:image" content="media/poster.jpg">
 <style>
 :root{--plum:#2a0b2e;--orange:#e8650f;--red:#d4262f;--gold:#ffc43d;--cream:#fff2d8}
 *{box-sizing:border-box}
@@ -20,16 +18,34 @@ body{min-height:100vh;min-height:100dvh;color:var(--cream);font-family:'Nunito',
  display:flex;flex-direction:column;align-items:center;padding:12px 12px 18px}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% -6%,rgba(255,170,50,.09) 0 6deg,transparent 6deg 12deg)}
 .top{position:relative;width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font-family:'Shrikhand','Georgia',serif;font-weight:400;font-size:clamp(24px,5vw,40px);margin:0;line-height:1.1;text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--orange)}
+h1{font-family:'Shrikhand','Georgia',serif;font-weight:400;font-size:clamp(22px,5vw,38px);margin:0;line-height:1.1;text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--orange)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:999px;background:var(--gold);color:var(--plum);font-family:'Shrikhand','Georgia',serif;font-size:20px;text-decoration:none;box-shadow:0 5px 0 #b66a07;white-space:nowrap}
 .btn:active{transform:translateY(4px)}
+.vswitch{position:relative;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.35);border:3px solid var(--gold);width:min(100%,420px);margin:10px 0 0}
+.vs{flex:1;min-height:56px;border-radius:999px;font-family:'Shrikhand','Georgia',serif;font-size:clamp(18px,4.4vw,24px);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.vs.on{background:var(--gold);color:var(--plum);box-shadow:0 4px 0 #b66a07}
 .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:14px 0}
-video{width:100%;max-width:min(100%,calc((100vh - 150px)*9/16));max-width:min(100%,calc((100dvh - 150px)*9/16));aspect-ratio:9/16;height:auto;background:#000;border-radius:18px;border:4px solid var(--gold);box-shadow:6px 6px 0 var(--red),12px 12px 0 var(--orange),18px 18px 0 var(--gold)}
+video{width:100%;max-width:min(100%,calc((100vh - 220px)*9/16));max-width:min(100%,calc((100dvh - 220px)*9/16));aspect-ratio:9/16;height:auto;background:#000;border-radius:18px;border:4px solid var(--gold);box-shadow:6px 6px 0 var(--red),12px 12px 0 var(--orange),18px 18px 0 var(--gold)}
 @media(max-width:520px){video{box-shadow:4px 4px 0 var(--red),8px 8px 0 var(--orange);margin-right:8px}}
 </style>
 </head>
 <body>
 <div class="top"><h1>Sarà perché Natale</h1><a class="btn" href="./">‹ Attività</a></div>
-<div class="stage"><video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/video.mp4">Il tuo browser non supporta il video. <a href="media/video.mp4">Scarica il video</a></video></div>
+<div class="vswitch" role="radiogroup" aria-label="Versione / Version">
+  <a class="vs" id="vs-classica" role="radio" href="video.html?v=classica">🎄 Classica</a>
+  <a class="vs" id="vs-napoli" role="radio" href="video.html?v=napoli">🍕 Napoli Mix</a>
+</div>
+<div class="stage"><video id="v" controls playsinline preload="metadata">Il tuo browser non supporta il video.</video></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('v');
+  var ver=(q==='napoli')?'napoli':'classica';
+  var D={classica:['media/video_classica.mp4','media/poster_classica.jpg','Sarà perché Natale · Classica'],napoli:['media/video.mp4','media/poster.jpg','Sarà perché Natale · Napoli Mix']};
+  var v=document.getElementById('v');v.poster=D[ver][1];v.src=D[ver][0];document.title=D[ver][2]+' · Video';
+  var on=document.getElementById('vs-'+ver);on.className='vs on';on.setAttribute('aria-checked','true');
+  document.getElementById('vs-'+(ver==='napoli'?'classica':'napoli')).setAttribute('aria-checked','false');
+  try{localStorage.setItem('spn_ver',ver)}catch(e){}
+})();
+</script>
 </body>
 </html>

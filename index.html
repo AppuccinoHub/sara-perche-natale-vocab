@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a0b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <title>Sarà perché Natale · Vocabolario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +84,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 /* ---------- start ---------- */
 .record{width:clamp(130px,26vh,190px);aspect-ratio:1;border-radius:50%;margin:6px 0 0;position:relative;display:grid;place-items:center;
   background:repeating-radial-gradient(circle,#15041a 0 3px,#2a0b2e 3px 6px);border:4px solid #000;
-  box-shadow:0 0 0 5px var(--orange),0 0 0 10px var(--red),0 0 0 15px var(--gold),0 14px 30px rgba(0,0,0,.5);animation:spin 9s linear infinite}
+  box-shadow:0 0 0 5px var(--orange),0 0 0 10px var(--red),0 0 0 15px var(--gold),0 14px 30px rgba(0,0,0,.5);animation:spin 9s linear infinite;animation-play-state:paused}body.playing .record{animation-play-state:running}
 .record::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.1) 75%,transparent 80%)}
 .record .lab{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--orange));display:grid;place-items:center;font-size:clamp(28px,6vh,46px);border:3px solid var(--plum)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -163,6 +164,54 @@ footer{padding:8px 16px 18px;text-align:center;font-size:14px;opacity:.7}
 .streakbanner{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:60;font-family:var(--disp);font-size:clamp(26px,6vw,44px);background:var(--red);color:var(--cream);
   padding:8px 26px;border-radius:999px;border:4px solid var(--gold);box-shadow:0 8px 0 rgba(0,0,0,.3);animation:ban 1.7s ease-out both;pointer-events:none;white-space:nowrap}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-30px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}25%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+
+/* ---------- song player / mini / video ---------- */
+.player{width:100%;max-width:560px;margin:26px 0 8px;padding:16px 18px 18px;text-align:center;--off:5px}
+.ptitle{font-family:var(--disp);font-size:clamp(22px,4.5vw,28px);color:var(--red);line-height:1.1}
+.pl-line{font-family:var(--disp);font-size:clamp(20px,4.4vw,26px);color:var(--plum);min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.2;margin:8px 0 2px;padding:0 4px}
+.pl-seek{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0;cursor:pointer;--p:0%;touch-action:manipulation}
+.pl-seek::-webkit-slider-runnable-track{height:16px;border-radius:99px;border:3px solid var(--plum);box-sizing:border-box;background:linear-gradient(90deg,var(--orange) var(--p),rgba(42,11,46,.18) var(--p))}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:38px;height:38px;border-radius:50%;background:var(--red);border:5px solid var(--cream);box-shadow:0 0 0 3px var(--plum),0 3px 6px rgba(0,0,0,.4);margin-top:-11px;box-sizing:border-box}
+.pl-seek::-moz-range-track{height:10px;border-radius:99px;border:3px solid var(--plum);background:rgba(42,11,46,.18)}
+.pl-seek::-moz-range-progress{height:10px;border-radius:99px;background:var(--orange)}
+.pl-seek::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--red);border:5px solid var(--cream);box-shadow:0 0 0 3px var(--plum)}
+.pl-seek:focus-visible{outline:4px solid var(--gold);outline-offset:2px;border-radius:12px}
+.ptimes{display:flex;justify-content:space-between;font-size:20px;margin:-4px 4px 6px;font-variant-numeric:tabular-nums}
+.pctl{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,30px);margin:6px 0 10px}
+.pb{border-radius:50%;background:var(--orange);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--cream);box-shadow:0 5px 0 #8a3a07,0 0 0 3px var(--plum);width:72px;height:72px;font-size:26px;line-height:1}
+.pb small{font-family:var(--body);font-size:13px;font-weight:900;margin-top:1px}
+.pb.big{width:96px;height:96px;font-size:40px;letter-spacing:-.12em;padding-left:2px;background:var(--red);box-shadow:0 6px 0 #861018,0 0 0 3px var(--plum)}
+.pb:active{transform:translateY(4px)}
+body.playing .pb.big{animation:pulse 1.4s ease-in-out infinite}
+.ploop{min-height:60px;padding:0 22px;border-radius:999px;background:rgba(42,11,46,.1);border:4px dashed var(--plum);color:var(--plum);font-size:20px;display:inline-flex;align-items:center;gap:10px}
+.ploop .ck{font-size:26px;opacity:.55}
+.ploop.on{background:var(--gold);border-style:solid;box-shadow:0 5px 0 #b66a07}
+.ploop.on .ck{opacity:1}
+.ploop.on .lt::before{content:"✓ "}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(#4d1655,#2a0b2e);border-top:4px solid var(--gold);box-shadow:0 -8px 20px rgba(0,0,0,.4)}
+.mini[hidden]{display:none}
+.mb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--orange);color:var(--cream);border:3px solid var(--cream);font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mb small{font-size:11px;font-weight:900}
+.mb.pl-play{background:var(--red);font-size:26px;width:56px;height:56px}
+.mb.pl-loop{opacity:.7}.mb.pl-loop.on{background:var(--gold);color:var(--plum);opacity:1;box-shadow:0 0 0 3px var(--cream)}
+
+.mseek{flex:1;min-width:60px}
+.mseek::-webkit-slider-runnable-track{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,242,216,.25) var(--p))}
+body.minion #app{padding-bottom:84px}
+.iconbtn.musbtn.act{background:var(--gold)}
+.iconbtn.act{box-shadow:0 0 0 4px rgba(255,196,61,.4)}
+.qtools{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:4px}
+.sung{min-height:60px;padding:0 20px;border-radius:999px;background:var(--orange);color:var(--cream);font-family:var(--disp);font-size:22px;border:3px solid var(--cream);box-shadow:0 5px 0 #8a3a07}
+.sung:active{transform:translateY(4px)}
+.sung.on{animation:pulse .7s ease-in-out infinite;background:var(--gold);color:var(--plum)}
+.vmodal{position:fixed;inset:0;z-index:70;background:rgba(15,3,18,.92);display:flex;align-items:center;justify-content:center;padding:12px}
+.vmodal[hidden]{display:none}
+.vbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.vbox video{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);background:#000;border-radius:18px;border:4px solid var(--gold);box-shadow:var(--off) var(--off) 0 var(--red),calc(var(--off)*2) calc(var(--off)*2) 0 var(--orange)}
+.vclose{position:absolute;top:-4px;right:-4px;z-index:2;background:var(--red)}
+.vlink{color:var(--gold);font-size:18px;padding:10px 14px}
+@media(max-width:520px){.hud{gap:5px}.chip{padding:0 8px;font-size:17px;gap:3px}.chip b{font-size:21px}.iconbtn{width:46px;height:46px;font-size:21px}.speedbtn{width:46px!important;height:46px}.pb{width:64px;height:64px}.pb.big{width:88px;height:88px}.mb{width:46px;height:46px}.mb.pl-play{width:52px;height:52px}.mini{gap:4px;padding-left:6px;padding-right:6px}}
+
 @media(max-width:520px){:root{--off:4px}.hud{gap:7px;padding:0 10px 6px}.chip{padding:0 11px;font-size:18px}.speedbtn span{display:none}.speedbtn{padding:0;width:52px;justify-content:center;font-size:24px}#stage{padding:10px 12px 22px}}
 @media(max-height:830px),(max-width:520px){
   #lights{height:52px;margin-bottom:-12px}
@@ -177,7 +226,7 @@ footer{padding:8px 16px 18px;text-align:center;font-size:14px;opacity:.7}
   .col{gap:7px}
   .mgrid{gap:6px 12px}
   .fb{min-height:46px;margin-top:6px}
-  .record{width:clamp(96px,17vh,140px)}
+  .record{width:clamp(96px,15vh,130px)}
   .bigtitle{margin:24px 0 2px;font-size:clamp(38px,min(9vh,12.5vw),76px)}
   .sub{margin:12px 0 2px;font-size:clamp(16px,2.8vh,20px)}
   .dada{margin:0 0 4px;font-size:18px}
@@ -186,7 +235,7 @@ footer{padding:8px 16px 18px;text-align:center;font-size:14px;opacity:.7}
   .hook{margin-top:8px}
   .deck{height:clamp(220px,36vh,300px);margin-bottom:14px}
   .qcard{margin-bottom:16px}
-  .qcard{padding:10px 14px 12px;gap:2px;position:relative}.qcard #lineSpk{position:absolute;top:8px;right:10px;width:50px;height:50px;font-size:22px}
+  .qcard{padding:10px 14px 12px;gap:2px;position:relative}.qtools{display:contents}.qcard #lineSpk{position:absolute;top:8px;right:10px;width:50px;height:50px;font-size:22px}.qcard .sung{position:absolute;top:10px;left:10px;min-height:44px;padding:0 14px;font-size:16px}
   .fbrow{min-height:66px}
   .qcard.qcard .em{font-size:clamp(44px,8vh,64px)}
   .opt{min-height:58px}.choices{gap:8px;margin-top:10px}
@@ -203,6 +252,8 @@ footer{padding:8px 16px 18px;text-align:center;font-size:14px;opacity:.7}
   <main id="stage"></main>
   <footer>Tocca 🔊 per ascoltare · Tap 🔊 to listen</footer>
 </div>
+<div id="mini" class="mini" hidden><button class="mb pl-play" data-act="pplay" aria-label="Riproduci / Play">▶︎</button><button class="mb" data-act="pback" aria-label="Indietro 10 secondi">⏪<small>10</small></button><input class="pl-seek mseek" type="range" min="0" max="182" step="0.1" value="0" aria-label="Posizione / Seek"><button class="mb" data-act="pfwd" aria-label="Avanti 10 secondi">⏩<small>10</small></button><button class="mb pl-loop" data-act="ploop" aria-pressed="false" aria-label="Ripeti / Loop"><span class="ck">🔁</span></button></div>
+<div id="vmodal" class="vmodal" hidden role="dialog" aria-label="Video"><div class="vbox"><button class="iconbtn vclose" data-act="vclose" aria-label="Chiudi / Close">✕</button><video id="vid" controls playsinline preload="none" poster="media/poster.jpg"></video><a class="vlink" href="video.html">Apri a tutto schermo ↗ · Open full page</a></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <noscript><p style="padding:20px;position:relative;z-index:2">Please turn on JavaScript to play.</p></noscript>
 
@@ -304,7 +355,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seg=(()=>{try{const s=new Intl.Segmenter();return t=>Array.from(s.segment(t)).length}catch(e){return t=>Array.from(t).length>2?2:1}})();
 const emo=(e,cls='')=>'<span class="em '+(seg(e)>1?'two ':'')+cls+'" aria-hidden="true">'+e+'</span>';
-const ST={screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,doneRounds:0};
+const ST={mini:false,screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,doneRounds:0};
 try{ST.best=+localStorage.getItem('spn_best')||0;const s=localStorage.getItem('spn_slow');if(s!==null)ST.slow=s==='1'}catch(e){}
 
 /* ============ speech ============ */
@@ -312,16 +363,238 @@ let VOICE=null;const HAS=('speechSynthesis' in window);
 function pickVoice(){if(!HAS)return;const vs=speechSynthesis.getVoices();
   VOICE=vs.find(v=>/^it[-_]IT/i.test(v.lang)&&/google|natural|premium|enhanced|alice|elsa|federica|luca/i.test(v.name))||vs.find(v=>/^it[-_]IT/i.test(v.lang))||vs.find(v=>/^it/i.test(v.lang))||null}
 if(HAS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-let speakBtn=null;
-function say(text,btn){
-  if(!HAS)return;
+let speakBtn=null,cur=null,ducked=false;
+const AUDIO={
+ "luci": "a_a7b33e0a8c.mp3",
+ "il balcone": "a_4fd4a5f772.mp3",
+ "si accende": "a_e880e8aea2.mp3",
+ "i ragazzi": "a_317bc8c6e2.mp3",
+ "il palazzo": "a_fd69c3b1d5.mp3",
+ "scendi": "a_f06a8d3f70.mp3",
+ "gli struffoli": "a_14fc4d4357.mp3",
+ "le zeppole": "a_4bbc9f5c38.mp3",
+ "la musica": "a_1c7321bce0.mp3",
+ "il caffè": "a_712675eee6.mp3",
+ "il cuore": "a_a9fc569253.mp3",
+ "vola": "a_9bf8947010.mp3",
+ "vicino": "a_118f77047f.mp3",
+ "stanotte": "a_efd576d83b.mp3",
+ "resta qua": "a_76b0339e87.mp3",
+ "mani in alto": "a_8dc208b74c.mp3",
+ "giù": "a_869900e058.mp3",
+ "gira": "a_0a6e47c750.mp3",
+ "vieni con me": "a_2a37075b70.mp3",
+ "la mamma": "a_92d54c2c26.mp3",
+ "la foto": "a_7dfddd6526.mp3",
+ "ridete": "a_5d691be75d.mp3",
+ "il nonno": "a_ac2ee5943c.mp3",
+ "balla": "a_78f07499f5.mp3",
+ "la stella": "a_e7b0059c27.mp3",
+ "bella": "a_3792e4d33d.mp3",
+ "tutti insieme": "a_568fb83e61.mp3",
+ "due": "a_30cdf73eff.mp3",
+ "Natale": "a_7e3640ea92.mp3",
+ "luce": "a_7a82f36e8e.mp3",
+ "ncopp o": "a_408172aa3e.mp3",
+ "sopra il": "a_931a440850.mp3",
+ "Napule": "a_04d27f6b41.mp3",
+ "Napoli": "a_5fe88c06d9.mp3",
+ "sappiccia": "a_80f07c0ad3.mp3",
+ "e guagliune": "a_453c293f8d.mp3",
+ "o palazzo": "a_50c43401a0.mp3",
+ "scinne": "a_2bee8fd711.mp3",
+ "na tazzulella e cafè": "a_7fba09e611.mp3",
+ "una tazzina di caffè": "a_05a55d449d.mp3",
+ "o core": "a_70593fc140.mp3",
+ "o saccio pecché": "a_3db5e509c6.mp3",
+ "lo so perché": "a_cd4dcfb34c.mp3",
+ "mane ncielo": "a_e5c3a5d9b4.mp3",
+ "abbascio": "a_ca792945e5.mp3",
+ "cu me": "a_6d8d35d3c7.mp3",
+ "con me": "a_a01763fcfc.mp3",
+ "ammore": "a_c2d4378455.mp3",
+ "amore": "a_4e58231524.mp3",
+ "mammà": "a_c8896a9fcb.mp3",
+ "mamma": "a_916c014031.mp3",
+ "redite": "a_57e46c4195.mp3",
+ "guagliù": "a_99e58c78d5.mp3",
+ "ragazzi": "a_07f49695d4.mp3",
+ "abballa": "a_37105503a5.mp3",
+ "nun se ferma chiù": "a_4299f9e63a.mp3",
+ "non si ferma più": "a_c8b235eda1.mp3",
+ "doje": "a_3422fa428f.mp3",
+ "tutte nzieme": "a_f6b04059e1.mp3",
+ "iamme ià": "a_879696ad1b.mp3",
+ "dai, andiamo": "a_22428b1ea5.mp3",
+ "uè": "a_9b94da4b9a.mp3",
+ "ehi": "a_076e2950d9.mp3",
+ "Sarà perché Natale!": "a_2ea18f3966.mp3",
+ "Sarà perché": "a_5115c1b1ec.mp3",
+ "stella": "a_b0f4457164.mp3",
+ "cafè": "a_f3b4b4f330.mp3",
+ "fammi più vicino!": "a_0752f5d9dd.mp3",
+ "fammi più": "a_477af38d77.mp3",
+ "nonno": "a_d44b27aaa9.mp3",
+ "stanotte resta qua!": "a_0d4f0531be.mp3",
+ "stanotte resta": "a_bd2bce2f40.mp3",
+ "qua": "a_104c8fa3f4.mp3",
+ "balcone": "a_31097eb5b2.mp3",
+ "foto": "a_0eb57679c4.mp3",
+ "Mane 'ncielo, uè uè uè!": "a_42ade8eb5d.mp3",
+ "Mane 'ncielo, uè uè": "a_05f1531162.mp3",
+ "'o core fa bum bum...": "a_429b659773.mp3",
+ "'o core fa bum": "a_cffcc3e1e7.mp3",
+ "bum": "a_fcff8ed87a.mp3",
+ "“Redite, guagliù!”": "a_3976a7a8c2.mp3",
+ "“Redite,": "a_6b200259f3.mp3",
+ "struffoli": "a_7082c60876.mp3",
+ "Nonno abballa 'o twist": "a_155aa2ed65.mp3",
+ "Nonno": "a_cbecc1d64a.mp3",
+ "'o twist": "a_9d1482b13b.mp3",
+ "Uno, doje, tre, stella!": "a_e1e2e0b9de.mp3",
+ "Uno,": "a_11f297ccaf.mp3",
+ ", tre, stella!": "a_29f230dfe1.mp3",
+ "Luce 'ncopp' 'o balcone": "a_2493f16f12.mp3",
+ "Luce 'ncopp' 'o": "a_b5e3e2294f.mp3",
+ "Napule s'appiccia": "a_1c55e5223d.mp3",
+ "s'appiccia": "a_6c2b9ee527.mp3",
+ "'e guagliune sotto 'o palazzo:": "a_04ced69b43.mp3",
+ "'e guagliune sotto 'o": "a_324a1f6b67.mp3",
+ "palazzo": "a_8a22d7e3e1.mp3",
+ "“Uè, scinne, darling, jà!”": "a_1297db7a43.mp3",
+ "“Uè,": "a_9fe95d20ea.mp3",
+ ", darling, jà!”": "a_9abbb75fbe.mp3",
+ "'na tazzulella 'e cafè": "a_72de9758b1.mp3",
+ "'na tazzulella 'e": "a_85d598039a.mp3",
+ "e io 'o saccio pecché!": "a_24df2d204d.mp3",
+ "e io 'o": "a_1cbb2a1e46.mp3",
+ "pecché!": "a_64afdca34e.mp3",
+ "saccio": "a_c00e197fc0.mp3",
+ "Abbascio, abbascio, Natale è!": "a_4b3f9c435f.mp3",
+ "Abbascio, abbascio,": "a_0bdc97724c.mp3",
+ "è!": "a_07d411fb30.mp3",
+ "Gira, gira, vieni cu me,": "a_22b9b34659.mp3",
+ "Gira, gira, vieni cu": "a_30a387dae4.mp3",
+ "me": "a_b1c1d8736f.mp3",
+ "Merry Christmas, ammore, a te!": "a_59363e70a2.mp3",
+ "Merry Christmas,": "a_586f5dd621.mp3",
+ ", a te!": "a_e60b9b8759.mp3",
+ "Mammà fa 'a foto": "a_632a0757ee.mp3",
+ "Mammà fa 'a": "a_ea3ba95e4a.mp3",
+ "Mamma mia, che bella!": "a_1f47f7e37a.mp3",
+ "Mamma mia, che": "a_95d34b37ba.mp3",
+ "e nun se ferma cchiù!": "a_36a96891fe.mp3",
+ "e nun se ferma": "a_5038e7af91.mp3",
+ "cchiù": "a_9214f6c09b.mp3",
+ "Tutte 'nzieme... jamme jà!": "a_a8b2998c9c.mp3",
+ "Tutte 'nzieme... jamme": "a_090d68f2c6.mp3",
+ "jà": "a_22c7c06a6c.mp3",
+ "Sarà perché Natale! Vola vola si va": "a_19ef724578.mp3",
+ "Sarà perché Natale": "a_2cc6ce4fd2.mp3"
+};
+const CLIPS={"Sarà perché Natale!":[52.61,54.61],"fammi più vicino!":[57.84,59.94],"stanotte resta qua!":[64.89,66.99],"Mane 'ncielo, uè uè uè!":[66.97,68.86],"'o core fa bum bum...":[44.7,46.38],"“Redite, guagliù!”":[83.93,85.21],"Nonno abballa 'o twist":[85.42,87.2],"Uno, doje, tre, stella!":[124.24000000000001,126.25],"Luce 'ncopp' 'o balcone":[24.75,28.21],"Napule s'appiccia":[28.43,30.82],"'e guagliune sotto 'o palazzo:":[31.65,34.02],"“Uè, scinne, darling, jà!”":[33.870000000000005,38.12],"'na tazzulella 'e cafè":[42.730000000000004,45],"e io 'o saccio pecché!":[46.11,49.42],"Abbascio, abbascio, Natale è!":[68.60000000000001,70.61],"Gira, gira, vieni cu me,":[70.49000000000001,72.4],"Merry Christmas, ammore, a te!":[72.34,74.22],"Mammà fa 'a foto":[81.84,84.23],"Mamma mia, che bella!":[126.11,127.82],"e nun se ferma cchiù!":[87.10000000000001,88.79],"Tutte 'nzieme... jamme jà!":[129.72,131.62]};
+const SL=[[5.28,7.45,"Da da da da, da da da da!"],[7.58,13.559999999999999,"Uè! Jamme jà! È Natale!"],[24.8,28.16,"Luce 'ncopp' 'o balcone (oh oh!)"],[28.48,30.77,"Napule s'appiccia (oh oh!)"],[31.7,33.970000000000006,"'e guagliune sotto 'o palazzo:"],[33.92,38.07,"\"Uè, scinne, darling, jà!\""],[39.23,42.03,"Struffoli, zeppole (mmm!)"],[42.78,44.95,"'na tazzulella 'e cafè (eh!)"],[44.75,46.330000000000005,"'o core fa bum bum..."],[46.16,49.370000000000005,"e io 'o saccio pecché!"],[52.66,54.56,"Sarà perché Natale!"],[54.4,55.95,"Vola vola si va,"],[56.13,57.92,"da da da da, da da da da,"],[57.89,59.89,"fammi più vicino!"],[59.95,61.760000000000005,"Sarà perché Natale!"],[61.6,63.21,"Vola vola si va,"],[63.39,65.09,"da da da da, da da da da,"],[64.94,66.94,"stanotte resta qua!"],[67.02,68.81,"Mane 'ncielo, uè uè uè!"],[68.65,70.56,"Abbascio, abbascio, Natale è!"],[70.54,72.35000000000001,"Gira, gira, vieni cu me,"],[72.39,74.17,"Merry Christmas, ammore, a te!"],[81.89,84.18,"Mammà fa 'a foto (click click!)"],[83.98,85.16,"\"Redite, guagliù!\""],[85.47,87.15,"Nonno abballa 'o twist (oh oh!)"],[87.15,88.74000000000001,"e nun se ferma cchiù!"],[89,91.32000000000001,"Struffoli, zeppole (mmm!)"],[92.52,94.68,"'na tazzulella 'e cafè (eh!)"],[94.48,96.01,"'o core fa bum bum..."],[95.83,98.91,"e io 'o saccio pecché!"],[102.34,104.23,"Sarà perché Natale!"],[104.06,105.61,"Vola vola si va,"],[105.81,107.60000000000001,"da da da da, da da da da,"],[107.56,109.56,"fammi più vicino!"],[109.61,111.43,"Sarà perché Natale!"],[111.26,112.83,"Vola vola si va,"],[113.07,114.75,"da da da da, da da da da,"],[114.55,116.60000000000001,"stanotte resta qua!"],[116.65,118.45,"Mane 'ncielo, uè uè uè!"],[118.34,120.17,"Abbascio, abbascio, Natale è!"],[120.21,122.01,"Gira, gira, vieni cu me,"],[122.07,123.85000000000001,"Merry Christmas, ammore, a te!"],[124.29,126.2,"Uno, doje, tre, stella!"],[126.16,127.77,"Mamma mia, che bella!"],[127.9,129.85,"Uno, doje, tre, stella!"],[129.77,131.57,"Tutte 'nzieme... jamme jà!"],[137.52,139.36999999999998,"Sarà perché Natale!"],[139.19,140.82,"Vola vola si va,"],[141,142.81,"da da da da, da da da da,"],[142.75,144.73,"fammi più vicino!"],[144.73,146.57,"Sarà perché Natale!"],[146.38,148,"Vola vola si va,"],[148.2,149.89,"da da da da, da da da da,"],[149.73,151.73,"stanotte resta qua!"],[151.82,153.56,"Mane 'ncielo, uè uè uè!"],[153.45,155.35999999999999,"Abbascio, abbascio, Natale è!"],[155.33,157.11999999999998,"Gira, gira, vieni cu me,"],[157.18,158.97,"Merry Christmas, ammore, a te!"],[162.59,170.57999999999998,"Da da da da, da da da da... NATALE!"]];
+const norm=t=>t.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
+function btnOn(b,on){if(b)b.classList.toggle('on',on)}
+function speak(text,btn,done){ /* Web Speech: fallback only if an audio file fails */
+  if(!HAS){done&&done();return}
   try{speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';if(VOICE)u.voice=VOICE;u.rate=ST.slow?0.68:0.95;u.pitch=1.05;
-    if(speakBtn)speakBtn.classList.remove('on');
-    if(btn){speakBtn=btn;btn.classList.add('on');const off=()=>btn.classList.remove('on');u.onend=off;u.onerror=off}
+    btnOn(btn,true);const off=()=>{btnOn(btn,false);unduck();done&&done()};u.onend=off;u.onerror=off;
     setTimeout(()=>speechSynthesis.speak(u),20);
-  }catch(e){}
+  }catch(e){done&&done()}
 }
+let canVol=true;try{const a=new Audio();a.volume=.5;canVol=a.volume===.5}catch(e){}
+function duck(){if(typeof song==='undefined'||song.paused||ducked)return;if(canVol){ducked=true;song.volume=.12}else{ducked='p';song.pause()}}
+function unduck(){if(!ducked)return;const m=ducked;ducked=false;if(m==='p')song.play().catch(()=>{});else song.volume=1}
+function stopVoice(){
+  if(cur){const a=cur;cur=null;a.onended=a.onerror=null;a.pause()}
+  btnOn(speakBtn,false);speakBtn=null;
+  if(HAS)try{speechSynthesis.cancel()}catch(e){}
+  unduck();
+}
+function say(text,btn,done){
+  stopVoice();stopClip();
+  const k=norm(text),f=AUDIO[k];
+  if(btn){speakBtn=btn;btnOn(btn,true)}
+  duck();
+  const fin=()=>{btnOn(btn,false);if(speakBtn===btn)speakBtn=null;cur=null;unduck();done&&done()};
+  if(!f){speak(k,btn,done);return}
+  const a=new Audio('audio/'+f);a.playbackRate=ST.slow?0.88:1;cur=a;
+  a.onended=fin;
+  a.onerror=()=>{if(cur===a){cur=null;speak(k,btn,done)}};
+  a.play().catch(()=>{if(cur===a){cur=null;speak(k,btn,done)}});
+}
+function sayLine(q,filled,btn){
+  if(filled){say(q.pre+q.a+q.post,btn);return}
+  const pre=norm(q.pre),post=norm(q.post),has=t=>/[A-Za-zÀ-ÿ]/.test(t);
+  const second=()=>{if(has(post))setTimeout(()=>{if(speakBtn===btn||!speakBtn)say(q.post,btn)},380)};
+  if(has(pre))say(q.pre,btn,second);else if(has(post))say(q.post,btn);
+}
+/* ---- sung line from the song ---- */
+let clip=null,clipBtn=null,songWas=false;
+function stopClip(resume){
+  if(clip){clip.onended=null;clip.pause();clip=null}
+  btnOn(clipBtn,false);clipBtn=null;
+  if(resume&&songWas)song.play().catch(()=>{});
+  songWas=false;
+}
+function playClip(q,btn){
+  const c=CLIPS[norm(q.pre+q.a+q.post)];if(!c)return;
+  stopVoice();
+  if(clip){stopClip(true);return}
+  songWas=!song.paused;song.pause();
+  const a=new Audio('media/song.mp3');clip=a;clipBtn=btn;btnOn(btn,true);
+  const go=()=>{try{a.currentTime=c[0]}catch(e){}a.play().catch(()=>stopClip(true))};
+  a.addEventListener('loadedmetadata',go,{once:true});
+  a.addEventListener('timeupdate',()=>{if(a.currentTime>=c[1])stopClip(true)});
+  a.onended=()=>stopClip(true);a.onerror=()=>stopClip(true);
+  a.load();
+}
+/* ============ song player ============ */
+const song=new Audio('media/song.mp3');song.preload='metadata';
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let seeking=false;
+function lyricNow(t){let i=-1;for(let k=0;k<SL.length;k++){if(SL[k][0]<=t+0.15)i=k;else break}
+  if(i<0)return t>0.3?'🎶':'Premi ▶ per cantare!';if(t>SL[i][1]+0.9)return '🎶 🎶 🎶';return SL[i][2]}
+function syncPlayers(t){
+  const d=(song.duration&&isFinite(song.duration))?song.duration:182;t=(typeof t==='number')?t:(song.currentTime||0);
+  const pct=(t/d*100).toFixed(2)+'%',pl=!song.paused;
+  document.querySelectorAll('.pl-seek').forEach(r=>{r.max=d;if(!seeking)r.value=t;r.style.setProperty('--p',pct);r.setAttribute('aria-valuetext',fmt(t)+' / '+fmt(d))});
+  document.querySelectorAll('.pl-cur').forEach(e=>e.textContent=fmt(t));
+  document.querySelectorAll('.pl-dur').forEach(e=>e.textContent=fmt(Math.round(d)));
+  const ly=lyricNow(t);document.querySelectorAll('.pl-line').forEach(e=>{if(e.textContent!==ly)e.textContent=ly});
+  document.querySelectorAll('.pl-play').forEach(e=>{e.textContent=pl?'❚❚':'▶\uFE0E';e.setAttribute('aria-label',pl?'Pausa / Pause':'Riproduci / Play')});
+  document.querySelectorAll('.pl-loop').forEach(e=>{e.classList.toggle('on',song.loop);e.setAttribute('aria-pressed',song.loop?'true':'false');const l=e.querySelector('.lt');if(l)l.textContent=song.loop?'Ripeti: SÌ':'Ripeti: no'});
+  document.body.classList.toggle('playing',pl);
+}
+['timeupdate','play','pause','loadedmetadata','durationchange','ended','seeked','volumechange'].forEach(ev=>song.addEventListener(ev,()=>syncPlayers()));
+document.addEventListener('input',e=>{const r=e.target;if(r.classList&&r.classList.contains('pl-seek')){seeking=true;syncPlayers(+r.value)}});
+document.addEventListener('change',e=>{const r=e.target;if(r.classList&&r.classList.contains('pl-seek')){try{song.currentTime=+r.value}catch(x){}seeking=false;syncPlayers()}});
+function togglePlay(){stopClip();if(song.paused){stopVoice();song.volume=1;song.play().catch(()=>{});miniAuto()}else song.pause()}
+function skip(d){const t=Math.min(Math.max(0,(song.currentTime||0)+d),(song.duration||182)-0.1);try{song.currentTime=t}catch(e){}syncPlayers(t)}
+function miniAuto(){ST.mini=true;showMini()}
+function showMini(){const on=ST.mini&&ST.screen!=='start';$('#mini').hidden=!on;document.body.classList.toggle('minion',on);const b=document.querySelector('[data-act=mini]');if(b)b.classList.toggle('act',!!ST.mini)}
+if('mediaSession' in navigator){try{
+  navigator.mediaSession.metadata=new MediaMetadata({title:'Sarà perché Natale (Napoli Mix)',artist:'Vocabolario'});
+  navigator.mediaSession.setActionHandler('play',()=>song.play());navigator.mediaSession.setActionHandler('pause',()=>song.pause());
+  navigator.mediaSession.setActionHandler('seekbackward',()=>skip(-10));navigator.mediaSession.setActionHandler('seekforward',()=>skip(10));
+}catch(e){}}
+function playerHTML(){return '<section class="retro player" aria-label="La canzone">'+
+  '<div class="ptitle">🎵 La canzone · Napoli Mix</div>'+
+  '<div class="pl-line" aria-live="off">Premi ▶ per cantare!</div>'+
+  '<input class="pl-seek" type="range" min="0" max="182" step="0.1" value="0" aria-label="Posizione / Seek">'+
+  '<div class="ptimes"><span class="pl-cur">0:00</span><span class="pl-dur">3:02</span></div>'+
+  '<div class="pctl"><button class="pb sk" data-act="pback" aria-label="Indietro 10 secondi">⏪<small>10 s</small></button>'+
+  '<button class="pb big pl-play" data-act="pplay" aria-label="Riproduci / Play">▶\uFE0E</button>'+
+  '<button class="pb sk" data-act="pfwd" aria-label="Avanti 10 secondi">⏩<small>10 s</small></button></div>'+
+  '<button class="ploop pl-loop" data-act="ploop" aria-pressed="false"><span class="ck">🔁</span><span class="lt">Ripeti: no</span></button></section>'}
+/* ============ video ============ */
+function openVideo(){const m=$('#vmodal'),v=$('#vid');if(!v.getAttribute('src'))v.src='media/video.mp4';song.pause();stopVoice();stopClip();m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});$('.vclose').focus()}
+function closeVideo(){const m=$('#vmodal'),v=$('#vid');v.pause();m.hidden=true;document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vmodal').hidden)closeVideo()});
+/* warm the audio cache quietly */
+setTimeout(()=>{const fs=Object.values(AUDIO);let i=0;(function n(){if(i>=fs.length)return;fetch('audio/'+fs[i++]).catch(()=>{}).finally(()=>setTimeout(n,40))})()},2500);
 
 /* ============ confetti ============ */
 const cv=$('#confetti'),cx=cv.getContext('2d');let P=[],raf=0;
@@ -371,6 +644,7 @@ function hud(){
    '<div class="chip" aria-label="Serie / Streak">🔥<b id="sk">'+ST.streak+'</b></div>'+
    '<div class="chip" aria-label="Stelle / Stars">⭐<b id="sr">'+ST.stars+'</b></div>'+
    '<div class="spacer"></div>'+
+   (ST.screen!=='start'?'<button class="iconbtn musbtn '+(ST.mini?'act':'')+'" data-act="mini" aria-label="Musica / Music">🎵</button>':'')+
    '<button class="speedbtn" data-act="speed" aria-label="Velocità voce / Voice speed">'+(ST.slow?'🐢<span>Lento</span>':'🐇<span>Normale</span>')+'</button>';
   const pips=ROUNDS.map(r=>'<div class="pip '+(ST.screen==='round'&&ST.round===r.n?'cur':'')+' '+(ST.doneRounds>=r.n||ST.screen==='end'?'done':'')+'">'+(ST.doneRounds>=r.n||ST.screen==='end'?'✓':r.n)+'</div>').join('');
   $('#pips').innerHTML=ST.screen==='start'?'':pips;
@@ -391,20 +665,21 @@ function fb(kind,pair){const f=$('#fb');if(!f)return;f.innerHTML='<span class="'
 /* ============ views ============ */
 const stage=$('#stage');
 function go(screen,round){
-  if(HAS)speechSynthesis.cancel();
-  ST.screen=screen;ST.round=round||0;hud();
+  stopVoice();stopClip(true);
+  ST.screen=screen;ST.round=round||0;if(screen!=='start'&&!song.paused)ST.mini=true;hud();showMini();
   if(screen==='start')start();else if(screen==='end')endScreen();
   else if(screen==='done')roundDone();
   else [null,flipRound,matchRound,napRound,songRound][round]();
   window.scrollTo(0,0);
 }
-function start(){
+function start(){setTimeout(syncPlayers,0);
   stage.innerHTML='<div class="view">'+
    '<div class="record" aria-hidden="true"><div class="lab">🎄</div></div>'+
    '<h1 class="bigtitle">Sarà perché<span>Natale</span></h1>'+
    '<div class="dada" aria-hidden="true">da da da da!</div>'+
    '<p class="sub">Il vocabolario del tormentone — Napoli mix<br><small style="font-weight:700;opacity:.8;font-size:.8em">The vocab party for the Christmas hit</small></p>'+
-   '<div class="row"><button class="btn" data-act="begin">Cominciamo! 🎶</button></div>'+
+   '<div class="row"><button class="btn" data-act="begin">Cominciamo! 🎶</button><button class="btn red" data-act="video">🎬 Guarda il video</button></div>'+
+   playerHTML()+
    '<div class="hook"><button class="spk sm" data-say="Sarà perché Natale! Vola vola si va" aria-label="Ascolta">🔊</button><q>Sarà perché Natale!</q></div>'+
    '<div class="tiles">'+ROUNDS.map(r=>'<button class="tile" data-round="'+r.n+'"><i>'+r.ico+'</i>'+r.name+'<small>'+r.en+'</small></button>').join('')+'</div>'+
    '</div>';
@@ -453,7 +728,7 @@ function paintMatch(){
 async function matchTap(btn){
   if(M.busy)return;const side=btn.dataset.side,id=btn.dataset.id;if(M.done.has(id))return;
   const it=M.items.find(x=>x.id===id);
-  if(side==='L')say(it.say,null);
+  say(side==='L'||M.kind!=='nap'?it.say:it.ita,null);
   if(!M.sel||M.sel.side===side){M.sel={side,id};paintMatch();
     if(M.sel&&!M.firstHint){M.firstHint=1}return}
   const a=M.sel,ok=a.id===id;
@@ -484,7 +759,7 @@ function drawSong(){
   const opts=shuffle([q.a].concat(q.d));
   stage.innerHTML='<div class="view"><h2 class="rtitle">Canta! 🎤</h2><p class="how">Pick the missing word.<small>'+(S.i+1)+' / '+S.qs.length+'</small></p>'+
    '<div class="qcard retro">'+emo(q.e)+'<div class="line">'+q.pre+'<span class="gap" id="gap">'+q.a+'</span>'+q.post+'</div><div class="gloss">'+q.en+'</div>'+
-   '<button class="spk" id="lineSpk" aria-label="Ascolta la frase">🔊</button></div>'+
+   '<div class="qtools"><button class="spk" id="lineSpk" aria-label="Ascolta la frase">🔊</button>'+(CLIPS[norm(q.pre+q.a+q.post)]?'<button class="sung" data-act="sung" aria-label="Ascolta la frase cantata">🎵 Cantata</button>':'')+'</div></div>'+
    '<div class="choices">'+opts.map(o=>'<div class="choice"><button class="spk sm" data-say="'+o+'" aria-label="Ascolta '+o+'">🔊</button><button class="opt" data-opt="'+o+'">'+o+'</button></div>').join('')+'</div>'+
    '<div class="fbrow"><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div></div>';
 }
@@ -494,7 +769,7 @@ function songTap(btn){
   if(w===q.a){
     S.ok=true;const first=!S.tried;btn.classList.add('yes');$('#gap').classList.add('filled');
     document.querySelectorAll('.opt').forEach(o=>{if(o!==btn)o.classList.add('no')});
-    gotRight(first,btn);fb('good',pick(PRAISE));say(lineText(q,true).replace(/\(.*?\)/g,''),$('#lineSpk'));
+    gotRight(first,btn);fb('good',pick(PRAISE));sayLine(q,true,$('#lineSpk'));
     $('#nx').innerHTML='<button class="btn" data-act="snext">'+(S.i===S.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
   }else{
     S.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY));
@@ -521,12 +796,20 @@ function endScreen(){
 /* ============ events ============ */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.id==='lineSpk'){say(lineText(S.q,S.ok),t);return}
+  if(t.id==='lineSpk'){sayLine(S.q,S.ok,t);return}
   if(t.dataset.say){say(t.dataset.say,t);return}
   if(t.dataset.opt){songTap(t);return}
   if(t.dataset.side){matchTap(t);return}
   if(t.dataset.round){ST.rstars=0;go('round',+t.dataset.round);return}
   switch(t.dataset.act){
+    case'pplay':togglePlay();break;
+    case'pback':skip(-10);break;
+    case'pfwd':skip(10);break;
+    case'ploop':song.loop=!song.loop;syncPlayers();break;
+    case'mini':ST.mini=!ST.mini;showMini();hud();break;
+    case'video':openVideo();break;
+    case'vclose':closeVideo();break;
+    case'sung':playClip(S.q,t);break;
     case'home':ST.doneRounds=0;ST.streak=0;ST.stars=0;go('start');break;
     case'begin':ST.rstars=0;ST.streak=0;ST.stars=0;ST.doneRounds=0;go('round',1);break;
     case'speed':ST.slow=!ST.slow;try{localStorage.setItem('spn_slow',ST.slow?'1':'0')}catch(e){}hud();say('Sarà perché Natale',null);break;
@@ -539,7 +822,7 @@ document.addEventListener('click',async e=>{
     case'again':ST.streak=0;ST.stars=0;ST.rstars=0;ST.doneRounds=0;go('round',1);break;
   }
 });
-lights();hud();start();
+lights();hud();start();syncPlayers();
 </script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Prova voci · Sarà perché Natale</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f3e3c3;color:#2a1a12;background-image:radial-gradient(rgba(120,70,30,.10) 1.5px,transparent 1.6px);background-size:7px 7px}
+.bar{height:14px;background:repeating-linear-gradient(90deg,#e8650f 0 60px,#d4262f 60px 120px,#f2b632 120px 180px,#2a1a12 180px 200px)}
+main{max-width:900px;margin:0 auto;padding:26px 18px 50px}
+h1{font-size:clamp(32px,6vw,52px);margin:6px 0 4px;color:#d4262f;text-shadow:2px 2px 0 #f2b632}
+p.s{margin:0 0 18px;font-size:19px;font-style:italic}
+.script{background:#fff6e3;border:3px solid #2a1a12;border-radius:14px;padding:12px 16px;font-size:20px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.v{background:#fff6e3;border:4px solid #2a1a12;border-radius:18px;box-shadow:6px 6px 0 #2a1a12;padding:16px;display:flex;align-items:center;gap:16px}
+.v button{flex:none;width:92px;height:92px;border-radius:50%;border:4px solid #2a1a12;background:#d4262f;color:#fff6e3;font-size:40px;cursor:pointer;box-shadow:4px 4px 0 #2a1a12}
+.v button.on{background:#e8650f}
+.v h2{margin:0;font-size:32px}
+.v small{display:block;font-size:15px;opacity:.75;font-family:system-ui,sans-serif}
+.extra{margin-top:26px}
+.extra h3{font-size:24px;margin:0 0 12px}
+.v.b button{background:#1f4aa8}
+.v.r button{background:#6b5a4a}
+</style></head><body>
+<div class="bar"></div>
+<main>
+<h1>Prova voci</h1>
+<p class="s">Sarà perché Natale · scegli la voce che ti piace di più</p>
+<div class="script">Tutte le voci dicono: <b>“Ciao ragazzi! Natale. Struffoli. Sarà perché Natale, vola vola si va!”</b></div>
+<div class="grid" id="g"></div>
+<div class="extra"><h3>In più, per confronto</h3><div class="grid" id="x"></div></div>
+</main>
+<script>
+var V=[["Voce A","voce_A_kokoro_sara.mp3","voce femminile"],["Voce B","voce_B_kokoro_nicola.mp3","voce maschile"],["Voce C","voce_C_google_translate.mp3","voce femminile"],["Voce D","voce_D_piper_serena.mp3","voce femminile"]];
+var X=[["Bonus: voce cantata","bonus_cantata_classica.mp3","la vera voce della canzone (Classica): “Sarà perché Natale, vola vola si va!”",'b'],["Voce attuale","riferimento_voce_attuale_isabella.mp3","la voce usata adesso nel sito",'r']];
+var cur=null,curBtn=null;
+function stop(){if(cur){cur.pause();cur.currentTime=0}if(curBtn){curBtn.classList.remove('on');curBtn.textContent='▶'}cur=null;curBtn=null}
+function card(t,f,d,cls){
+ var el=document.createElement('div');el.className='v '+(cls||'');
+ var b=document.createElement('button');b.textContent='▶';b.setAttribute('aria-label','Ascolta '+t);
+ var tx=document.createElement('div');tx.innerHTML='<h2>'+t+'</h2><small>'+d+'</small>';
+ b.onclick=function(){var again=curBtn===b;stop();if(again)return;var a=new Audio(f);cur=a;curBtn=b;b.classList.add('on');b.textContent='■';
+  a.onended=stop;a.play().catch(stop)};
+ el.appendChild(b);el.appendChild(tx);return el}
+V.forEach(function(v){document.getElementById('g').appendChild(card(v[0],'voices-test/'+v[1],v[2]))});
+X.forEach(function(v){document.getElementById('x').appendChild(card(v[0],'voices-test/'+v[1],v[2],v[3]))});
+</script>
+</body></html>

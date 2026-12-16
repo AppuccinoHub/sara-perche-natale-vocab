@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<!--
+  Sarà perché Natale · Vocabolario (v3 preview · Natale in piazza)
+  Original work created by Assunta Scotto — created December 14, 2026.
+  © 2026 Assunta Scotto. All rights reserved. https://github.com/AppuccinoHub
+  Concept, design, vocabulary selection, Neapolitan/Italian pairings, lyrics and song by Assunta Scotto.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="author" content="Assunta Scotto">
+<meta name="creator" content="Assunta Scotto">
+<meta name="copyright" content="© 2026 Assunta Scotto. All rights reserved.">
+<meta name="dcterms.creator" content="Assunta Scotto">
+<meta name="dcterms.created" content="2026-12-14">
+<meta name="dcterms.rights" content="© 2026 Assunta Scotto. All rights reserved.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Sarà perché Natale · Vocabolario","inLanguage":["it","nap","en"],
+ "creator":{"@type":"Person","name":"Assunta Scotto"},"author":{"@type":"Person","name":"Assunta Scotto"},
+ "copyrightHolder":{"@type":"Person","name":"Assunta Scotto"},"copyrightYear":2026,"dateCreated":"2026-12-14",
+ "url":"https://appuccinohub.github.io/sara-perche-natale-vocab/v3/"}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060d22">
+<link rel="preload" as="image" href="v3/art/s/hero.webp" media="(min-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="v3/art/s/hero-s.webp" media="(max-width:699px)" fetchpriority="high">
+<link rel="icon" href="v3/art/favicon.svg" type="image/svg+xml">
+<title>Sarà perché Natale · Vocabolario — Assunta Scotto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Anton&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#2a0b2e; --plum2:#4d1655; --plum3:#6e2166;
+  --orange:#e8650f; --red:#d4262f; --gold:#ffc43d; --cream:#fff2d8; --teal:#1f9e8a;
+  --disp:'Shrikhand','Georgia',serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --off:6px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}html{overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100dvh;color:var(--cream);font-family:var(--body);font-weight:800;
+  background:
+    radial-gradient(900px 520px at 50% -8%,#a3346a 0%,rgba(163,52,106,0) 65%),
+    linear-gradient(#3b1042,#220a27 70%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-conic-gradient(from 0deg at 50% -6%,rgba(255,170,50,.09) 0 6deg,transparent 6deg 12deg);}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:1040px;margin:0 auto}
+button{font-family:inherit;font-weight:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* ---------- top: string lights + hud ---------- */
+#lights{height:62px;margin-bottom:-14px;pointer-events:none;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden}
+#lights svg{display:block;overflow:visible}
+.bulb{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+.hud{display:flex;align-items:center;gap:10px;padding:0 14px 6px;position:relative;z-index:2}
+.chip{background:rgba(0,0,0,.28);border:3px solid rgba(255,196,61,.55);border-radius:999px;min-height:48px;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:20px;white-space:nowrap}
+.chip b{font-family:var(--disp);font-weight:400;font-size:24px;color:var(--gold);min-width:1ch;text-align:center}
+.iconbtn{width:52px;height:52px;border-radius:50%;background:var(--plum2);border:3px solid var(--gold);font-size:24px;display:grid;place-items:center;flex:none}
+.iconbtn:active{transform:scale(.94)}
+.spacer{flex:1}
+.speedbtn{height:52px;border-radius:999px;padding:0 14px;background:var(--plum2);border:3px solid var(--gold);font-size:17px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pips{display:flex;gap:8px;justify-content:center;padding:4px 14px 0}
+.pip{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:20px;background:rgba(0,0,0,.3);border:3px solid rgba(255,242,216,.35);color:var(--cream)}
+.pip.cur{background:var(--orange);border-color:var(--gold);transform:scale(1.12);box-shadow:0 0 0 4px rgba(255,196,61,.35)}
+.pip.done{background:var(--gold);color:var(--plum);border-color:var(--gold)}
+
+/* ---------- stage ---------- */
+#stage{flex:1;padding:12px 16px 28px;display:flex;flex-direction:column;align-items:center}
+.view{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;animation:pop .35s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.rtitle{font-family:var(--disp);font-weight:400;font-size:clamp(30px,6vw,46px);margin:8px 0 2px;text-align:center;line-height:1.1;
+  text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--orange)}
+.how{margin:6px 0 12px;text-align:center;font-size:clamp(17px,3.2vw,21px);line-height:1.35;max-width:560px;color:#ffe3b0}
+.how small{display:block;font-weight:700;opacity:.8;font-size:.82em}
+.retro{background:var(--cream);color:var(--plum);border-radius:26px;
+  box-shadow:var(--off) var(--off) 0 var(--red),calc(var(--off)*2) calc(var(--off)*2) 0 var(--orange),calc(var(--off)*3) calc(var(--off)*3) 0 var(--gold)}
+.btn{background:var(--gold);color:var(--plum);font-family:var(--disp);font-weight:400;font-size:clamp(22px,4.5vw,30px);
+  min-height:64px;padding:10px 30px;border-radius:999px;box-shadow:0 6px 0 #b66a07,0 10px 18px rgba(0,0,0,.35);transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b66a07}
+.btn.red{background:var(--red);color:var(--cream);box-shadow:0 6px 0 #861018,0 10px 18px rgba(0,0,0,.35)}
+.btn.red:active{box-shadow:0 1px 0 #861018}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px;width:100%}
+.spk{width:60px;height:60px;border-radius:50%;background:var(--red);color:var(--cream);font-size:28px;display:grid;place-items:center;flex:none;
+  box-shadow:0 5px 0 #861018;border:3px solid var(--cream)}
+.spk:active{transform:translateY(4px);box-shadow:0 1px 0 #861018}
+.spk.sm{width:56px;height:56px;font-size:24px}
+.spk.on{animation:pulse .7s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.fb{min-height:62px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,4vw,26px);line-height:1.2;width:100%}
+.fb span{display:inline-block;padding:8px 20px;border-radius:999px}
+.fb .good{background:var(--gold);color:var(--plum);animation:pop .3s}
+.fb .oops{background:rgba(255,242,216,.14);border:3px dashed var(--gold);color:var(--cream);animation:pop .3s}
+.fb small{display:block;font-size:.62em;font-weight:700;opacity:.8}
+.fbrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;min-height:76px;margin-top:6px;width:100%}.fbrow .fb{width:auto;margin:0;min-height:0}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;padding:2px 9px;border-radius:999px;background:var(--red);color:var(--cream);font-weight:900;vertical-align:middle}
+.tag.ita{background:#0f6b5c}
+.credit{margin:22px 0 0;text-align:center;font-size:13px;font-weight:700;line-height:1.4;color:#ffe3b0;opacity:.8}
+
+/* ---------- start ---------- */
+.record{width:clamp(130px,26vh,190px);aspect-ratio:1;border-radius:50%;margin:6px 0 0;position:relative;display:grid;place-items:center;
+  background:repeating-radial-gradient(circle,#15041a 0 3px,#2a0b2e 3px 6px);border:4px solid #000;
+  box-shadow:0 0 0 5px var(--orange),0 0 0 10px var(--red),0 0 0 15px var(--gold),0 14px 30px rgba(0,0,0,.5);animation:spin 9s linear infinite;animation-play-state:paused}body.playing .record{animation-play-state:running}
+.record::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.1) 75%,transparent 80%)}
+.record .lab{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--orange));display:grid;place-items:center;font-size:clamp(28px,6vh,46px);border:3px solid var(--plum)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigtitle{font-family:var(--disp);font-weight:400;text-align:center;line-height:1;margin:32px 0 4px;font-size:clamp(46px,11vw,92px);
+  text-shadow:3px 3px 0 var(--red),6px 6px 0 var(--orange),9px 9px 0 var(--gold);transform:rotate(-2deg)}
+.bigtitle span{display:block;font-size:.72em}
+.sub{font-size:clamp(18px,3.4vw,24px);text-align:center;margin:20px 0 4px;color:#ffe3b0}
+.dada{font-family:var(--disp);font-weight:400;color:var(--gold);font-size:22px;letter-spacing:.06em;animation:bounce 1.2s ease-in-out infinite;margin:4px 0 10px}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:520px;margin-top:22px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,1fr);max-width:760px}}
+.tile{background:rgba(0,0,0,.3);border:3px solid rgba(255,196,61,.6);border-radius:20px;padding:10px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1.15;text-align:center}
+.tile i{font-style:normal;font-size:32px}
+.tile small{font-weight:700;opacity:.8;font-size:13px}
+.tile:active{transform:scale(.96)}
+.hook{display:flex;align-items:center;gap:12px;margin-top:14px}
+.hook q{font-family:var(--disp);font-size:clamp(20px,4vw,28px);quotes:none;color:var(--cream)}
+
+/* ---------- flip ---------- */
+.deck{perspective:1200px;width:min(100%,420px);height:clamp(250px,40vh,340px);margin-top:6px}
+.flip{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);display:block;border-radius:26px}
+.flip.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center}
+.face.bk{transform:rotateY(180deg);background:linear-gradient(160deg,var(--gold),var(--orange));color:var(--plum)}
+.em{font-size:clamp(70px,13vh,110px);line-height:1.05;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.em.two{font-size:clamp(54px,10vh,84px)}
+.word{font-family:var(--disp);font-weight:400;font-size:clamp(34px,6.4vh,50px);line-height:1.1;color:var(--plum)}
+.face.bk .word{font-size:clamp(36px,7vh,56px)}
+.hint{font-size:15px;opacity:.7}
+.itsm{font-size:18px}
+.deck{margin-bottom:14px;border-radius:26px;box-shadow:var(--off) var(--off) 0 var(--red),calc(var(--off)*2) calc(var(--off)*2) 0 var(--orange),calc(var(--off)*3) calc(var(--off)*3) 0 var(--gold)}.face.ft{background:var(--cream);color:var(--plum);border-radius:26px}.qcard{margin-bottom:16px}.dots{display:flex;gap:7px;margin-top:16px}
+.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,242,216,.3)}
+.dot.on{background:var(--gold);transform:scale(1.3)}
+.dot.past{background:var(--orange)}
+
+/* ---------- match ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;width:100%;max-width:640px;margin-top:4px}
+.col{display:flex;flex-direction:column;gap:9px}
+.cell{width:100%;min-height:clamp(64px,9.4vh,84px);border-radius:18px;background:var(--cream);color:var(--plum);padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:8px;
+  text-align:center;box-shadow:0 5px 0 var(--orange),0 8px 12px rgba(0,0,0,.3);font-size:clamp(19px,3.6vw,26px);line-height:1.1;border:4px solid transparent;transition:transform .1s}
+.cell .em{font-size:clamp(34px,6vh,48px)}
+.cell .em.two{font-size:clamp(26px,4.4vh,36px)}
+.cell:active{transform:translateY(3px)}
+.cell .lbl{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cell small{font-size:.62em;font-weight:700;opacity:.75}
+.cell.nap{min-height:clamp(70px,10.4vh,92px);font-size:clamp(17px,3.1vw,23px)}
+.cell.sel{border-color:var(--red);background:#ffe29a;transform:scale(1.04);box-shadow:0 0 0 5px rgba(255,196,61,.6),0 5px 0 var(--red)}
+.cell.done{background:var(--gold);box-shadow:0 2px 0 #b66a07;opacity:.62;pointer-events:none}
+.cell.done::after{content:"✓";font-size:26px;color:var(--teal);margin-left:2px}
+.cell.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.colhead{font-size:15px;text-align:center;opacity:.85;letter-spacing:.03em}
+
+/* ---------- complete ---------- */
+.qcard{width:100%;max-width:640px;padding:20px 18px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qcard .em{font-size:clamp(56px,10vh,84px)}
+.line{font-family:var(--disp);font-weight:400;font-size:clamp(28px,5.6vw,42px);line-height:1.25;color:var(--plum)}
+.gap{display:inline-block;min-width:3.2ch;border-bottom:6px dashed var(--orange);color:transparent;margin:0 4px;vertical-align:baseline}
+.gap.filled{border-bottom-color:transparent;color:var(--red);animation:pop .4s}
+.gloss{font-size:17px;opacity:.75;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin-top:16px}
+.choice{display:flex;gap:10px;align-items:center}
+.opt{flex:1;min-height:72px;border-radius:20px;background:var(--gold);color:var(--plum);font-family:var(--disp);font-weight:400;font-size:clamp(28px,5.4vw,38px);
+  box-shadow:0 6px 0 #b66a07,0 9px 14px rgba(0,0,0,.3);transition:transform .08s}
+.opt:active{transform:translateY(5px);box-shadow:0 1px 0 #b66a07}
+.opt.no{background:#7a4a73;color:#cfa9c9;box-shadow:none;text-decoration:line-through;pointer-events:none}
+.opt.yes{background:var(--teal);color:#fff;box-shadow:0 6px 0 #146c5d}
+
+/* ---------- end ---------- */
+.stats{display:flex;gap:16px;margin:16px 0 6px;flex-wrap:wrap;justify-content:center}
+.stat{padding:12px 22px;text-align:center;min-width:140px}
+.stat b{display:block;font-family:var(--disp);font-weight:400;font-size:44px;color:var(--red);line-height:1.1}
+.stat span{font-size:17px}
+.bravi{font-size:clamp(46px,12vw,96px)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+footer{padding:8px 16px 18px;text-align:center;font-size:14px;opacity:.7}
+.streakbanner{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:60;font-family:var(--disp);font-size:clamp(26px,6vw,44px);background:var(--red);color:var(--cream);
+  padding:8px 26px;border-radius:999px;border:4px solid var(--gold);box-shadow:0 8px 0 rgba(0,0,0,.3);animation:ban 1.7s ease-out both;pointer-events:none;white-space:nowrap}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-30px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}25%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+
+/* ---------- song player / mini / video ---------- */
+.player{width:100%;max-width:560px;margin:26px 0 8px;padding:16px 18px 18px;text-align:center;--off:5px}
+.ptitle{font-family:var(--disp);font-size:clamp(22px,4.5vw,28px);color:var(--red);line-height:1.1}
+.pl-line{font-family:var(--disp);font-size:clamp(20px,4.4vw,26px);color:var(--plum);min-height:2.5em;display:flex;align-items:center;justify-content:center;line-height:1.2;margin:8px 0 2px;padding:0 4px}
+.pl-seek{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0;cursor:pointer;--p:0%;touch-action:manipulation}
+.pl-seek::-webkit-slider-runnable-track{height:16px;border-radius:99px;border:3px solid var(--plum);box-sizing:border-box;background:linear-gradient(90deg,var(--orange) var(--p),rgba(42,11,46,.18) var(--p))}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:38px;height:38px;border-radius:50%;background:var(--red);border:5px solid var(--cream);box-shadow:0 0 0 3px var(--plum),0 3px 6px rgba(0,0,0,.4);margin-top:-11px;box-sizing:border-box}
+.pl-seek::-moz-range-track{height:10px;border-radius:99px;border:3px solid var(--plum);background:rgba(42,11,46,.18)}
+.pl-seek::-moz-range-progress{height:10px;border-radius:99px;background:var(--orange)}
+.pl-seek::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--red);border:5px solid var(--cream);box-shadow:0 0 0 3px var(--plum)}
+.pl-seek:focus-visible{outline:4px solid var(--gold);outline-offset:2px;border-radius:12px}
+.ptimes{display:flex;justify-content:space-between;font-size:20px;margin:-4px 4px 6px;font-variant-numeric:tabular-nums}
+.pctl{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,30px);margin:6px 0 10px}
+.pb{border-radius:50%;background:var(--orange);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--cream);box-shadow:0 5px 0 #8a3a07,0 0 0 3px var(--plum);width:72px;height:72px;font-size:26px;line-height:1}
+.pb small{font-family:var(--body);font-size:13px;font-weight:900;margin-top:1px}
+.pb.big{width:96px;height:96px;font-size:40px;letter-spacing:-.12em;padding-left:2px;background:var(--red);box-shadow:0 6px 0 #861018,0 0 0 3px var(--plum)}
+.pb:active{transform:translateY(4px)}
+body.playing .pb.big{animation:pulse 1.4s ease-in-out infinite}
+.ploop{min-height:60px;padding:0 22px;border-radius:999px;background:rgba(42,11,46,.1);border:4px dashed var(--plum);color:var(--plum);font-size:20px;display:inline-flex;align-items:center;gap:10px}
+.ploop .ck{font-size:26px;opacity:.55}
+.ploop.on{background:var(--gold);border-style:solid;box-shadow:0 5px 0 #b66a07}
+.ploop.on .ck{opacity:1}
+.ploop.on .lt::before{content:"✓ "}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(#4d1655,#2a0b2e);border-top:4px solid var(--gold);box-shadow:0 -8px 20px rgba(0,0,0,.4)}
+.mini[hidden]{display:none}
+.mb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--orange);color:var(--cream);border:3px solid var(--cream);font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mb small{font-size:11px;font-weight:900}
+.mb.pl-play{background:var(--red);font-size:26px;width:56px;height:56px}
+.mb.pl-loop{opacity:.7}.mb.pl-loop.on{background:var(--gold);color:var(--plum);opacity:1;box-shadow:0 0 0 3px var(--cream)}
+
+.mseek{flex:1;min-width:60px}
+.mseek::-webkit-slider-runnable-track{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,242,216,.25) var(--p))}
+body.minion #app{padding-bottom:84px}
+.iconbtn.musbtn.act{background:var(--gold)}
+.iconbtn.act{box-shadow:0 0 0 4px rgba(255,196,61,.4)}
+.qtools{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:4px}
+.sung{min-height:60px;padding:0 20px;border-radius:999px;background:var(--orange);color:var(--cream);font-family:var(--disp);font-size:22px;border:3px solid var(--cream);box-shadow:0 5px 0 #8a3a07}
+.sung:active{transform:translateY(4px)}
+.sung.on{animation:pulse .7s ease-in-out infinite;background:var(--gold);color:var(--plum)}
+.vmodal{position:fixed;inset:0;z-index:70;background:rgba(15,3,18,.92);display:flex;align-items:center;justify-content:center;padding:12px}
+.vmodal[hidden]{display:none}
+.vbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.vbox video{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);background:#000;border-radius:18px;border:4px solid var(--gold);box-shadow:var(--off) var(--off) 0 var(--red),calc(var(--off)*2) calc(var(--off)*2) 0 var(--orange)}
+.vclose{position:absolute;top:-4px;right:-4px;z-index:2;background:var(--red)}
+.vlink{color:var(--gold);font-size:18px;padding:10px 14px}
+@media(max-width:520px){.hud{gap:5px}.chip{padding:0 8px;font-size:17px;gap:3px}.chip b{font-size:21px}.iconbtn{width:46px;height:46px;font-size:21px}.speedbtn{width:46px!important;height:46px}.pb{width:64px;height:64px}.pb.big{width:88px;height:88px}.mb{width:46px;height:46px}.mb.pl-play{width:52px;height:52px}.mini{gap:4px;padding-left:6px;padding-right:6px}}
+
+
+/* ---------- version switch + listen round ---------- */
+.vswitch{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(0,0,0,.35);border:3px solid var(--gold);width:min(100%,460px);margin:8px 0 6px}
+.vs{flex:1;min-height:60px;border-radius:999px;font-family:var(--disp);font-size:clamp(19px,4.6vw,26px);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap;transition:transform .08s}
+.vs .vi{font-size:1.15em;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.vs.on{background:var(--gold);color:var(--plum);box-shadow:0 4px 0 #b66a07}
+.vs.on::after{content:"✓";font-family:var(--body);font-size:.8em;margin-left:2px}
+.vs:not(.on):active{transform:scale(.97)}
+.spk.xl{width:104px;height:104px;font-size:48px;margin-top:6px}
+.lcard{min-height:200px;justify-content:center}
+.lhint{font-size:54px;line-height:1}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:560px;margin-top:16px}
+.ltile{min-height:clamp(96px,16vh,140px);border-radius:22px;background:var(--cream);color:var(--plum);box-shadow:0 6px 0 var(--orange),0 9px 14px rgba(0,0,0,.3);display:grid;place-items:center;border:4px solid transparent;transition:transform .08s}
+.ltile:active{transform:translateY(4px)}
+.ltile .em{font-size:clamp(46px,8vh,72px)}.ltile .em.two{font-size:clamp(34px,6vh,52px)}
+.ltile.yes{background:var(--gold);border-color:var(--teal);box-shadow:0 0 0 5px rgba(31,158,138,.5)}
+.ltile.no{opacity:.35;transform:scale(.94);pointer-events:none;box-shadow:none}
+@media(max-height:830px),(max-width:520px){.lcard{min-height:150px}.spk.xl{width:84px;height:84px;font-size:38px}.lhint{font-size:40px}.ltile{min-height:clamp(84px,12vh,110px)}.vs{min-height:52px}}
+
+@media(max-width:520px){:root{--off:4px}.hud{gap:7px;padding:0 10px 6px}.chip{padding:0 11px;font-size:18px}.speedbtn span{display:none}.speedbtn{padding:0;width:52px;justify-content:center;font-size:24px}#stage{padding:10px 12px 22px}}
+@media(max-height:830px),(max-width:520px){
+  #lights{height:52px;margin-bottom:-12px}
+  .hud{padding-bottom:2px}
+  .pip{width:36px;height:36px;font-size:17px}
+  .pips{padding-top:2px}
+  #stage{padding-top:6px;padding-bottom:14px}
+  .rtitle{font-size:clamp(26px,5.2vh,38px);margin:2px 0}
+  .how{margin:2px 0 6px;font-size:clamp(15px,2.8vh,19px)}
+  .how small{display:none}
+  .cell,.cell.nap{min-height:clamp(54px,8.2vh,70px)}
+  .col{gap:7px}
+  .mgrid{gap:6px 12px}
+  .fb{min-height:46px;margin-top:6px}
+  .record{width:clamp(96px,15vh,130px)}
+  .bigtitle{margin:24px 0 2px;font-size:clamp(38px,min(9vh,12.5vw),76px)}
+  .sub{margin:12px 0 2px;font-size:clamp(16px,2.8vh,20px)}
+  .dada{margin:0 0 4px;font-size:18px}
+  .btn{min-height:56px}
+  .tiles{margin-top:14px}.tile{min-height:70px}.tile i{font-size:26px}
+  .hook{margin-top:8px}
+  .deck{height:clamp(220px,36vh,300px);margin-bottom:14px}
+  .qcard{margin-bottom:16px}
+  .qcard{padding:10px 14px 12px;gap:2px;position:relative}.qtools{display:contents}.qcard #lineSpk{position:absolute;top:8px;right:10px;width:50px;height:50px;font-size:22px}.qcard .sung{position:absolute;top:10px;left:10px;min-height:44px;padding:0 14px;font-size:16px}
+  .fbrow{min-height:66px}
+  .qcard.qcard .em{font-size:clamp(44px,8vh,64px)}
+  .opt{min-height:58px}.choices{gap:8px;margin-top:10px}
+  footer{display:none}
+}
+
+/* ================= v3 look (approved 2026-12-16): pine, paper, red, gold · Anton + Manrope ================= */
+:root{--plum:#10140f;--plum2:#16382d;--plum3:#5b5a52;--orange:#c9962b;--red:#e5392b;--gold:#f2c14e;--cream:#f6efe4;--teal:#1e6b45;
+  --pine:#0f2a22;--mist:#cfe0d6;--line:rgba(246,239,228,.3);--head:'Anton','Impact','Arial Narrow',sans-serif;
+  --disp:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--pine);font-weight:700}
+body::before,#lights,.record,.dada{display:none!important}
+.hud{padding-top:14px}
+.chip{border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.22)}
+.chip b{font-family:var(--head);font-size:24px}
+.iconbtn,.speedbtn{background:transparent;border:1px solid var(--line);border-radius:10px}
+.iconbtn.musbtn.act,.iconbtn.act{background:var(--gold);color:var(--plum);box-shadow:none}
+.pip{border-radius:8px;border:1px solid var(--line);font-family:var(--head);background:rgba(0,0,0,.22)}
+.pip.cur{background:var(--red);border-color:var(--red);transform:none;box-shadow:none;color:#fff}
+.pip.done{background:var(--gold);border-color:var(--gold);color:var(--plum)}
+.view{align-items:stretch;max-width:640px}
+.rtitle,.bigtitle,.ptitle,.stat b{font-family:var(--head);font-weight:400;text-transform:uppercase;text-shadow:none;transform:none;letter-spacing:.005em}
+.rtitle{text-align:left;font-size:clamp(36px,7vw,52px);line-height:.95;margin:10px 0 4px}
+.how{text-align:left;color:var(--mist);font-weight:500;max-width:none}
+.bigtitle{text-align:left;line-height:.92;margin:18px 0 6px;font-size:clamp(56px,13vw,96px)}
+.bigtitle span{display:inline;font-size:1em;color:var(--red)}
+.sub{text-align:left;color:var(--mist);font-weight:500;margin:8px 0 4px}
+.retro,.deck,.face.ft{box-shadow:none;border-radius:14px}
+.retro{background:var(--cream);color:var(--plum)}
+.face.bk{background:var(--gold);border-radius:14px}
+.word,.line,.opt,.vs,.sung,.btn{font-family:var(--disp);font-weight:800}
+.word{letter-spacing:-.01em}
+.btn{border-radius:12px;box-shadow:none;font-size:clamp(18px,3.6vw,22px);min-height:56px;font-weight:800}
+.btn:active{box-shadow:none;transform:translateY(2px)}
+.btn.red{box-shadow:none;color:#fff}.btn.red:active{box-shadow:none}
+.row{justify-content:flex-start}
+.spk{border:0;box-shadow:none;background:var(--plum);color:var(--cream);font-size:22px}
+.spk:active{box-shadow:none;transform:scale(.95)}
+.view>.row .spk,.choice .spk,.hook .spk{background:var(--cream);color:var(--plum)}
+.fb .good{background:var(--teal);color:#fff;border-radius:12px}
+.fb .oops{border:1px solid var(--gold);border-radius:12px;background:transparent}
+.fb span{border-radius:12px}
+.tag{border-radius:6px;letter-spacing:.02em}
+.cell{border-radius:12px;box-shadow:none;border:2px solid transparent;font-weight:800}
+.cell.sel{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.45);transform:none}
+.cell.done{background:rgba(246,239,228,.55);box-shadow:none}
+.cell.done::after{color:var(--teal)}
+.opt{border-radius:12px;box-shadow:none;font-size:clamp(22px,4.6vw,30px)}
+.opt:active{box-shadow:none;transform:translateY(2px)}
+.opt.no{background:transparent;border:1px solid var(--line);color:#8aa497}
+.opt.yes{background:var(--teal);box-shadow:none}
+.gap{border-bottom-color:var(--red)}
+.ltile{border-radius:12px;box-shadow:none}
+.ltile.yes{background:var(--gold);border-color:var(--teal);box-shadow:0 0 0 3px rgba(30,107,69,.6)}
+.vswitch{border-radius:12px;border:0;background:rgba(0,0,0,.25);padding:4px;width:100%;max-width:none}
+.vs{border-radius:9px;font-size:clamp(16px,3.6vw,19px);min-height:48px}
+.vs.on{background:var(--cream);color:var(--plum);box-shadow:none}
+.player{border-radius:14px}
+.ptitle{color:var(--plum);font-size:clamp(22px,4.4vw,28px)}
+.pl-line{font-family:var(--disp);font-weight:800}
+.pb{border-radius:50%;border:0;box-shadow:none;background:var(--plum)}
+.pb.big{background:var(--red);box-shadow:none}
+.ploop{border-radius:12px;border:1px solid var(--plum);background:transparent}
+.ploop.on{background:var(--gold);box-shadow:none}
+.mini{background:var(--plum2);border-top:1px solid var(--gold);box-shadow:none}
+.mb{border:0}
+.sung{border-radius:999px;border:0;box-shadow:none;background:var(--red);color:#fff;font-size:17px}
+.stat{border-radius:12px;padding:10px 16px;text-align:left}
+.stat b{color:var(--red);font-size:44px;line-height:1}
+.streakbanner{font-family:var(--head);text-transform:uppercase;border-radius:12px;border:0;background:var(--red);box-shadow:none}
+.vbox video{border:1px solid var(--gold);box-shadow:none;border-radius:12px}
+footer{color:var(--mist)}
+.credit{text-align:left;color:var(--mist);font-weight:500}
+/* start screen */
+.kicker{font-size:14px;color:var(--gold);margin-top:14px}
+.goals{background:var(--cream);color:var(--plum);border-radius:14px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.goals h2{margin:0;font-family:var(--head);font-weight:400;font-size:28px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.goals h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--plum3);text-transform:none}
+.goal{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;border-top:1px solid #d9d0bf;padding-top:9px;font-size:16px;line-height:1.35}
+.goal b{font-family:var(--head);font-weight:400;font-size:22px;line-height:1;color:var(--red)}
+.goal .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.goal small{display:block;font-size:13px;font-weight:500;color:var(--plum3)}
+.goals .gnote{margin:0;font-size:13px;color:var(--plum3)}
+.tiles{display:flex;flex-direction:column;gap:8px;max-width:none;margin-top:16px}
+.tile{flex-direction:row;justify-content:flex-start;gap:10px;min-height:56px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);font-size:17px;text-align:left}
+.tile i{font-family:var(--head);font-size:22px;color:var(--gold);width:24px}
+.tile small{font-size:13px;font-weight:500;color:var(--mist)}
+.tile .new{margin-left:auto;font-size:12px;font-weight:800;color:var(--plum);background:var(--gold);border-radius:6px;padding:2px 7px}
+.tile.hot{border-color:var(--red);background:rgba(229,57,43,.2)}
+.hook q{font-family:var(--disp);font-weight:800}
+/* le feste */
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ftab{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.ftab.on{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.ftab.seen:not(.on){border-color:var(--gold)}
+.fcard{background:var(--cream);color:var(--plum);border-radius:14px;overflow:hidden}
+.fhead{background:var(--red);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.fhead h3{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,44px);line-height:1;text-transform:uppercase}
+.fhead span{font-size:14px;text-align:right}
+.fitems{padding:4px 16px 14px}
+.fitem{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #d9d0bf;padding:9px 0}
+.fitem .spk{width:44px;height:44px;font-size:16px}
+.fitem b{display:block;font-size:17px;line-height:1.25}
+.fitem b+span{display:block;font-size:14px;font-weight:500;color:var(--plum3);line-height:1.35}
+.stats{justify-content:flex-start}
+.fnav .btn{font-size:17px;padding:8px 12px}
+.napt{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.fgreet{margin:12px 0 0;font-size:16px;font-weight:800}
+.fgreet small{display:block;font-size:13px;font-weight:500;color:var(--plum3)}
+.fnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.btn[disabled].ghost{opacity:.4}
+.fbar{height:6px;border-radius:3px;background:rgba(246,239,228,.18);margin:4px 0 8px}
+.fbar i{display:block;height:6px;border-radius:3px;background:var(--gold)}
+.fq{background:var(--cream);color:var(--plum);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.fq small{font-size:13px;color:var(--plum3)}
+.fq p{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.05;text-transform:uppercase}
+.fq .en{font-family:var(--body);font-size:14px;font-weight:500;text-transform:none;color:var(--plum3)}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fopt{min-height:60px;border-radius:12px;border:1px solid var(--line);font-size:17px;font-weight:800;padding:4px 8px}
+.fopt.yes{background:var(--teal);border-color:var(--teal);color:#fff}
+.fopt.no{color:#8aa497;text-decoration:line-through;pointer-events:none}
+.fexp{margin-top:12px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.fexp small{display:block;font-weight:500;font-size:14px}
+.fbox{background:var(--cream);color:var(--plum);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.fbox small{font-size:13px;color:var(--plum3)}
+.fsent{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.08;text-transform:uppercase;min-height:1.1em}
+.fsent em{font-style:normal;color:var(--red)}
+.fsent.empty{color:#b9b2a3}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;background:var(--plum);color:var(--cream);font-size:14px;font-weight:800}
+.pill.line{background:transparent;color:var(--plum);border:1px solid var(--plum)}
+.pill[disabled]{opacity:.4;pointer-events:none}
+.flab{display:block;margin:14px 0 8px;font-size:14px;font-weight:800;color:var(--gold)}
+.fstarts{display:flex;flex-direction:column;gap:7px}
+.fends{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-size:15px;text-align:left}
+.fchip.on{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.fsay{margin-top:14px;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.fsay b{color:var(--gold)}
+.fmine{margin:10px 0 0;padding:0 0 0 18px;font-size:15px;font-weight:500;color:var(--mist);line-height:1.5}
+/* end screen */
+.rev{display:flex;flex-wrap:wrap;gap:7px}
+.revb{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.etu{margin-top:12px;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.etu b{color:var(--gold)}
+@media(max-height:830px),(max-width:520px){.bigtitle{font-size:clamp(50px,min(10vh,14vw),84px);margin:12px 0 4px}.goals{padding:14px}.goal{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.record{animation:none!important}}
+</style>
+<style>
+/* ================= v3 · Natale in piazza (preview, 2026-12-16): night-sky navy, pine, red, warm gold · Bricolage Grotesque + Manrope ================= */
+:root{--night:#060d22;--navy:#0c1834;--pineD:#0e3a2b;--red:#d42a33;--gold:#f6c35a;--gold2:#ffe2a3;--cream:#fff7ea;--ink:#141a2a;
+  --plum:#141a2a;--plum2:#16224a;--plum3:#566079;--teal:#15794d;--mist:#dfe6f2;--line:rgba(255,232,190,.24);
+  --glass:rgba(9,16,38,.62);--head:'Bricolage Grotesque','Manrope',system-ui,sans-serif;
+  --disp:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html{background:var(--night)}
+body{background:var(--night);color:var(--cream)}
+.ic{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* scene */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 70% 10%,#18306a 0,#0a1530 50%,#060d22 100%)}
+.scene-img{position:absolute;inset:-3%;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.03);will-change:transform}
+.scene-img.in{opacity:1}
+.scene-scrim{position:absolute;inset:0;transition:background .6s}
+body[data-scene=start] .scene-scrim{background:linear-gradient(90deg,rgba(5,10,26,.93) 0%,rgba(5,10,26,.78) 36%,rgba(5,10,26,.28) 70%,rgba(5,10,26,.35) 100%),linear-gradient(0deg,rgba(5,10,26,.96) 0%,rgba(5,10,26,0) 42%)}
+body[data-scene=round] .scene-scrim,body[data-scene=done] .scene-scrim,body[data-scene=end] .scene-scrim{background:radial-gradient(130% 100% at 50% 0%,rgba(5,10,26,.55) 0%,rgba(5,10,26,.82) 55%,rgba(5,10,26,.94) 100%)}
+body[data-scene=done] .scene-scrim,body[data-scene=end] .scene-scrim{background:radial-gradient(120% 100% at 50% 20%,rgba(5,10,26,.35) 0%,rgba(5,10,26,.75) 60%,rgba(5,10,26,.92) 100%)}
+.twinkle{position:absolute;inset:0}
+.twinkle i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3c8;box-shadow:0 0 10px 3px rgba(255,200,100,.65),0 0 26px 8px rgba(255,170,60,.25);opacity:.2;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.95;transform:scale(1.15)}}
+#app{max-width:1240px}
+/* hud */
+.hud{padding:14px 18px 6px;gap:10px}
+.chip,.iconbtn,.speedbtn{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;color:var(--cream)}
+.iconbtn{width:52px;height:52px}.iconbtn .ic{width:24px;height:24px}
+.chip{min-height:52px;padding:0 16px;gap:8px;font-size:20px}
+.chip .ic{width:22px;height:22px;color:var(--gold)}
+.chip b{font-family:var(--head);font-weight:800;font-size:24px;color:var(--cream)}
+.speedbtn{height:52px;padding:0 16px;gap:8px;font-size:17px;font-weight:800}.speedbtn .ic{width:22px;height:22px;color:var(--gold)}
+.iconbtn.musbtn.act,.iconbtn.act{background:linear-gradient(180deg,#ffd879,#efae37);color:#1b1206;border-color:transparent}
+.pips{gap:10px;padding-top:6px}
+.pip{width:46px;height:46px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);font-family:var(--head);font-weight:800;font-size:20px}
+.pip.cur{background:linear-gradient(180deg,#e9464f,#b51c27);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(212,42,51,.28),0 8px 24px -8px rgba(212,42,51,.8)}
+.pip.done{background:linear-gradient(180deg,#ffd879,#efae37);border-color:transparent;color:#1b1206}
+.pip .ic{width:22px;height:22px;stroke-width:3}
+/* type */
+.rtitle,.bigtitle,.ptitle,.stat b,.goals h2,.fhead h3,.fq p,.fsent,.streakbanner{font-family:var(--head);font-weight:800;text-transform:none;letter-spacing:-.025em}
+.rtitle{font-size:clamp(38px,6.4vw,60px);line-height:1;margin:12px 0 4px;color:var(--cream)}
+.how{color:var(--mist);font-weight:600;font-size:clamp(17px,2.4vw,21px)}
+.how small{color:var(--gold2);opacity:1;font-weight:700}
+.kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);background:rgba(246,195,90,.12);border:1px solid rgba(246,195,90,.35);padding:7px 14px;border-radius:999px;margin-top:22px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(246,195,90,.8)}
+.bigtitle{font-size:clamp(54px,7.4vw,108px);line-height:.92;margin:16px 0 8px;color:#fffaf0;letter-spacing:-.045em}
+.bigtitle span{display:block;background:linear-gradient(180deg,#ffeab0 0%,#f6c35a 55%,#e0962a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(246,175,60,.35))}
+.sub{color:var(--mist);font-weight:600;font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:30em;margin:8px 0 6px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;border-radius:18px;font-family:var(--body);font-weight:800;font-size:clamp(18px,1.6vw,21px);
+  background:linear-gradient(180deg,#ffdc84,#f0b13c);color:#1b1206;box-shadow:0 14px 34px -14px rgba(246,190,80,.85),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn:active{transform:translateY(2px)}
+.btn.red{background:linear-gradient(180deg,#e9464f,#b51c27);color:#fff;box-shadow:0 14px 34px -14px rgba(212,42,51,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--cream);box-shadow:none}
+.btn .ic{width:22px;height:22px}
+.spk{background:linear-gradient(180deg,#e9464f,#b51c27);color:#fff;border:0;box-shadow:0 10px 24px -10px rgba(212,42,51,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.view>.row .spk,.choice .spk,.hook .spk{background:linear-gradient(180deg,#e9464f,#b51c27);color:#fff}
+.spk .ic{width:46%;height:46%}
+.spk.on,.sung.on{background:linear-gradient(180deg,#ffdc84,#f0b13c)!important;color:#1b1206!important;box-shadow:0 0 0 6px rgba(246,195,90,.3)}
+.sung{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#e9464f,#b51c27);color:#fff}
+/* surfaces */
+.retro,.goals,.fcard,.fq,.fbox,.face.ft,.stat{background:linear-gradient(180deg,#fffaf1,#fbefd9);color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.7)}
+.face.bk{background:linear-gradient(160deg,#ffe39a,#f2b13d);border-radius:24px}
+.deck,.flip{border-radius:24px;box-shadow:none}
+.deck{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.goals{padding:20px 22px;gap:10px}
+.goals h2{font-size:30px;color:var(--ink)}
+.goal{border-top:1px solid #eadfca}
+.goal b{font-family:var(--head);font-weight:800;color:var(--red)}
+/* vocab pictures */
+.em.pic{display:block;width:clamp(120px,22vh,200px);aspect-ratio:1;border-radius:24px;overflow:hidden;flex:none;font-size:0;line-height:0;
+  box-shadow:0 18px 36px -16px rgba(6,13,34,.8),0 0 0 1px rgba(255,230,180,.35)}
+.em.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.face.bk .em.pic{width:clamp(96px,16vh,150px)}
+.qcard .em.pic,#lcont .em.pic{width:clamp(78px,12vh,120px);border-radius:20px}
+.cell .em.pic{width:auto;height:clamp(46px,7vh,62px);border-radius:12px}
+.ltile{padding:6px;overflow:hidden;background:linear-gradient(180deg,#fffaf1,#fbefd9);border-radius:22px;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.ltile .em.pic{width:100%;height:auto;max-height:clamp(110px,22vh,190px);border-radius:16px;box-shadow:none}
+.ltile.yes{background:linear-gradient(180deg,#ffe39a,#f2b13d);border-color:var(--teal);box-shadow:0 0 0 4px rgba(21,121,77,.75)}
+.lhint{color:var(--red)}.lhint .ic{width:56px;height:56px}
+.gloss .ic{width:1em;height:1em}
+/* match + options */
+.cell{background:linear-gradient(180deg,#fffaf1,#fbefd9);color:var(--ink);border-radius:16px;border:2px solid transparent;box-shadow:0 12px 24px -16px rgba(0,0,0,.9)}
+.cell.sel{background:linear-gradient(180deg,#ffe39a,#f2b13d);border-color:#fff3cf;box-shadow:0 0 0 4px rgba(246,195,90,.45)}
+.cell.done{background:rgba(255,250,241,.55)}
+.colhead{color:var(--gold2)}
+.opt{background:linear-gradient(180deg,#fffaf1,#fbefd9);color:var(--ink);border-radius:18px;box-shadow:0 14px 28px -18px rgba(0,0,0,.9)}
+.opt.yes{background:linear-gradient(180deg,#22a36a,#127a4b);color:#fff}
+.opt.no{background:rgba(9,16,38,.5);border:1px solid var(--line);color:#9aa6bd}
+.gap{border-bottom-color:var(--red)}
+.fb .good{background:linear-gradient(180deg,#22a36a,#127a4b);color:#fff;border-radius:14px}
+.fb .oops{background:var(--glass);border:1px solid var(--gold);border-radius:14px;color:var(--cream)}
+.dot{background:rgba(255,247,234,.28)}.dot.on{background:var(--gold)}.dot.past{background:#c98f2c}
+/* switch */
+.vswitch{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:5px;max-width:520px}
+.vs{border-radius:14px;min-height:52px;color:var(--cream);display:flex;align-items:center;justify-content:center;gap:8px}
+.vs .vi{display:inline-flex}.vs .ic{width:22px;height:22px}
+.vs.on{background:linear-gradient(180deg,#ffdc84,#f0b13c);color:#1b1206}
+/* player (dark glass) */
+.player{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 60%),rgba(9,16,38,.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);color:var(--cream);border-radius:28px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14)}
+.ptitle{color:var(--gold2);font-size:clamp(20px,2vw,24px);display:flex;align-items:center;justify-content:center;gap:10px}
+.pl-line{color:#fffaf0;font-family:var(--head);font-weight:700;letter-spacing:-.01em}
+.ptimes{color:var(--mist)}
+.pb{background:rgba(255,255,255,.1);color:var(--cream);border:1px solid var(--line)}
+.pb .ic{width:30px;height:30px}
+.pb.big{background:linear-gradient(180deg,#ffdc84,#f0b13c);color:#1b1206;border:0;box-shadow:0 0 0 8px rgba(246,195,90,.14),0 16px 40px -12px rgba(246,190,80,.9)}
+.pb.big .ic{width:40%;height:40%}
+.ploop{border:1px solid var(--line);color:var(--cream);background:rgba(255,255,255,.06);display:inline-flex;align-items:center;gap:8px}
+.ploop.on{background:linear-gradient(180deg,#ffdc84,#f0b13c);color:#1b1206;border-color:transparent}
+.ploop .ic{width:22px;height:22px}
+.pl-seek{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--p,0%),rgba(255,255,255,.2) var(--p,0%));border:0;outline-offset:6px}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fffaf0;border:0;box-shadow:0 0 0 6px rgba(246,195,90,.3),0 4px 10px rgba(0,0,0,.4)}
+.pl-seek::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fffaf0;border:0;box-shadow:0 0 0 6px rgba(246,195,90,.3)}
+.mini{background:rgba(9,16,38,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(246,195,90,.45)}
+.mb{color:var(--cream)}.mb .ic{width:26px;height:26px}.mb.pl-play{color:#1b1206}
+.mini .pl-play{background:linear-gradient(180deg,#ffdc84,#f0b13c)}
+/* start layout */
+.view.vstart{max-width:1180px}
+.hero{display:flex;flex-direction:column;width:100%}
+.hcopy{display:flex;flex-direction:column}
+.hook{gap:14px;margin-top:18px}
+.hook q{font-family:var(--head);font-weight:700;font-size:clamp(20px,2.2vw,28px);color:#fffaf0}
+.hside .player{margin-top:20px;width:100%}
+.lower{display:flex;flex-direction:column;gap:18px;margin-top:22px;width:100%}
+.lower .goals{margin-top:0}
+.tiles{display:flex;flex-direction:column;gap:10px;margin-top:0;max-width:none}
+.tile{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;min-height:78px;padding:8px 16px 8px 8px;border-radius:20px;overflow:hidden;
+  background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--cream);text-align:left;transition:transform .15s,border-color .15s}
+.tile:hover{border-color:rgba(246,195,90,.7);transform:translateY(-2px)}
+.tart{width:96px;align-self:stretch;min-height:60px;border-radius:14px;background:#0c1834 center/cover no-repeat;flex:none}
+.tmeta{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.tile i{font-family:var(--head);font-style:normal;font-weight:800;font-size:26px;color:var(--gold);width:auto}
+.tmeta>span{display:flex;flex-direction:column;font-size:19px;font-weight:800;line-height:1.15}
+.tile small{font-size:14px;font-weight:600;color:var(--mist)}
+.tile>.ic{width:22px;height:22px;color:var(--gold)}
+.tile .new{position:absolute;top:10px;left:10px;margin:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1b1206;background:linear-gradient(180deg,#ffdc84,#f0b13c);border-radius:8px;padding:3px 8px}
+.tile.hot{border-color:rgba(233,70,79,.7);background:linear-gradient(160deg,rgba(212,42,51,.35),rgba(9,16,38,.7))}
+.credit{color:var(--mist);opacity:.75}
+/* rounds */
+.qcard{border-radius:24px}
+.fq p{color:var(--ink)}
+.ftab{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;min-height:48px;font-size:15px}
+.ftab.on{background:linear-gradient(180deg,#fffaf1,#fbefd9);color:var(--ink);border-color:transparent}
+.ftab.seen:not(.on){border-color:rgba(246,195,90,.7)}
+.fcard{overflow:hidden}
+.fhead{background:linear-gradient(120deg,#b51c27,#d42a33 60%,#e9464f);padding:18px 20px}
+.fhead h3{color:#fff;font-size:clamp(34px,4.6vw,48px)}
+.fitem .spk{width:48px;height:48px}
+.fopt{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;min-height:64px;color:var(--cream);font-size:18px}
+.fopt.yes{background:linear-gradient(180deg,#22a36a,#127a4b);border-color:transparent}
+.fopt.no{color:#8f9ab0}
+.fexp{background:linear-gradient(180deg,#22a36a,#127a4b);border-radius:16px}
+.fbar{background:rgba(255,247,234,.18)}.fbar i{background:linear-gradient(90deg,#f0b13c,#ffdc84)}
+.fchip{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;min-height:50px;color:var(--cream)}
+.fchip.on{background:linear-gradient(180deg,#fffaf1,#fbefd9);color:var(--ink);border-color:transparent}
+.fsay,.etu{background:var(--glass);border:1px solid rgba(246,195,90,.6);border-radius:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream)}
+.pill .ic{width:18px;height:18px}
+.revb{background:var(--glass);border:1px solid var(--line);border-radius:12px;display:inline-flex;align-items:center;gap:6px;color:var(--cream)}
+.fitem .spk .ic,.revb .ic{width:18px;height:18px}
+.stat b{color:var(--red);display:flex;align-items:center;gap:8px}.stat b .ic{color:var(--gold);width:.8em;height:.8em}
+.streakbanner{background:linear-gradient(180deg,#e9464f,#b51c27);border-radius:18px;display:flex;align-items:center;gap:10px;box-shadow:0 20px 50px -20px rgba(212,42,51,.9)}
+.streakbanner .ic{color:var(--gold2)}
+.vbox video{border:1px solid rgba(246,195,90,.5);border-radius:18px}
+.vlink{display:inline-flex;align-items:center;gap:6px}.vlink .ic{width:16px;height:16px}
+.vclose .ic{width:24px;height:24px}
+footer{color:var(--mist);opacity:.8}footer .ic{width:1em;height:1em}
+.bravi{text-align:left}
+/* ---- phone ---- */
+@media(max-width:699px){
+  body[data-scene=start] .scene-img{background-position:66% 30%}
+  body[data-scene=start] .scene-scrim{background:linear-gradient(180deg,rgba(5,10,26,.2) 0%,rgba(5,10,26,.55) 22%,rgba(5,10,26,.88) 46%,rgba(5,10,26,.96) 100%)}
+  .bigtitle{font-size:clamp(50px,14.5vw,66px);margin-top:12px}
+  .vstart .row .btn{flex:1 1 auto}
+  .chip{min-height:46px;padding:0 12px;font-size:18px}.chip b{font-size:21px}
+  .iconbtn,.speedbtn{height:46px}.iconbtn{width:46px}.speedbtn{width:46px;padding:0;justify-content:center}
+  .tart{width:84px}
+}
+/* ---- wide: laptop / Chromebook / board ---- */
+@media(min-width:900px){
+  .view{max-width:900px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:48px;align-items:center;margin-top:6px}
+  .hside .player{margin-top:0}
+  .lower{margin-top:30px;gap:22px}
+  .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .tile{flex-direction:column;align-items:stretch;padding:0;min-height:0;gap:0;border-radius:22px}
+  .tart{width:100%;aspect-ratio:16/10;min-height:0;border-radius:0}
+  .tmeta{padding:12px 14px 16px;align-items:flex-start}
+  .tile>.ic{position:absolute;right:12px;bottom:16px}
+  .tmeta>span{padding-right:20px}
+  .lower .goals{max-width:860px}
+  .vswitch{max-width:440px}
+  .deck{width:min(100%,520px);height:clamp(280px,46vh,400px);margin-left:auto;margin-right:auto}
+  .mgrid,.choices,.lgrid{margin-left:auto;margin-right:auto}
+}
+@media(min-width:900px) and (max-height:830px){
+  .bigtitle{font-size:clamp(54px,11vh,96px);margin:12px 0 6px}
+  .kicker{margin-top:12px}
+  .rtitle{font-size:clamp(32px,6vh,48px);margin:4px 0 2px}
+  .em.pic{width:clamp(100px,19vh,170px)}
+}
+/* Promethean board: scale the whole app up */
+@media(min-width:1700px) and (min-height:950px){#app{zoom:1.32}}
+@media(prefers-reduced-motion:reduce){.twinkle i{animation:none;opacity:.6}.scene-img{transform:none;transition:none}}
+/* center content cards on wide screens */
+.view>.qcard,.view>.lcard,.view>.fcard{margin-left:auto;margin-right:auto}
+@media (min-width:1200px){.view:not(.vstart)>.rtitle,.view:not(.vstart)>.how,.view:not(.vstart)>.cnt{text-align:center}}
+@media (min-width:1200px){.view:not(.vstart)>.row{justify-content:center}.view:not(.vstart)>.dots{justify-content:center;align-self:center}}
+</style>
+</head>
+<body data-scene="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.6 2.2c.3 3-1.3 4.4-2.8 6C8.2 9.8 7 11.4 7 14a5 5 0 0 0 10 0c0-1.7-.6-3-1.4-4.3-.3 1.1-1 1.9-1.9 2.2.7-3.3-.2-7-1.1-9.7z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-spk" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13a1 1 0 0 0 1.52.86l10.5-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="6" y="5" width="4.2" height="14" rx="1.4"/><rect fill="currentColor" stroke="none" x="13.8" y="5" width="4.2" height="14" rx="1.4"/></symbol>
+<symbol id="i-back10" viewBox="0 0 24 24"><path d="M4.2 9.2A8.2 8.2 0 1 1 3.8 14"/><path d="M3.6 4.6v4.8h4.8"/><text x="12.3" y="15.8" font-family="Manrope,Arial,sans-serif" font-size="7.4" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">10</text></symbol>
+<symbol id="i-fwd10" viewBox="0 0 24 24"><path d="M19.8 9.2A8.2 8.2 0 1 0 20.2 14"/><path d="M20.4 4.6v4.8h-4.8"/><text x="11.7" y="15.8" font-family="Manrope,Arial,sans-serif" font-size="7.4" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">10</text></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2.8 20.2 6 17 9.2"/><path d="M3.8 11V9.5A3.5 3.5 0 0 1 7.3 6h12.9"/><path d="M7 21.2 3.8 18 7 14.8"/><path d="M20.2 13v1.5a3.5 3.5 0 0 1-3.5 3.5H3.8"/></symbol>
+<symbol id="i-slow" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17 7.5 12.5"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-fast" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-4.5"/><circle cx="12" cy="17" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path fill="currentColor" stroke="none" d="M10.5 9.3v5.4l4.4-2.7z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="7" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="7" rx="2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2.8 7 9.5h2.6L5.2 15.5h4.2L4.5 21h15l-4.9-5.5h4.2l-4.4-6H17z"/><circle cx="10" cy="13" r=".9" fill="currentColor"/><circle cx="14.2" cy="17.6" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-pizza" viewBox="0 0 24 24"><path d="M3.5 6.5c5.5-3 11.5-3 17 0L12 21z"/><path d="M5.4 9.2c4.3-2 8.9-2 13.2 0"/><circle cx="11" cy="11.4" r="1.1" fill="currentColor"/><circle cx="13.6" cy="15" r="1.1" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="scene" aria-hidden="true"><div class="scene-img"></div><div class="scene-scrim"></div><div class="twinkle"></div></div>
+<div id="app">
+  <div id="lights" aria-hidden="true"></div>
+  <div class="hud" id="hud"></div>
+  <div class="pips" id="pips" aria-label="Round"></div>
+  <main id="stage"></main>
+  <footer>Tocca <svg class="ic" aria-hidden="true"><use href="#i-spk"/></svg> per ascoltare · Tap <svg class="ic" aria-hidden="true"><use href="#i-spk"/></svg> to listen<br>© 2026 Assunta Scotto · created December 14, 2026</footer>
+</div>
+<div id="mini" class="mini" hidden><button class="mb pl-play" data-act="pplay" aria-label="Riproduci / Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button><button class="mb" data-act="pback" aria-label="Indietro 10 secondi"><svg class="ic" aria-hidden="true"><use href="#i-back10"/></svg></button><input class="pl-seek mseek" type="range" min="0" max="182" step="0.1" value="0" aria-label="Posizione / Seek"><button class="mb" data-act="pfwd" aria-label="Avanti 10 secondi"><svg class="ic" aria-hidden="true"><use href="#i-fwd10"/></svg></button><button class="mb pl-loop" data-act="ploop" aria-pressed="false" aria-label="Ripeti / Loop"><span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg></span></button></div>
+<div id="vmodal" class="vmodal" hidden role="dialog" aria-label="Video"><div class="vbox"><button class="iconbtn vclose" data-act="vclose" aria-label="Chiudi / Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><video id="vid" controls playsinline preload="none" poster="media/poster.jpg"></video><a class="vlink" href="video.html">Apri a tutto schermo <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg> · Open full page</a></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<noscript><p style="padding:20px;position:relative;z-index:2">Please turn on JavaScript to play.</p></noscript>
+
+<script>
+/* © 2026 Assunta Scotto — original work, created December 14, 2026. All rights reserved. */
+const CREDIT='© 2026 Assunta Scotto · created December 14, 2026';
+try{console.log('%cSarà perché Natale · Vocabolario\n%c'+CREDIT+'\nOriginal work by Assunta Scotto — https://github.com/AppuccinoHub','font:900 16px sans-serif;color:#d4262f','font:700 12px sans-serif')}catch(e){}
+const creditHTML='<p class="credit">'+CREDIT+'</p>';
+/* v3: custom icons + illustrated vocabulary pictures (replace emoji) */
+const IC=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const PIC={"✨": "luci", "🏠🪴": "balcone", "💡": "accende", "🧒": "ragazzi", "🏢": "palazzo", "🚶⬇️": "scendi", "🍯": "struffoli", "🍩": "zeppole", "🎵": "musica", "☕": "caffe", "❤️": "cuore", "🕊️": "vola", "🤗": "vicino", "🌙": "stanotte", "📍": "restaqua", "🙌": "mani", "👇": "giu", "🔄": "gira", "👋": "vieni", "👩": "mamma", "📸": "foto", "😂": "ridete", "👴": "nonno", "💃": "balla", "⭐": "stella", "😍": "bella", "👯": "insieme", "2️⃣": "due", "🎄": "natale", "🔝": "ncopp", "🌋": "napoli", "👬": "guagliune", "🧠": "cervello", "🤝": "cume", "💕": "ammore", "🙋": "guagliu", "⏩": "nun", "🏃": "jamme", "🧑‍🤝‍🧑": "amici", "🏠⬇️": "sottocasa"};
+const TART={1:'ornamenti',2:'luminarie',3:'vicolo',4:'baia',5:'dolci'};
+const SCN={start:'hero',done:'vespa',end:'galleria',1:'ornamenti',2:'luminarie',3:'vicolo',4:'baia',5:'dolci'};
+
+/* ============ data ============ */
+/* g = picture group: words in the same group never appear together in Abbina, or as look-alike choices in Ascolta */
+const V_N=[
+ {id:'luci',it:'luci',en:'lights',e:'✨',g:'light'},
+ {id:'balcone',it:'il balcone',en:'balcony',e:'🏠🪴',g:'bld'},
+ {id:'accende',it:'si accende',en:'lights up',e:'💡',g:'light'},
+ {id:'ragazzi',it:'i ragazzi',en:'the kids / guys',e:'🧒'},
+ {id:'palazzo',it:'il palazzo',en:'the building',e:'🏢',g:'bld'},
+ {id:'scendi',it:'scendi',en:'come down',e:'🚶⬇️',g:'down'},
+ {id:'struffoli',it:'gli struffoli',en:'honey-ball Christmas sweets',e:'🍯',short:'honey balls'},
+ {id:'zeppole',it:'le zeppole',en:'fried dough sweets',e:'🍩',short:'fried dough'},
+ {id:'musica',it:'la musica',en:'music',e:'🎵'},
+ {id:'caffe',it:'il caffè',en:'coffee',e:'☕'},
+ {id:'cuore',it:'il cuore',en:'heart',e:'❤️',g:'love'},
+ {id:'vola',it:'vola',en:'flies',e:'🕊️'},
+ {id:'vicino',it:'vicino',en:'close / near',e:'🤗'},
+ {id:'stanotte',it:'stanotte',en:'tonight',e:'🌙'},
+ {id:'restaqua',it:'resta qua',en:'stay here',e:'📍'},
+ {id:'mani',it:'mani in alto',en:'hands up',e:'🙌'},
+ {id:'giu',it:'giù',en:'down',e:'👇',g:'down'},
+ {id:'gira',it:'gira',en:'spin / turn',e:'🔄'},
+ {id:'vieni',it:'vieni con me',en:'come with me',e:'👋'},
+ {id:'mamma',it:'la mamma',en:'mom',e:'👩'},
+ {id:'foto',it:'la foto',en:'photo',e:'📸'},
+ {id:'ridete',it:'ridete',en:'laugh! (you all)',e:'😂',short:'laugh!'},
+ {id:'nonno',it:'il nonno',en:'grandpa',e:'👴'},
+ {id:'balla',it:'balla',en:'dances',e:'💃'},
+ {id:'stella',it:'la stella',en:'star',e:'⭐',g:'light'},
+ {id:'bella',it:'bella',en:'beautiful',e:'😍',g:'love'},
+ {id:'insieme',it:'tutti insieme',en:'all together',e:'👯'},
+ {id:'due',it:'due',en:'two',e:'2️⃣'},
+ {id:'natale',it:'Natale',en:'Christmas',e:'🎄'}
+];
+const N_N=[ /* Neapolitan corner: nap -> standard Italian -> English */
+ {id:'luce',nap:"luce",say:'luce',ita:'luci',en:'lights',e:'✨'},
+ {id:'ncopp',nap:"'ncopp' 'o",say:'ncopp o',ita:'sopra il',en:'on the',e:'🔝'},
+ {id:'napule',nap:"Napule",say:'Napule',ita:'Napoli',en:'Naples',e:'🌋'},
+ {id:'sappiccia',nap:"s'appiccia",say:'sappiccia',ita:'si accende',en:'lights up',e:'💡'},
+ {id:'guagliune',nap:"'e guagliune",say:'e guagliune',ita:'i ragazzi',en:'the kids / guys',e:'👬',g:'rag'},
+ {id:'palazzo',nap:"'o palazzo",say:'o palazzo',ita:'il palazzo',en:'the building',e:'🏢'},
+ {id:'scinne',nap:"scinne",say:'scinne',ita:'scendi',en:'come down',e:'🚶⬇️'},
+ {id:'tazzulella',nap:"'na tazzulella 'e cafè",say:'na tazzulella e cafè',ita:'una tazzina di caffè',en:'a little cup of coffee',e:'☕'},
+ {id:'core',nap:"'o core",say:'o core',ita:'il cuore',en:'the heart',e:'❤️'},
+ {id:'saccio',nap:"'o saccio pecché",say:'o saccio pecché',ita:'lo so perché',en:'I know why',e:'🧠'},
+ {id:'mane',nap:"mane 'ncielo",say:'mane ncielo',ita:'mani in alto',en:'hands up',e:'🙌'},
+ {id:'abbascio',nap:"abbascio",say:'abbascio',ita:'giù',en:'down',e:'👇'},
+ {id:'cume',nap:"cu me",say:'cu me',ita:'con me',en:'with me',e:'🤝'},
+ {id:'ammore',nap:"ammore",say:'ammore',ita:'amore',en:'love',e:'💕'},
+ {id:'mamma',nap:"mammà",say:'mammà',ita:'mamma',en:'mom',e:'👩'},
+ {id:'redite',nap:"redite",say:'redite',ita:'ridete',en:'laugh! (you all)',e:'😂'},
+ {id:'guagliu',nap:"guagliù",say:'guagliù',ita:'ragazzi',en:'guys!',e:'🙋',g:'rag'},
+ {id:'abballa',nap:"abballa",say:'abballa',ita:'balla',en:'dances',e:'💃'},
+ {id:'nun',nap:"nun se ferma cchiù",say:'nun se ferma chiù',ita:'non si ferma più',en:'doesn’t stop anymore',e:'⏩'},
+ {id:'doje',nap:"doje",say:'doje',ita:'due',en:'two',e:'2️⃣'},
+ {id:'nzieme',nap:"tutte 'nzieme",say:'tutte nzieme',ita:'tutti insieme',en:'all together',e:'👯'},
+ {id:'jamme',nap:"jamme jà",say:'iamme ià',ita:'dai, andiamo',en:'come on, let’s go',e:'🏃'},
+ {id:'ue',nap:"uè",say:'uè',ita:'ehi',en:'hey!',e:'👋'}
+];
+const L_N=[ /* lyric lines, one blank each */
+ {pre:'Sarà perché ',a:'Natale',post:'!',en:'Maybe it’s because it’s Christmas!',e:'🎄',d:['stella','cafè']},
+ {pre:'fammi più ',a:'vicino',post:'!',en:'Let me get closer!',e:'🤗',d:['Natale','nonno']},
+ {pre:'stanotte resta ',a:'qua',post:'!',en:'Tonight, stay here!',e:'🌙',d:['balcone','foto']},
+ {pre:"Mane 'ncielo, uè uè ",a:'uè',post:'!',en:'Hands up, hey hey hey!',e:'🙌',d:['Natale','stella']},
+ {pre:"'o core fa bum ",a:'bum',post:'...',en:'the heart goes boom boom...',e:'❤️',d:['stella','cafè']},
+ {pre:'“Redite, ',a:'guagliù',post:'!”',en:'“Laugh, guys!”',e:'😂',d:['struffoli','balcone']},
+ {pre:'Nonno ',a:'abballa',post:" 'o twist (oh oh!)",en:'Grandpa dances the twist',e:'👴',d:['vola','scinne']},
+ {pre:'Uno, ',a:'doje',post:', tre, stella!',en:'One, two, three, star!',e:'2️⃣',d:['Natale','cafè']},
+ {pre:"Luce 'ncopp' 'o ",a:'balcone',post:' (oh oh!)',en:'Lights on the balcony',e:'✨',d:['cafè','stella']},
+ {pre:'',a:'Napule',post:" s'appiccia (oh oh!)",en:'Naples lights up',e:'🌋',d:['stella','balcone']},
+ {pre:"'e guagliune sotto 'o ",a:'palazzo',post:':',en:'the kids outside the building:',e:'🏢',d:['cafè','Natale']},
+ {pre:'“Uè, ',a:'scinne',post:', darling, jà!”',en:'“Hey, come down, darling, come on!”',e:'🚶⬇️',d:['abballa','stella']},
+ {pre:"'na tazzulella 'e ",a:'cafè',post:' (eh!)',en:'a little cup of coffee',e:'☕',d:['stella','balcone']},
+ {pre:"e io 'o ",a:'saccio',post:' pecché!',en:'and I know why!',e:'🧠',d:['abballa','scinne']},
+ {pre:'Abbascio, abbascio, ',a:'Natale',post:' è!',en:'Down, down, it’s Christmas!',e:'👇',d:['cafè','stella']},
+ {pre:'Gira, gira, vieni cu ',a:'me',post:',',en:'Spin, spin, come with me,',e:'🔄',d:['stella','cafè']},
+ {pre:'Merry Christmas, ',a:'ammore',post:', a te!',en:'Merry Christmas, love, to you!',e:'💕',d:['balcone','cafè']},
+ {pre:"Mammà fa 'a ",a:'foto',post:' (click click!)',en:'Mom takes the photo',e:'📸',d:['balcone','cafè']},
+ {pre:'Mamma mia, che ',a:'bella',post:'!',en:'Mamma mia, how beautiful!',e:'😍',d:['scinne','abballa']},
+ {pre:'e nun se ferma ',a:'cchiù',post:'!',en:'and doesn’t stop anymore!',e:'⏩',d:['Natale','stella']},
+ {pre:"Tutte 'nzieme... jamme ",a:'jà',post:'!',en:'All together... let’s go!',e:'👯',d:['uè','bum']}
+];
+let V=V_N,N=N_N,L=L_N;
+const V_C=[ /* Classica: standard Italian only */
+ {id:'luci',it:'luci',en:'lights',e:'✨',g:'light'},
+ {id:'balcone',it:'il balcone',en:'balcony',e:'🏠🪴',g:'bld'},
+ {id:'accende',it:'si accende',en:'lights up',e:'💡',g:'light'},
+ {id:'napoli',it:'Napoli',en:'Naples',e:'🌋'},
+ {id:'amici',it:'gli amici',en:'friends',e:'🧑‍🤝‍🧑'},
+ {id:'sottocasa',it:'sotto casa',en:'outside the house / downstairs',e:'🏠⬇️',short:'downstairs',g:'down'},
+ {id:'scendi',it:'scendi',en:'come down',e:'🚶⬇️',g:'down'},
+ {id:'struffoli',it:'gli struffoli',en:'honey-ball Christmas sweets',e:'🍯',short:'honey balls'},
+ {id:'zeppole',it:'le zeppole',en:'fried dough sweets',e:'🍩',short:'fried dough'},
+ {id:'musica',it:'la musica',en:'music',e:'🎵'},
+ {id:'caffe',it:'il caffè',en:'coffee',e:'☕'},
+ {id:'cuore',it:'il cuore',en:'heart',e:'❤️',g:'love'},
+ {id:'vola',it:'vola',en:'flies',e:'🕊️'},
+ {id:'vicino',it:'vicino',en:'close / near',e:'🤗'},
+ {id:'stanotte',it:'stanotte',en:'tonight',e:'🌙'},
+ {id:'restaqua',it:'resta qua',en:'stay here',e:'📍'},
+ {id:'mani',it:'mani in alto',en:'hands up',e:'🙌'},
+ {id:'giu',it:'giù',en:'down',e:'👇',g:'down'},
+ {id:'gira',it:'gira',en:'spin / turn',e:'🔄'},
+ {id:'vieni',it:'vieni con me',en:'come with me',e:'👋'},
+ {id:'mamma',it:'la mamma',en:'mom',e:'👩'},
+ {id:'foto',it:'la foto',en:'photo',e:'📸'},
+ {id:'ridete',it:'ridete',en:'laugh! (you all)',e:'😂',short:'laugh!'},
+ {id:'nonno',it:'il nonno',en:'grandpa',e:'👴'},
+ {id:'balla',it:'balla',en:'dances',e:'💃'},
+ {id:'stella',it:'la stella',en:'star',e:'⭐',g:'light'},
+ {id:'bella',it:'bella',en:'beautiful',e:'😍',g:'love'},
+ {id:'insieme',it:'tutti insieme',en:'all together',e:'👯'},
+ {id:'due',it:'due',en:'two',e:'2️⃣'},
+ {id:'natale',it:'Natale',en:'Christmas',e:'🎄'}
+];
+const L_C=[ /* Classica lyric lines: standard Italian only (no uè / jà / guagliù / twist / darling / click ...) */
+ {pre:'Luci sul ',a:'balcone',post:' (oh oh!)',en:'Lights on the balcony',e:'✨',d:['caffè','stella']},
+ {pre:'Napoli si ',a:'accende',post:' (oh oh!)',en:'Naples lights up',e:'💡',d:['ridete','balcone']},
+ {pre:'gli ',a:'amici',post:' sotto casa:',en:'friends outside the house:',e:'🧑‍🤝‍🧑',d:['stella','foto']},
+ {pre:'Struffoli, ',a:'zeppole',post:' (mmm!)',en:'Struffoli, zeppole',e:'🍩',d:['balcone','vicino']},
+ {pre:'musica e ',a:'caffè',post:' (eh!)',en:'music and coffee',e:'☕',d:['scendi','bella']},
+ {pre:'il ',a:'cuore',post:' fa bum bum...',en:'the heart goes boom boom...',e:'❤️',d:['balcone','zeppole']},
+ {pre:'e io lo so ',a:'perché',post:'!',en:'and I know why!',e:'🧠',d:['balcone','caffè']},
+ {pre:'Sarà perché ',a:'Natale',post:'!',en:'Maybe it’s because it’s Christmas!',e:'🎄',d:['stella','caffè']},
+ {pre:'Vola vola si ',a:'va',post:',',en:'Fly, fly, off we go,',e:'🕊️',d:['caffè','stella']},
+ {pre:'fammi più ',a:'vicino',post:'!',en:'Let me get closer!',e:'🤗',d:['Natale','nonno']},
+ {pre:'stanotte resta ',a:'qua',post:'!',en:'Tonight, stay here!',e:'🌙',d:['balcone','foto']},
+ {pre:'Giù, giù, giù, ',a:'Natale',post:' è!',en:'Down, down, down, it’s Christmas!',e:'👇',d:['caffè','stella']},
+ {pre:'Gira, gira, vieni con ',a:'me',post:',',en:'Spin, spin, come with me,',e:'🔄',d:['stella','caffè']},
+ {pre:'Gira, gira, ',a:'vieni',post:' con me,',en:'Spin, spin, come with me,',e:'👋',d:['balcone','musica']},
+ {pre:'Uno, ',a:'due',post:', tre, stella!',en:'One, two, three, star!',e:'2️⃣',d:['Natale','caffè']},
+ {pre:'Uno, due, tre, ',a:'stella',post:'!',en:'One, two, three, star!',e:'⭐',d:['balcone','scendi']},
+ {pre:'Mamma mia, che ',a:'bella',post:'!',en:'Mamma mia, how beautiful!',e:'😍',d:['scendi','gira']}
+];
+const ROUNDS_N=[
+ {n:1,ico:'🃏',name:'Carte',en:'Flip cards'},
+ {n:2,ico:'🧩',name:'Abbina',en:'Match it'},
+ {n:3,ico:'🎭',name:'Napoletano?',en:'Neapolitan or Italian?'},
+ {n:4,ico:'🎤',name:'Canta!',en:'Complete the song'},
+ {n:5,ico:'🇮🇹',name:'Le feste in Italia',en:'Italian holidays',isNew:true}
+];
+const ROUNDS_C=ROUNDS_N.map((r,i)=>i===2?{n:3,ico:'🎧',name:'Ascolta',en:'Listen & choose'}:r);
+/* ============ Le feste in Italia (round 5) · © 2026 Assunta Scotto ============ */
+const FESTE=[
+ {id:'natale',name:'Natale',date:'24–25 dicembre',greet:'Buon Natale! · Auguri!',greetEn:'Merry Christmas! · Best wishes!',items:[
+  ['il presepe','the nativity scene, set up in homes and churches'],
+  ['San Gregorio Armeno','the street in Naples full of nativity-scene workshops',1],
+  ['la Vigilia e il cenone di pesce','Christmas Eve and its big fish dinner'],
+  ['il capitone','eel, the classic Christmas Eve dish in Naples',1],
+  ['il panettone e il pandoro','sweet Christmas breads from Milan and Verona'],
+  ['gli struffoli','little fried honey balls, a Neapolitan Christmas sweet',1],
+  ['la tombola','Italian bingo, played with the whole family']]},
+ {id:'stefano',name:'Santo Stefano',date:'26 dicembre',greet:'Buone feste!',greetEn:'Happy holidays!',items:[
+  ['un altro giorno di festa','another day off, right after Christmas'],
+  ['il pranzo con i parenti','lunch with the relatives'],
+  ['gli avanzi di Natale','Christmas leftovers'],
+  ['una passeggiata in centro','a walk downtown']]},
+ {id:'capodanno',name:'Capodanno',date:'31 dic – 1 gen',greet:'Buon anno! · Auguri!',greetEn:'Happy New Year! · Best wishes!',items:[
+  ['il cenone di San Silvestro','the big New Year’s Eve dinner'],
+  ['le lenticchie e il cotechino','lentils (= money!) and pork sausage'],
+  ['l’intimo rosso','red underwear, for good luck'],
+  ['il brindisi a mezzanotte','the toast at midnight'],
+  ['i fuochi d’artificio e i botti','fireworks and firecrackers'],
+  ['buttare le cose vecchie dalla finestra','throwing old things out of the window: an old custom in Naples',1]]},
+ {id:'befana',name:'La Befana',date:'6 gennaio',greet:'L’Epifania tutte le feste porta via!',greetEn:'Epiphany takes all the holidays away!',items:[
+  ['l’Epifania','Epiphany, the last day of the holidays'],
+  ['la Befana','the kind old witch who flies on a broom'],
+  ['la calza','the stocking she fills on the night of January 5'],
+  ['i dolci e le caramelle','sweets and candy, for kids who were good'],
+  ['il carbone','coal, for kids who were bad (often it is made of sugar!)']]},
+ {id:'ferragosto',name:'Ferragosto',date:'15 agosto',greet:'Buon Ferragosto!',greetEn:'Happy Ferragosto!',items:[
+  ['le ferie','the summer vacation from work'],
+  ['andare al mare','going to the beach'],
+  ['la grigliata','the barbecue'],
+  ['le città vuote','empty cities: many shops close'],
+  ['i fuochi sulla spiaggia','fireworks on the beach']]},
+ {id:'compleanno',name:'Il compleanno',date:'ogni anno',greet:'Buon compleanno! · Tanti auguri!',greetEn:'Happy birthday! · Best wishes!',items:[
+  ['la torta','the cake'],
+  ['le candeline','the little candles'],
+  ['Tanti auguri a te!','the Italian Happy Birthday song'],
+  ['i regali','the presents'],
+  ['chi compie gli anni offre','the birthday person treats everyone']]}
+];
+const FQ=[
+ {t:'il presepe',en:'the nativity scene',a:'natale',why:'Italian homes and churches set one up for Christmas. Naples is famous for it.'},
+ {t:'il capitone alla Vigilia',en:'eel on Christmas Eve',a:'natale',why:'Eel on Christmas Eve is a Naples classic.'},
+ {t:'San Gregorio Armeno',en:'a famous street in Naples',a:'natale',why:'It is the Naples street of nativity-scene workshops.'},
+ {t:'le lenticchie a mezzanotte',en:'lentils at midnight',a:'capodanno',why:'Lentils look like little coins: they bring money in the new year.'},
+ {t:'buttare le cose vecchie dalla finestra',en:'throwing old things out of the window',a:'capodanno',why:'Out with the old year! An old custom in Naples. Today it is mostly fireworks.'},
+ {t:'la calza e il carbone',en:'the stocking and the coal',a:'befana',why:'La Befana brings them on the night of January 5.'},
+ {t:'il mare e le ferie d’agosto',en:'the beach and the August vacation',a:'ferragosto',why:'On August 15 many Italians go to the beach.'},
+ {t:'la torta con le candeline',en:'the cake with the candles',a:'compleanno',why:'Then everyone sings «Tanti auguri a te!»'},
+ {t:'il panettone e la tombola',en:'panettone and Italian bingo',a:'natale',why:'A Christmas sweet and a Christmas game with the family.'},
+ {t:'il pranzo del 26 dicembre',en:'lunch on December 26',a:'stefano',why:'Santo Stefano is another holiday, right after Christmas.'}
+];
+const BUILD=[
+ {it:'A Natale mangio',en:'At Christmas I eat',ends:[['gli struffoli','struffoli'],['il capitone','eel'],['il panettone','panettone'],['il pandoro','pandoro'],['il pesce','fish'],['le zeppole','zeppole']]},
+ {it:'A Capodanno mangio',en:'On New Year’s Eve I eat',ends:[['le lenticchie','lentils'],['il cotechino','cotechino'],['lo zampone','zampone'],['il panettone','panettone']]},
+ {it:'La Befana porta',en:'La Befana brings',ends:[['la calza','the stocking'],['i dolci','sweets'],['il carbone','coal']]},
+ {it:'A Ferragosto vado',en:'On Ferragosto I go',ends:[['al mare','to the beach'],['in montagna','to the mountains'],['dai nonni','to my grandparents’ house']]},
+ {it:'Per il mio compleanno la mia famiglia canta',en:'For my birthday my family sings',ends:[['«Tanti auguri a te»','“Happy Birthday”']]},
+ {it:'Per il mio compleanno mangio',en:'For my birthday I eat',ends:[['la torta','cake'],['la pizza','pizza'],['il gelato','ice cream']]}
+];
+
+let ROUNDS=ROUNDS_N;
+const PRAISE=[['Perfetto!','Perfect!'],['Bravissimo!','Super!'],['Che bello!','Nice one!'],['Uè, grande!','Hey, great!'],['Fantastico!','Fantastic!'],['Bravo!','Well done!'],['Sì sì sì!','Yes yes yes!']];
+const TRY=[['Quasi! Riprova','Almost! Try again'],['Ci sei quasi!','So close! Try again'],['Niente paura!','No worries! Try again']];
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seg=(()=>{try{const s=new Intl.Segmenter();return t=>Array.from(s.segment(t)).length}catch(e){return t=>Array.from(t).length>2?2:1}})();
+const emo=(e,cls='')=>PIC[e]?'<span class="em pic '+cls+'" aria-hidden="true"><img src="v3/art/i/'+PIC[e]+'.webp" alt="" width="320" height="320" decoding="async"></span>':'<span class="em '+(seg(e)>1?'two ':'')+cls+'" aria-hidden="true">'+e+'</span>';
+const LOG0=()=>({seenW:new Set(),learned:new Set(),miss:new Set(),flip:0,songFirst:0,songTotal:0,fqFirst:0,fqTotal:0,sent:new Set(),napOk:0,feste:false});
+let LG=LOG0();
+const ST={ver:'classica',mini:false,screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,done:new Set()};
+try{ST.best=+localStorage.getItem('spn_best')||0;const s=localStorage.getItem('spn_slow');if(s!==null)ST.slow=s==='1'}catch(e){}
+
+/* ============ speech ============ */
+let VOICE=null;const HAS=('speechSynthesis' in window);
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function pickVoice(){if(!HAS)return;const vs=speechSynthesis.getVoices();
+  VOICE=vs.find(v=>/^it[-_]IT/i.test(v.lang)&&/google|natural|premium|enhanced|alice|elsa|federica|luca/i.test(v.name))||vs.find(v=>/^it[-_]IT/i.test(v.lang))||vs.find(v=>/^it/i.test(v.lang))||null}
+if(HAS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+try{const sv=localStorage.getItem('spn_ver');if(sv==='napoli'||sv==='classica')ST.ver=sv}catch(e){}
+let speakBtn=null,cur=null,ducked=false;
+const AUDIO={
+ "luci": "a_a7b33e0a8c.mp3",
+ "il balcone": "a_4fd4a5f772.mp3",
+ "si accende": "a_e880e8aea2.mp3",
+ "i ragazzi": "a_317bc8c6e2.mp3",
+ "il palazzo": "a_fd69c3b1d5.mp3",
+ "scendi": "a_f06a8d3f70.mp3",
+ "gli struffoli": "a_14fc4d4357.mp3",
+ "le zeppole": "a_4bbc9f5c38.mp3",
+ "la musica": "a_1c7321bce0.mp3",
+ "il caffè": "a_712675eee6.mp3",
+ "il cuore": "a_a9fc569253.mp3",
+ "vola": "a_9bf8947010.mp3",
+ "vicino": "a_118f77047f.mp3",
+ "stanotte": "a_efd576d83b.mp3",
+ "resta qua": "a_76b0339e87.mp3",
+ "mani in alto": "a_8dc208b74c.mp3",
+ "giù": "a_869900e058.mp3",
+ "gira": "a_0a6e47c750.mp3",
+ "vieni con me": "a_2a37075b70.mp3",
+ "la mamma": "a_92d54c2c26.mp3",
+ "la foto": "a_7dfddd6526.mp3",
+ "ridete": "a_5d691be75d.mp3",
+ "il nonno": "a_ac2ee5943c.mp3",
+ "balla": "a_78f07499f5.mp3",
+ "la stella": "a_e7b0059c27.mp3",
+ "bella": "a_3792e4d33d.mp3",
+ "tutti insieme": "a_568fb83e61.mp3",
+ "due": "a_30cdf73eff.mp3",
+ "Natale": "a_7e3640ea92.mp3",
+ "luce": "a_7a82f36e8e.mp3",
+ "ncopp o": "a_408172aa3e.mp3",
+ "sopra il": "a_931a440850.mp3",
+ "Napule": "a_04d27f6b41.mp3",
+ "Napoli": "a_5fe88c06d9.mp3",
+ "sappiccia": "a_80f07c0ad3.mp3",
+ "e guagliune": "a_453c293f8d.mp3",
+ "o palazzo": "a_50c43401a0.mp3",
+ "scinne": "a_2bee8fd711.mp3",
+ "na tazzulella e cafè": "a_7fba09e611.mp3",
+ "una tazzina di caffè": "a_05a55d449d.mp3",
+ "o core": "a_70593fc140.mp3",
+ "o saccio pecché": "a_3db5e509c6.mp3",
+ "lo so perché": "a_cd4dcfb34c.mp3",
+ "mane ncielo": "a_e5c3a5d9b4.mp3",
+ "abbascio": "a_ca792945e5.mp3",
+ "cu me": "a_6d8d35d3c7.mp3",
+ "con me": "a_a01763fcfc.mp3",
+ "ammore": "a_c2d4378455.mp3",
+ "amore": "a_4e58231524.mp3",
+ "mammà": "a_c8896a9fcb.mp3",
+ "mamma": "a_916c014031.mp3",
+ "redite": "a_57e46c4195.mp3",
+ "guagliù": "a_99e58c78d5.mp3",
+ "ragazzi": "a_07f49695d4.mp3",
+ "abballa": "a_37105503a5.mp3",
+ "nun se ferma chiù": "a_4299f9e63a.mp3",
+ "non si ferma più": "a_c8b235eda1.mp3",
+ "doje": "a_3422fa428f.mp3",
+ "tutte nzieme": "a_f6b04059e1.mp3",
+ "iamme ià": "a_879696ad1b.mp3",
+ "dai, andiamo": "a_22428b1ea5.mp3",
+ "uè": "a_9b94da4b9a.mp3",
+ "ehi": "a_076e2950d9.mp3",
+ "Sarà perché Natale!": "a_2ea18f3966.mp3",
+ "Sarà perché": "a_5115c1b1ec.mp3",
+ "stella": "a_b0f4457164.mp3",
+ "cafè": "a_f3b4b4f330.mp3",
+ "fammi più vicino!": "a_0752f5d9dd.mp3",
+ "fammi più": "a_477af38d77.mp3",
+ "nonno": "a_d44b27aaa9.mp3",
+ "stanotte resta qua!": "a_0d4f0531be.mp3",
+ "stanotte resta": "a_bd2bce2f40.mp3",
+ "qua": "a_104c8fa3f4.mp3",
+ "balcone": "a_31097eb5b2.mp3",
+ "foto": "a_0eb57679c4.mp3",
+ "Mane 'ncielo, uè uè uè!": "a_42ade8eb5d.mp3",
+ "Mane 'ncielo, uè uè": "a_05f1531162.mp3",
+ "'o core fa bum bum...": "a_429b659773.mp3",
+ "'o core fa bum": "a_cffcc3e1e7.mp3",
+ "bum": "a_fcff8ed87a.mp3",
+ "“Redite, guagliù!”": "a_3976a7a8c2.mp3",
+ "“Redite,": "a_6b200259f3.mp3",
+ "struffoli": "a_7082c60876.mp3",
+ "Nonno abballa 'o twist": "a_155aa2ed65.mp3",
+ "Nonno": "a_cbecc1d64a.mp3",
+ "'o twist": "a_9d1482b13b.mp3",
+ "Uno, doje, tre, stella!": "a_e1e2e0b9de.mp3",
+ "Uno,": "a_11f297ccaf.mp3",
+ ", tre, stella!": "a_29f230dfe1.mp3",
+ "Luce 'ncopp' 'o balcone": "a_2493f16f12.mp3",
+ "Luce 'ncopp' 'o": "a_b5e3e2294f.mp3",
+ "Napule s'appiccia": "a_1c55e5223d.mp3",
+ "s'appiccia": "a_6c2b9ee527.mp3",
+ "'e guagliune sotto 'o palazzo:": "a_04ced69b43.mp3",
+ "'e guagliune sotto 'o": "a_324a1f6b67.mp3",
+ "palazzo": "a_8a22d7e3e1.mp3",
+ "“Uè, scinne, darling, jà!”": "a_1297db7a43.mp3",
+ "“Uè,": "a_9fe95d20ea.mp3",
+ ", darling, jà!”": "a_9abbb75fbe.mp3",
+ "'na tazzulella 'e cafè": "a_72de9758b1.mp3",
+ "'na tazzulella 'e": "a_85d598039a.mp3",
+ "e io 'o saccio pecché!": "a_24df2d204d.mp3",
+ "e io 'o": "a_1cbb2a1e46.mp3",
+ "pecché!": "a_64afdca34e.mp3",
+ "saccio": "a_c00e197fc0.mp3",
+ "Abbascio, abbascio, Natale è!": "a_4b3f9c435f.mp3",
+ "Abbascio, abbascio,": "a_0bdc97724c.mp3",
+ "è!": "a_07d411fb30.mp3",
+ "Gira, gira, vieni cu me,": "a_22b9b34659.mp3",
+ "Gira, gira, vieni cu": "a_30a387dae4.mp3",
+ "me": "a_b1c1d8736f.mp3",
+ "Merry Christmas, ammore, a te!": "a_59363e70a2.mp3",
+ "Merry Christmas,": "a_586f5dd621.mp3",
+ ", a te!": "a_e60b9b8759.mp3",
+ "Mammà fa 'a foto": "a_632a0757ee.mp3",
+ "Mammà fa 'a": "a_ea3ba95e4a.mp3",
+ "Mamma mia, che bella!": "a_1f47f7e37a.mp3",
+ "Mamma mia, che": "a_95d34b37ba.mp3",
+ "e nun se ferma cchiù!": "a_36a96891fe.mp3",
+ "e nun se ferma": "a_5038e7af91.mp3",
+ "cchiù": "a_9214f6c09b.mp3",
+ "Tutte 'nzieme... jamme jà!": "a_a8b2998c9c.mp3",
+ "Tutte 'nzieme... jamme": "a_090d68f2c6.mp3",
+ "jà": "a_22c7c06a6c.mp3",
+ "gli amici": "a_57db88c945.mp3",
+ "sotto casa": "a_db565a7523.mp3",
+ "Luci sul balcone": "a_26de299673.mp3",
+ "Luci sul": "a_bea4db81d9.mp3",
+ "caffè": "a_d575593a48.mp3",
+ "Napoli si accende": "a_7ef7099785.mp3",
+ "Napoli si": "a_9babd0c802.mp3",
+ "accende": "a_18638e9749.mp3",
+ "gli amici sotto casa:": "a_3eb315f093.mp3",
+ "gli": "a_7548216b18.mp3",
+ "sotto casa:": "a_5f0d718db8.mp3",
+ "amici": "a_dc1862e1b2.mp3",
+ "Struffoli, zeppole": "a_f6e0e22ba7.mp3",
+ "Struffoli,": "a_e67c1f5cce.mp3",
+ "zeppole": "a_867d6b321c.mp3",
+ "musica e caffè": "a_c0b590d747.mp3",
+ "musica e": "a_aa4530ad28.mp3",
+ "il cuore fa bum bum...": "a_677418ee86.mp3",
+ "il": "a_53c1d6afa3.mp3",
+ "fa bum bum...": "a_f8a56cf03b.mp3",
+ "cuore": "a_b353f6e074.mp3",
+ "e io lo so perché!": "a_7fd91cf275.mp3",
+ "e io lo so": "a_1e510f8002.mp3",
+ "perché": "a_b8b6666054.mp3",
+ "Vola vola si va,": "a_0819b95433.mp3",
+ "Vola vola si": "a_26a4dee8e3.mp3",
+ "va": "a_665a4dc918.mp3",
+ "Giù, giù, giù, Natale è!": "a_84c07820f6.mp3",
+ "Giù, giù, giù,": "a_84714d5119.mp3",
+ "Gira, gira, vieni con me,": "a_892297d4e7.mp3",
+ "Gira, gira, vieni con": "a_a225cf6b0a.mp3",
+ "Gira, gira,": "a_b27014b2ac.mp3",
+ "con me,": "a_68f95206c7.mp3",
+ "vieni": "a_e98606c38a.mp3",
+ "musica": "a_ea425b7fc1.mp3",
+ "Uno, due, tre, stella!": "a_6fb3a227e2.mp3",
+ "Uno, due, tre,": "a_afefbe4d07.mp3",
+ "Sarà perché Natale! Vola vola si va": "a_19ef724578.mp3",
+ "Sarà perché Natale": "a_2cc6ce4fd2.mp3"
+};
+const CLIPS_C={"Luci sul balcone":[13.649999999999999,17.15],"Napoli si accende":[17.24,19.95],"gli amici sotto casa:":[20.95,22.94],"Struffoli, zeppole":[28.52,31.41],"musica e caffè":[30.52,32.230000000000004],"il cuore fa bum bum...":[32.190000000000005,33.89],"e io lo so perché!":[33.620000000000005,35.91],"Sarà perché Natale!":[38.1,40.59],"Vola vola si va,":[40.31,42.01],"fammi più vicino!":[43.78,46],"stanotte resta qua!":[51.09,53.09],"Giù, giù, giù, Natale è!":[55.010000000000005,57.01],"Gira, gira, vieni con me,":[56.870000000000005,58.89],"Uno, due, tre, stella!":[102.71000000000001,104.74],"Mamma mia, che bella!":[104.64,106.59]};
+const CLIPS_N={"Sarà perché Natale!":[52.61,54.61],"fammi più vicino!":[57.84,59.94],"stanotte resta qua!":[64.89,66.99],"Mane 'ncielo, uè uè uè!":[66.97,68.86],"'o core fa bum bum...":[44.7,46.38],"“Redite, guagliù!”":[83.93,85.21],"Nonno abballa 'o twist":[85.42,87.2],"Uno, doje, tre, stella!":[124.24000000000001,126.25],"Luce 'ncopp' 'o balcone":[24.75,28.21],"Napule s'appiccia":[28.43,30.82],"'e guagliune sotto 'o palazzo:":[31.65,34.02],"“Uè, scinne, darling, jà!”":[33.870000000000005,38.12],"'na tazzulella 'e cafè":[42.730000000000004,45],"e io 'o saccio pecché!":[46.11,49.42],"Abbascio, abbascio, Natale è!":[68.60000000000001,70.61],"Gira, gira, vieni cu me,":[70.49000000000001,72.4],"Merry Christmas, ammore, a te!":[72.34,74.22],"Mammà fa 'a foto":[81.84,84.23],"Mamma mia, che bella!":[126.11,127.82],"e nun se ferma cchiù!":[87.10000000000001,88.79],"Tutte 'nzieme... jamme jà!":[129.72,131.62]};
+const SL_C=[[2.83,6.9,"Da da da da, da da da da!"],[8.04,10.04,"Uè! Uè! Natale!"],[13.7,17.1,"Luci sul balcone (oh oh!)"],[17.29,19.9,"Napoli si accende (oh oh!)"],[21,22.89,"gli amici sotto casa:"],[23.07,27.16,"\"Uè, scendi, darling, jà!\""],[28.57,31.36,"Struffoli, zeppole (mmm!)"],[30.57,32.18,"musica e caffè (eh!)"],[32.24,33.84,"il cuore fa bum bum..."],[33.67,35.86,"e io lo so perché!"],[38.15,40.54,"Sarà perché Natale!"],[40.36,41.96,"Vola vola si va,"],[42.08,43.92,"da da da da, da da da da,"],[43.83,45.95,"fammi più vicino!"],[45.75,47.97,"Sarà perché Natale!"],[47.8,49.39,"Vola vola si va,"],[49.45,51.34,"da da da da, da da da da,"],[51.14,53.04,"stanotte resta qua!"],[53.26,55.21,"Mani in alto, uè uè uè!"],[55.06,56.96,"Giù, giù, giù, Natale è!"],[56.92,58.84,"Gira, gira, vieni con me,"],[58.83,61.59,"Merry Christmas, ammore, a te!"],[62.13,64.38,"Mamma fa la foto (click click!)"],[64.19,65.43,"\"Ridete, guagliù!\""],[65.64,67.85,"Nonno balla il twist (oh oh!)"],[67.5,69.09,"e nun se ferma cchiù!"],[69.36,71.43,"Struffoli, zeppole (mmm!)"],[71.32,72.98,"musica e caffè (eh!)"],[73.05,74.62,"il cuore fa bum bum..."],[74.42,76.62,"e io lo so perché!"],[78.94,81.24,"Sarà perché Natale!"],[81.09,82.67,"Vola vola si va,"],[82.8,84.65,"da da da da, da da da da,"],[84.57,86.64,"fammi più vicino!"],[86.46,88.6,"Sarà perché Natale!"],[88.53,90.06,"Vola vola si va,"],[90.16,92,"da da da da, da da da da,"],[91.85,93.75,"stanotte resta qua!"],[93.98,95.84,"Mani in alto, uè uè uè!"],[95.77,97.68,"Giù, giù, giù, Natale è!"],[97.62,99.51,"Gira, gira, vieni con me,"],[99.48,102.24,"Merry Christmas, ammore, a te!"],[102.76,104.69,"Uno, due, tre, stella!"],[104.69,106.54,"Mamma mia, che bella!"],[106.51,108.39,"Uno, due, tre, stella!"],[108.39,110.46,"Tutti insieme... jamme jà!"],[114.07,116.28,"Sarà perché Natale!"],[116.21,117.89,"Vola vola si va,"],[117.84,119.74,"da da da da, da da da da,"],[119.62,121.59,"fammi più vicino!"],[121.51,123.64,"Sarà perché Natale!"],[123.56,125.06,"Vola vola si va,"],[125.2,126.92,"da da da da, da da da da,"],[126.98,128.96,"stanotte resta qua!"],[128.82,131,"Sarà perché Natale!"],[130.92,132.41,"Vola vola si va,"],[132.56,134.02,"da da da da, da da da da,"],[134.34,136.33,"fammi più vicino!"],[136.23,138.36,"Sarà perché Natale!"],[138.28,139.76,"Vola vola si va,"],[139.92,141.63,"da da da da, da da da da,"],[141.61,143.49,"stanotte resta qua!"],[143.71,145.52,"Mani in alto, uè uè uè!"],[145.46,147.33,"Giù, giù, giù, Natale è!"],[147.31,149.21,"Gira, gira, vieni con me,"],[149.16,152.02,"Merry Christmas, ammore, a te!"],[153.26,160.02,"Da da da da, da da da da... NATALE!"]];
+const SL_N=[[5.28,7.45,"Da da da da, da da da da!"],[7.58,13.559999999999999,"Uè! Jamme jà! È Natale!"],[24.8,28.16,"Luce 'ncopp' 'o balcone (oh oh!)"],[28.48,30.77,"Napule s'appiccia (oh oh!)"],[31.7,33.970000000000006,"'e guagliune sotto 'o palazzo:"],[33.92,38.07,"\"Uè, scinne, darling, jà!\""],[39.23,42.03,"Struffoli, zeppole (mmm!)"],[42.78,44.95,"'na tazzulella 'e cafè (eh!)"],[44.75,46.330000000000005,"'o core fa bum bum..."],[46.16,49.370000000000005,"e io 'o saccio pecché!"],[52.66,54.56,"Sarà perché Natale!"],[54.4,55.95,"Vola vola si va,"],[56.13,57.92,"da da da da, da da da da,"],[57.89,59.89,"fammi più vicino!"],[59.95,61.760000000000005,"Sarà perché Natale!"],[61.6,63.21,"Vola vola si va,"],[63.39,65.09,"da da da da, da da da da,"],[64.94,66.94,"stanotte resta qua!"],[67.02,68.81,"Mane 'ncielo, uè uè uè!"],[68.65,70.56,"Abbascio, abbascio, Natale è!"],[70.54,72.35000000000001,"Gira, gira, vieni cu me,"],[72.39,74.17,"Merry Christmas, ammore, a te!"],[81.89,84.18,"Mammà fa 'a foto (click click!)"],[83.98,85.16,"\"Redite, guagliù!\""],[85.47,87.15,"Nonno abballa 'o twist (oh oh!)"],[87.15,88.74000000000001,"e nun se ferma cchiù!"],[89,91.32000000000001,"Struffoli, zeppole (mmm!)"],[92.52,94.68,"'na tazzulella 'e cafè (eh!)"],[94.48,96.01,"'o core fa bum bum..."],[95.83,98.91,"e io 'o saccio pecché!"],[102.34,104.23,"Sarà perché Natale!"],[104.06,105.61,"Vola vola si va,"],[105.81,107.60000000000001,"da da da da, da da da da,"],[107.56,109.56,"fammi più vicino!"],[109.61,111.43,"Sarà perché Natale!"],[111.26,112.83,"Vola vola si va,"],[113.07,114.75,"da da da da, da da da da,"],[114.55,116.60000000000001,"stanotte resta qua!"],[116.65,118.45,"Mane 'ncielo, uè uè uè!"],[118.34,120.17,"Abbascio, abbascio, Natale è!"],[120.21,122.01,"Gira, gira, vieni cu me,"],[122.07,123.85000000000001,"Merry Christmas, ammore, a te!"],[124.29,126.2,"Uno, doje, tre, stella!"],[126.16,127.77,"Mamma mia, che bella!"],[127.9,129.85,"Uno, doje, tre, stella!"],[129.77,131.57,"Tutte 'nzieme... jamme jà!"],[137.52,139.36999999999998,"Sarà perché Natale!"],[139.19,140.82,"Vola vola si va,"],[141,142.81,"da da da da, da da da da,"],[142.75,144.73,"fammi più vicino!"],[144.73,146.57,"Sarà perché Natale!"],[146.38,148,"Vola vola si va,"],[148.2,149.89,"da da da da, da da da da,"],[149.73,151.73,"stanotte resta qua!"],[151.82,153.56,"Mane 'ncielo, uè uè uè!"],[153.45,155.35999999999999,"Abbascio, abbascio, Natale è!"],[155.33,157.11999999999998,"Gira, gira, vieni cu me,"],[157.18,158.97,"Merry Christmas, ammore, a te!"],[162.59,170.57999999999998,"Da da da da, da da da da... NATALE!"]];
+let CLIPS=CLIPS_N,SL=SL_N;
+const norm=t=>t.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim();
+function btnOn(b,on){if(b)b.classList.toggle('on',on)}
+function speak(text,btn,done){ /* Web Speech: fallback only if an audio file fails */
+  if(!HAS){done&&done();return}
+  try{speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';if(VOICE)u.voice=VOICE;u.rate=ST.slow?0.68:0.95;u.pitch=1.05;
+    btnOn(btn,true);const off=()=>{btnOn(btn,false);unduck();done&&done()};u.onend=off;u.onerror=off;
+    /* iPhone/iPad only allow speech started directly inside the tap; Chrome can drop speech right after cancel(), so keep the delay elsewhere */
+    if(IOS)speechSynthesis.speak(u);else setTimeout(()=>speechSynthesis.speak(u),20);
+  }catch(e){done&&done()}
+}
+let canVol=true;try{const a=new Audio();a.volume=.5;canVol=a.volume===.5}catch(e){}
+function duck(){if(typeof song==='undefined'||song.paused||ducked)return;if(canVol){ducked=true;song.volume=.12}else{ducked='p';song.pause()}}
+function unduck(){if(!ducked)return;const m=ducked;ducked=false;if(m==='p')song.play().catch(()=>{});else song.volume=1}
+function stopVoice(){
+  if(cur){const a=cur;cur=null;a.onended=a.onerror=null;a.pause()}
+  btnOn(speakBtn,false);speakBtn=null;
+  if(HAS)try{speechSynthesis.cancel()}catch(e){}
+  unduck();
+}
+function say(text,btn,done){
+  stopVoice();stopClip();
+  const k=norm(text),f=AUDIO[k];
+  if(btn){speakBtn=btn;btnOn(btn,true)}
+  duck();
+  const fin=()=>{btnOn(btn,false);if(speakBtn===btn)speakBtn=null;cur=null;unduck();done&&done()};
+  if(!f){speak(k,btn,done);return}
+  const a=new Audio('audio/'+f);a.playbackRate=ST.slow?0.88:1;cur=a;
+  a.onended=fin;
+  a.onerror=()=>{if(cur===a){cur=null;speak(k,btn,done)}};
+  a.play().catch(()=>{if(cur===a){cur=null;speak(k,btn,done)}});
+}
+function sayLine(q,filled,btn){
+  if(filled){say(q.pre+q.a+q.post,btn);return}
+  const pre=norm(q.pre),post=norm(q.post),has=t=>/[A-Za-zÀ-ÿ]/.test(t);
+  const second=()=>{if(has(post))setTimeout(()=>{if(speakBtn===btn||!speakBtn)say(q.post,btn)},380)};
+  if(has(pre))say(q.pre,btn,second);else if(has(post))say(q.post,btn);
+}
+/* ---- sung line from the song ---- */
+let clip=null,clipBtn=null,songWas=false;
+function stopClip(resume){
+  if(clip){clip.onended=null;clip.pause();clip=null}
+  btnOn(clipBtn,false);clipBtn=null;
+  if(resume&&songWas)song.play().catch(()=>{});
+  songWas=false;
+}
+function playClip(q,btn){
+  const c=CLIPS[norm(q.pre+q.a+q.post)];if(!c)return;
+  stopVoice();
+  if(clip){stopClip(true);return}
+  songWas=!song.paused;song.pause();
+  const a=new Audio(SONGSRC[ST.ver]);clip=a;clipBtn=btn;btnOn(btn,true);
+  const go=()=>{try{a.currentTime=c[0]}catch(e){}a.play().catch(()=>stopClip(true))};
+  a.addEventListener('loadedmetadata',go,{once:true});
+  a.addEventListener('timeupdate',()=>{if(a.currentTime>=c[1])stopClip(true)});
+  a.onended=()=>stopClip(true);a.onerror=()=>stopClip(true);
+  a.load();
+}
+/* ============ song player ============ */
+const SONGSRC={napoli:'media/song.mp3',classica:'media/song_classica.mp3'};
+const song=new Audio(SONGSRC[ST.ver]);song.preload='metadata';
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let seeking=false;
+function lyricNow(t){let i=-1;for(let k=0;k<SL.length;k++){if(SL[k][0]<=t+0.15)i=k;else break}
+  if(i<0)return t>0.3?'♪':'Premi ▶ per cantare!';if(t>SL[i][1]+0.9)return '♪ ♪ ♪';return SL[i][2]}
+function syncPlayers(t){
+  const d=(song.duration&&isFinite(song.duration))?song.duration:182;t=(typeof t==='number')?t:(song.currentTime||0);
+  const pct=(t/d*100).toFixed(2)+'%',pl=!song.paused;
+  document.querySelectorAll('.pl-seek').forEach(r=>{r.max=d;if(!seeking)r.value=t;r.style.setProperty('--p',pct);r.setAttribute('aria-valuetext',fmt(t)+' / '+fmt(d))});
+  document.querySelectorAll('.pl-cur').forEach(e=>e.textContent=fmt(t));
+  document.querySelectorAll('.pl-dur').forEach(e=>e.textContent=fmt(Math.round(d)));
+  const ly=lyricNow(t);document.querySelectorAll('.pl-line').forEach(e=>{if(e.textContent!==ly)e.textContent=ly});
+  document.querySelectorAll('.pl-play').forEach(e=>{e.innerHTML=pl?IC('pause'):IC('play');e.setAttribute('aria-label',pl?'Pausa / Pause':'Riproduci / Play')});
+  document.querySelectorAll('.pl-loop').forEach(e=>{e.classList.toggle('on',song.loop);e.setAttribute('aria-pressed',song.loop?'true':'false');const l=e.querySelector('.lt');if(l)l.textContent=song.loop?'Ripeti: SÌ':'Ripeti: no'});
+  document.body.classList.toggle('playing',pl);
+}
+['timeupdate','play','pause','loadedmetadata','durationchange','ended','seeked','volumechange'].forEach(ev=>song.addEventListener(ev,()=>syncPlayers()));
+document.addEventListener('input',e=>{const r=e.target;if(r.classList&&r.classList.contains('pl-seek')){seeking=true;syncPlayers(+r.value)}});
+document.addEventListener('change',e=>{const r=e.target;if(r.classList&&r.classList.contains('pl-seek')){try{song.currentTime=+r.value}catch(x){}seeking=false;syncPlayers()}});
+function togglePlay(){stopClip();if(song.paused){stopVoice();song.volume=1;song.play().catch(()=>{});miniAuto()}else song.pause()}
+function skip(d){const t=Math.min(Math.max(0,(song.currentTime||0)+d),(song.duration||182)-0.1);try{song.currentTime=t}catch(e){}syncPlayers(t)}
+function miniAuto(){ST.mini=true;showMini()}
+function showMini(){const on=ST.mini&&ST.screen!=='start';$('#mini').hidden=!on;document.body.classList.toggle('minion',on);const b=document.querySelector('[data-act=mini]');if(b)b.classList.toggle('act',!!ST.mini)}
+if('mediaSession' in navigator){try{
+  navigator.mediaSession.metadata=new MediaMetadata({title:'Sarà perché Natale (Napoli Mix)',artist:'Vocabolario'});
+  navigator.mediaSession.setActionHandler('play',()=>song.play());navigator.mediaSession.setActionHandler('pause',()=>song.pause());
+  navigator.mediaSession.setActionHandler('seekbackward',()=>skip(-10));navigator.mediaSession.setActionHandler('seekforward',()=>skip(10));
+}catch(e){}}
+function playerHTML(){return '<section class="retro player" aria-label="La canzone">'+
+  '<div class="ptitle">'+IC('music')+' La canzone · '+(ST.ver==='napoli'?'Napoli Mix':'Classica')+'</div>'+
+  '<div class="pl-line" aria-live="off">Premi ▶ per cantare!</div>'+
+  '<input class="pl-seek" type="range" min="0" max="182" step="0.1" value="0" aria-label="Posizione / Seek">'+
+  '<div class="ptimes"><span class="pl-cur">0:00</span><span class="pl-dur">3:02</span></div>'+
+  '<div class="pctl"><button class="pb sk" data-act="pback" aria-label="Indietro 10 secondi">'+IC('back10')+'</button>'+
+  '<button class="pb big pl-play" data-act="pplay" aria-label="Riproduci / Play">'+IC('play')+'</button>'+
+  '<button class="pb sk" data-act="pfwd" aria-label="Avanti 10 secondi">'+IC('fwd10')+'</button></div>'+
+  '<button class="ploop pl-loop" data-act="ploop" aria-pressed="false"><span class="ck">'+IC('loop')+'</span><span class="lt">Ripeti: no</span></button></section>'}
+/* ============ video ============ */
+const VIDS={napoli:['media/video.mp4','media/poster.jpg'],classica:['media/video_classica.mp4','media/poster_classica.jpg']};
+function openVideo(){const m=$('#vmodal'),v=$('#vid'),d=VIDS[ST.ver];if(v.dataset.ver!==ST.ver){v.pause();v.dataset.ver=ST.ver;v.src=d[0];v.poster=d[1]}document.querySelector('.vlink').href='video.html?v='+ST.ver;song.pause();stopVoice();stopClip();m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});$('.vclose').focus()}
+function closeVideo(){const m=$('#vmodal'),v=$('#vid');v.pause();m.hidden=true;document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#vmodal').hidden)closeVideo()});
+/* warm the audio cache quietly */
+setTimeout(()=>{const fs=Object.values(AUDIO);let i=0;(function n(){if(i>=fs.length)return;fetch('audio/'+fs[i++]).catch(()=>{}).finally(()=>setTimeout(n,40))})()},2500);
+
+/* ============ confetti ============ */
+const cv=$('#confetti'),cx=cv.getContext('2d');let P=[],raf=0;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',()=>{fit();lights()});fit();
+const CC=['#f2c14e','#e5392b','#f6efe4','#1e6b45','#cfe0d6'];
+function burst(x,y,n=40,power=1){
+  if(REDUCED)return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(4+Math.random()*9)*power;
+    P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5*power,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*8,h:4+Math.random()*6,c:pick(CC),sh:Math.random()<.3?1:0,life:90+Math.random()*50})}
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function rain(ms=2600){
+  if(REDUCED)return;const t0=performance.now();
+  (function d(){if(performance.now()-t0>ms)return;for(let i=0;i<4;i++)P.push({x:Math.random()*innerWidth,y:-12,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:7+Math.random()*8,h:5+Math.random()*7,c:pick(CC),sh:Math.random()<.3?1:0,life:260});
+    if(!raf)raf=requestAnimationFrame(tick);setTimeout(d,60)})();
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.life>0&&p.y<cv.height+30);
+  for(const p of P){p.vy+=.28;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/30);
+    if(p.sh){cx.beginPath();cx.arc(0,0,p.w/2.2,0,7);cx.fill()}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  raf=P.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+function burstEl(el,n,pw){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n,pw)}
+
+/* ============ string lights ============ */
+function setScene(s,r){const k=s==='round'?SCN[r]:(SCN[s]||'hero');document.body.dataset.scene=(s==='round'?'round':s);
+  const el=document.querySelector('.scene-img');if(!el)return;const url='v3/art/s/'+k+(innerWidth<700?'-s':'')+'.webp';if(el.dataset.k===url)return;el.dataset.k=url;
+  const im=new Image();im.decoding='async';im.onload=()=>{if(el.dataset.k!==url)return;el.classList.remove('in');requestAnimationFrame(()=>{el.style.backgroundImage='url('+url+')';el.classList.add('in')})};im.src=url}
+function lights(){
+  const W=document.documentElement.clientWidth,segs=Math.max(4,Math.round(W/96)),sw=W/segs,sag=22,y0=8;
+  const cols=['#d4262f','#ffc43d','#e8650f','#fff2d8','#ff8fb1'];
+  let d='M0,'+y0,b='',k=0;
+  for(let i=0;i<segs;i++){const x0=i*sw,x1=x0+sw;d+=' Q'+(x0+sw/2)+','+(y0+sag*2)+' '+x1+','+y0;
+    for(const t of [.22,.5,.78]){const x=x0+sw*t,y=y0+4*t*(1-t)*sag,c=cols[k%cols.length],dl=((k*0.37)%2.4).toFixed(2);k++;
+      const ang=(t-.5)*34;
+      b+='<g class="bulb" style="animation-delay:-'+dl+'s" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(0)+')">'+
+         '<circle cy="18" r="17" fill="'+c+'" opacity=".22"/><rect x="-4" y="0" width="8" height="8" rx="2" fill="#1b0620"/>'+
+         '<path d="M-7,10 Q-7,28 0,29 Q7,28 7,10 Q0,6 -7,10Z" fill="'+c+'" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><ellipse cx="-2.5" cy="16" rx="1.8" ry="4" fill="#fff" opacity=".55"/></g>'}}
+  $('#lights').innerHTML='<svg width="'+W+'" height="62" viewBox="0 0 '+W+' 62"><path d="'+d+'" fill="none" stroke="#150418" stroke-width="3"/>'+b+'</svg>';
+}
+
+/* ============ HUD ============ */
+function hud(){
+  $('#hud').innerHTML=
+   '<button class="iconbtn" data-act="home" aria-label="Inizio / Home">'+IC('home')+'</button>'+
+   '<div class="chip" aria-label="Serie / Streak">'+IC('flame')+'<b id="sk">'+ST.streak+'</b></div>'+
+   '<div class="chip" aria-label="Stelle / Stars">'+IC('star')+'<b id="sr">'+ST.stars+'</b></div>'+
+   '<div class="spacer"></div>'+
+   (ST.screen!=='start'?'<button class="iconbtn musbtn '+(ST.mini?'act':'')+'" data-act="mini" aria-label="Musica / Music">'+IC('music')+'</button>':'')+
+   '<button class="speedbtn" data-act="speed" aria-label="Velocità voce / Voice speed">'+(ST.slow?IC('slow')+'<span>Lento</span>':IC('fast')+'<span>Normale</span>')+'</button>';
+  const pips=ROUNDS.map(r=>{const d=ST.done.has(r.n);return '<div class="pip '+(ST.screen==='round'&&ST.round===r.n?'cur':'')+' '+(d?'done':'')+'">'+(d?IC('check'):r.n)+'</div>'}).join('');
+  $('#pips').innerHTML=ST.screen==='start'?'':pips;
+}
+function bump(id){const el=$(id);if(el){el.textContent=el.id==='sk'?ST.streak:ST.stars;el.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:350})}}
+function gotRight(first,el){
+  if(first){ST.streak++;ST.stars++;ST.rstars++;if(ST.streak>ST.best){ST.best=ST.streak;try{localStorage.setItem('spn_best',ST.best)}catch(e){}}}
+  bump('#sk');bump('#sr');
+  if(el)burstEl(el,first?36:22,first?1:.8);
+  if(first&&(ST.streak===3||ST.streak===5||ST.streak===8||ST.streak%10===0&&ST.streak)){
+    const b=document.createElement('div');b.className='streakbanner';b.innerHTML=IC('flame')+' Serie di '+ST.streak+'!';document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1800);burst(innerWidth/2,140,70,1.3);
+  }
+}
+function missed(){ST.streak=0;bump('#sk')}
+const learn=w=>{if(w){LG.learned.add(w);LG.miss.delete(w)}};
+const miss=w=>{if(w&&!LG.learned.has(w))LG.miss.add(w)};
+function fb(kind,pair){const f=$('#fb');if(!f)return;f.innerHTML='<span class="'+kind+'" key="'+Math.random()+'">'+pair[0]+'<small>'+pair[1]+'</small></span>'}
+
+/* ============ views ============ */
+const stage=$('#stage');
+function go(screen,round){
+  stopVoice();stopClip(true);
+  ST.screen=screen;ST.round=round||0;setScene(screen,ST.round);if(screen!=='start'&&!song.paused)ST.mini=true;hud();showMini();
+  if(screen==='start')start();else if(screen==='end')endScreen();
+  else if(screen==='done')roundDone();
+  else [null,flipRound,matchRound,(ST.ver==='classica'?listenRound:napRound),songRound,festeRound][round]();
+  window.scrollTo(0,0);
+}
+function start(){setTimeout(syncPlayers,0);
+  stage.innerHTML='<div class="view vstart">'+switchHTML()+
+   '<section class="hero"><div class="hcopy"><div class="kicker">Il tormentone di Natale</div>'+
+   '<h1 class="bigtitle">Sarà perché <span>Natale</span></h1>'+
+   '<p class="sub">Learn the song, the words, and how Italians really do the holidays.</p>'+
+   '<div class="row"><button class="btn" data-act="begin">Cominciamo! '+IC('arrow')+'</button><button class="btn red" data-act="video">'+IC('video')+' Guarda il video</button></div>'+
+   '<div class="hook"><button class="spk sm" data-say="Sarà perché Natale! Vola vola si va" aria-label="Ascolta">'+IC('spk')+'</button><q>Sarà perché Natale!</q></div></div>'+
+   '<div class="hside">'+playerHTML()+'</div></section>'+
+   '<div class="lower"><div class="tiles">'+ROUNDS.map(r=>'<button class="tile'+(r.isNew?' hot':'')+'" data-round="'+r.n+'"><span class="tart" style="background-image:url(v3/art/s/'+TART[r.n]+'-s.webp)" aria-hidden="true"></span><span class="tmeta"><i>'+r.n+'</i><span>'+r.name+' <small>'+r.en+'</small></span></span>'+(r.isNew?'<span class="new">New</span>':'')+IC('arrow')+'</button>').join('')+'</div>'+
+   goalsHTML(false)+'</div>'+
+   creditHTML+'</div>';
+}
+/* --- 1 flip cards --- */
+let FL=null;
+function flipRound(){
+  const std=V.map(v=>({it:v.it,say:v.it,en:v.en,e:v.e}));
+  const cards=ST.ver==='classica'?shuffle(std).slice(0,8):shuffle(std).slice(0,5).concat(shuffle(N.map(n=>({it:n.nap,say:n.say,en:n.en,e:n.e,nap:n.ita}))).slice(0,3));
+  FL={cards:cards,i:0,back:false,seen:new Set()};
+  drawFlip();
+}
+function drawFlip(){
+  const c=FL.cards[FL.i],last=FL.i===FL.cards.length-1;
+  stage.innerHTML='<div class="view"><h2 class="rtitle">Carte</h2><p class="how">Tap the card to flip it and see the English.</p>'+
+   '<div class="deck"><button class="flip '+(FL.back?'back':'')+'" id="flip" data-act="flip" aria-label="Gira la carta / Flip the card">'+
+     '<div class="face ft">'+emo(c.e)+'<div class="word">'+c.it+'</div>'+(c.nap?'<span class="tag">NAPOLETANO</span>':'')+'<div class="hint">tocca per girare · tap to flip</div></div>'+
+     '<div class="face bk" style="border-radius:26px">'+emo(c.e,'')+'<div class="word">'+c.en+'</div><div class="itsm">'+c.it+(c.nap?' = <b>'+c.nap+'</b> <span class="tag ita">ITALIANO</span>':'')+'</div></div>'+
+   '</button></div>'+
+   '<div class="row"><button class="btn red" data-act="fprev" '+(FL.i===0?'disabled':'')+' aria-label="Indietro">‹</button>'+
+   '<button class="spk" data-say="'+c.say.replace(/"/g,'')+'" aria-label="Ascolta">'+IC('spk')+'</button>'+
+   '<button class="btn" data-act="fnext">'+(last?'Finito ✓':'Avanti ›')+'</button></div>'+
+   '<div class="dots">'+FL.cards.map((_,k)=>'<i class="dot '+(k===FL.i?'on':k<FL.i?'past':'')+'"></i>').join('')+'</div></div>';
+}
+/* --- generic match --- */
+let M=null;
+function matchGame(items,kind){
+  M={items,kind,sel:null,left:items.map(x=>x.id),right:shuffle(items.map(x=>x.id)),done:new Set(),miss:new Set(),busy:false};
+  const nap=kind==='nap';
+  const L1=nap?'Napoletano <span class="tag">NAP</span>':'Parola';
+  const R1=nap?'Italiano <span class="tag ita">ITA</span>':'Immagine';
+  stage.innerHTML='<div class="view"><h2 class="rtitle">'+(nap?'Napoletano o italiano?':'Abbina!')+'</h2>'+
+   '<p class="how">'+(nap?'Tap a Neapolitan word, then its standard Italian.':'Tap a word, then its picture.')+'<small>'+(nap?'Neapolitan on the left · Italian on the right':'6 pairs · tap a word to hear it')+'</small></p>'+
+   '<div class="mgrid"><div class="colhead">'+L1+'</div><div class="colhead">'+R1+'</div>'+
+   '<div class="col" id="cl"></div><div class="col" id="cr"></div></div><div class="fb" id="fb" aria-live="polite"></div></div>';
+  paintMatch();
+}
+function paintMatch(){
+  const nap=M.kind==='nap',g=id=>M.items.find(x=>x.id===id);
+  $('#cl').innerHTML=M.left.map(id=>{const x=g(id),d=M.done.has(id),s=M.sel&&M.sel.side==='L'&&M.sel.id===id;
+    return '<button class="cell '+(nap?'nap ':'')+(d?'done ':'')+(s?'sel':'')+'" data-side="L" data-id="'+id+'" aria-label="'+x.label+'">'+
+      (nap?emo(x.e):'')+'<span class="lbl"><span>'+x.left+'</span>'+(d&&!nap?'<small>'+x.en+'</small>':'')+'</span></button>'}).join('');
+  $('#cr').innerHTML=M.right.map(id=>{const x=g(id),d=M.done.has(id),s=M.sel&&M.sel.side==='R'&&M.sel.id===id;
+    return '<button class="cell '+(nap?'nap ':'')+(d?'done ':'')+(s?'sel':'')+'" data-side="R" data-id="'+id+'" aria-label="'+(nap?x.ita:x.en)+'">'+
+      (nap?'<span class="lbl"><span>'+x.ita+'</span><small>'+x.en+'</small></span>':emo(x.e))+'</button>'}).join('');
+}
+async function matchTap(btn){
+  if(M.busy)return;const side=btn.dataset.side,id=btn.dataset.id;if(M.done.has(id))return;
+  const it=M.items.find(x=>x.id===id);
+  say(side==='L'||M.kind!=='nap'?it.say:it.ita,null);
+  if(!M.sel||M.sel.side===side){M.sel={side,id};paintMatch();
+    if(M.sel&&!M.firstHint){M.firstHint=1}return}
+  const a=M.sel,ok=a.id===id;
+  if(ok){
+    M.done.add(id);M.sel=null;const first=!M.miss.has(id);paintMatch();if(first)learn(it.left);else miss(it.left);if(M.kind==='nap'&&first)LG.napOk++;
+    const cell=document.querySelector('#cl [data-id="'+id+'"]');gotRight(first,cell);
+    fb('good',pick(PRAISE));say(it.say,null);
+    if(M.done.size===M.items.length){M.busy=true;await wait(1100);go('done',ST.round)}
+  }else{
+    M.miss.add(a.id);M.miss.add(id);missed();M.busy=true;{const L1=M.items.find(x=>x.id===(a.side==='L'?a.id:id));if(L1)miss(L1.left)}
+    /* shake only the two cells the student tapped — never the correct partner */
+    for(const el of document.querySelectorAll('.cell.sel,[data-side="'+side+'"][data-id="'+id+'"]'))el.classList.add('shake');
+    fb('oops',pick(TRY));await wait(480);M.sel=null;M.busy=false;paintMatch();
+  }
+}
+function matchRound(){
+  const items=pickSet(V).map(v=>({id:v.id,left:v.it,label:v.it,say:v.it,en:v.short||v.en,e:v.e}));
+  matchGame(items,'vocab');
+}
+/* 6 random items, never two from the same picture/meaning group */
+function pickSet(arr){const used=new Set(),out=[];for(const n of shuffle(arr)){if(n.g&&used.has(n.g))continue;if(n.g)used.add(n.g);out.push(n);if(out.length===6)break}return out}
+const pickNap=()=>pickSet(N);
+function napRound(){
+  matchGame(pickNap().map(n=>({id:n.id,left:n.nap,label:n.nap,say:n.say,ita:n.ita,en:n.en,e:n.e})),'nap');
+}
+/* --- 4 complete the song --- */
+let S=null;
+function songRound(){S={qs:shuffle(L).slice(0,6),i:0};drawSong()}
+function drawSong(){
+  const q=S.qs[S.i];S.q=q;S.tried=false;S.ok=false;
+  const opts=shuffle([q.a].concat(q.d));
+  stage.innerHTML='<div class="view"><h2 class="rtitle">Canta!</h2><p class="how">Pick the missing word.<small>'+(S.i+1)+' / '+S.qs.length+'</small></p>'+
+   '<div class="qcard retro">'+emo(q.e)+'<div class="line">'+q.pre+'<span class="gap" id="gap">'+q.a+'</span>'+q.post+'</div><div class="gloss">'+q.en+'</div>'+
+   '<div class="qtools"><button class="spk" id="lineSpk" aria-label="Ascolta la frase">'+IC('spk')+'</button>'+(CLIPS[norm(q.pre+q.a+q.post)]?'<button class="sung" data-act="sung" aria-label="Ascolta la frase cantata">'+IC('music')+' Cantata</button>':'')+'</div></div>'+
+   '<div class="choices">'+opts.map(o=>'<div class="choice"><button class="spk sm" data-say="'+o+'" aria-label="Ascolta '+o+'">'+IC('spk')+'</button><button class="opt" data-opt="'+o+'">'+o+'</button></div>').join('')+'</div>'+
+   '<div class="fbrow"><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div></div>';
+}
+function lineText(q,fill){return q.pre+(fill?q.a:'… … …')+q.post}
+function songTap(btn){
+  if(S.ok)return;const w=btn.dataset.opt,q=S.q;
+  if(w===q.a){
+    S.ok=true;const first=!S.tried;btn.classList.add('yes');$('#gap').classList.add('filled');LG.songTotal++;if(first)LG.songFirst++;else miss(q.a);
+    document.querySelectorAll('.opt').forEach(o=>{if(o!==btn)o.classList.add('no')});
+    gotRight(first,btn);fb('good',pick(PRAISE));sayLine(q,true,$('#lineSpk'));
+    $('#nx').innerHTML='<button class="btn" data-act="snext">'+(S.i===S.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
+  }else{
+    S.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY));
+  }
+}
+/* --- round done / end --- */
+function roundDone(){
+  ST.done.add(ST.round);hud();
+  const last=ST.round===5,m=pick(['Che bravi!','Bravi bravi!','Grande!','Che bello!']);
+  stage.innerHTML='<div class="view"><h2 class="bigtitle bravi" style="margin-top:36px">'+m+'</h2>'+
+   '<div class="retro stat" style="margin-top:14px;min-width:220px"><b>'+(ST.rstars?IC('star')+' '+ST.rstars:IC('check'))+'</b><span>'+(ST.rstars?'stelle in questo round':'round completato')+'</span></div>'+
+   '<div class="row"><button class="btn" data-act="next">'+(last?'Fine':'Round '+(ST.round+1)+' ›')+'</button></div></div>';
+  burst(innerWidth/2,innerHeight*.35,90,1.3);
+}
+function endScreen(){
+  stage.innerHTML='<div class="view"><h1 class="bigtitle bravi" style="margin-top:30px">Bravissimi!</h1>'+
+   '<div class="stats"><div class="retro stat"><b>'+IC('star')+' '+ST.stars+'</b><span>stelle · stars</span></div><div class="retro stat"><b>'+IC('flame')+' '+ST.best+'</b><span>serie record · best streak</span></div></div>'+
+   goalsHTML(true)+reviewHTML()+
+   '<div class="etu"><b>E tu?</b> Tell a partner 2 things about YOUR holidays: <i>A Natale mangio… · Per il mio compleanno…</i></div>'+
+   '<div class="row"><button class="btn red" data-act="again">Gioca ancora '+IC('loop')+'</button></div>'+
+   '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="home">'+IC('home')+' Inizio</button></div>'+creditHTML+'</div>';
+  rain(3200);burst(innerWidth*.25,innerHeight*.4,80,1.4);burst(innerWidth*.75,innerHeight*.4,80,1.4);
+}
+/* ============ version switch + Classica rounds ============ */
+function setVersion(v,init){
+  ST.ver=v;try{localStorage.setItem('spn_ver',v)}catch(e){}
+  const C=v==='classica';
+  V=C?V_C:V_N;N=C?[]:N_N;L=C?L_C:L_N;CLIPS=C?CLIPS_C:CLIPS_N;SL=C?SL_C:SL_N;ROUNDS=C?ROUNDS_C:ROUNDS_N;
+  document.body.dataset.ver=v;
+  if(init)return;
+  stopVoice();stopClip();song.pause();song.src=SONGSRC[v];song.load();
+  ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();LG=LOG0();ST.round=0;syncPlayers(0);
+}
+function switchHTML(){return '<div class="vswitch" role="radiogroup" aria-label="Versione / Version">'+
+  [['classica',IC('tree'),'Classica'],['napoli',IC('pizza'),'Napoli Mix']].map(x=>'<button class="vs '+(ST.ver===x[0]?'on':'')+'" role="radio" aria-checked="'+(ST.ver===x[0])+'" data-ver="'+x[0]+'"><span class="vi">'+x[1]+'</span> '+x[2]+'</button>').join('')+'</div>'}
+let LS=null;
+function listenRound(){
+  const pool=shuffle(V).slice(0,6),modes=shuffle(['pic','pic','pic','word','word','word']);
+  LS={qs:pool.map((v,i)=>({v,mode:modes[i]})),i:0};drawListen();
+}
+function drawListen(){
+  const q=LS.qs[LS.i],v=q.v;LS.q=q;LS.ok=false;LS.tried=false;
+  const others=shuffle(V.filter(x=>x.id!==v.id&&x.e!==v.e&&x.it!==v.it&&!(v.g&&x.g===v.g))).slice(0,2),opts=shuffle([v].concat(others));
+  const pic=q.mode==='pic';
+  stage.innerHTML='<div class="view"><h2 class="rtitle">Ascolta!</h2><p class="how">'+(pic?'Listen, then tap the picture.':'Listen, then tap the word.')+'<small>'+(LS.i+1)+' / '+LS.qs.length+'</small></p>'+
+   '<div class="qcard retro lcard"><div id="lcont"><div class="lhint">'+IC('listen')+'</div><div class="gloss">Tocca '+IC('spk')+' · Tap '+IC('spk')+' to hear the word</div></div>'+
+   '<button class="spk xl" id="lsn" data-say="'+v.it+'" aria-label="Ascolta">'+IC('spk')+'</button></div>'+
+   (pic?'<div class="lgrid">'+opts.map(o=>'<button class="ltile" data-lid="'+o.id+'" aria-label="'+o.en+'">'+emo(o.e)+'</button>').join('')+'</div>'
+       :'<div class="choices">'+opts.map(o=>'<div class="choice"><button class="spk sm" data-say="'+o.it+'" aria-label="Ascolta '+o.it+'">'+IC('spk')+'</button><button class="opt" data-lid="'+o.id+'">'+o.it+'</button></div>').join('')+'</div>')+
+   '<div class="fbrow"><div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div></div></div>';
+  setTimeout(()=>{if(LS&&LS.q===q&&ST.screen==='round'&&ST.round===3)say(v.it,$('#lsn'))},350);
+}
+function listenTap(btn){
+  if(LS.ok)return;const v=LS.q.v;
+  if(btn.dataset.lid===v.id){
+    LS.ok=true;const first=!LS.tried;btn.classList.add('yes');if(first)learn(v.it);else miss(v.it);
+    document.querySelectorAll('[data-lid]').forEach(o=>{if(o!==btn)o.classList.add('no')});
+    $('#lcont').innerHTML=emo(v.e)+'<div class="line">'+v.it+'</div><div class="gloss">'+v.en+'</div>';
+    gotRight(first,btn);fb('good',pick(PRAISE));say(v.it,$('#lsn'));
+    $('#nx').innerHTML='<button class="btn" data-act="lnext">'+(LS.i===LS.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
+  }else{LS.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY));setTimeout(()=>{if(!LS.ok)say(v.it,$('#lsn'))},700)}
+}
+/* ============ round 5 · Le feste in Italia · © 2026 Assunta Scotto ============ */
+const qa=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fname=id=>{const h=FESTE.find(x=>x.id===id);return h?h.name:id};
+let F=null;
+function fkick(n,right){return '<div class="kicker" style="display:flex;justify-content:space-between;gap:8px"><span>Round 5 · Step '+n+' of 3</span><span style="color:var(--mist)">'+right+'</span></div>'}
+function festeRound(){F={i:0,seen:new Set(),q:0,qs:[],s:0,e:null,mine:[]};LG.feste=true;drawFeste()}
+function drawFeste(){
+  F.seen.add(F.i);const h=FESTE[F.i],last=F.i===FESTE.length-1;
+  stage.innerHTML='<div class="view">'+fkick(1,(F.i+1)+' / '+FESTE.length)+
+   '<h2 class="rtitle">Le feste in Italia</h2><p class="how">Read each tradition. Tap ▶ to hear it in Italian.</p>'+
+   '<div class="ftabs">'+FESTE.map((x,k)=>'<button class="ftab'+(k===F.i?' on':'')+(F.seen.has(k)?' seen':'')+'" data-ftab="'+k+'" aria-pressed="'+(k===F.i)+'">'+x.name+'</button>').join('')+'</div>'+
+   '<section class="fcard"><div class="fhead"><h3>'+h.name+'</h3><span>'+h.date+'</span></div><div class="fitems">'+
+   h.items.map(it=>'<div class="fitem"><button class="spk" data-say="'+qa(it[0].replace(/[«»!]/g,''))+'" aria-label="Ascolta: '+qa(it[0])+'">'+IC('play')+'</button><div><b>'+it[0]+(it[2]?'<span class="napt">A Napoli</span>':'')+'</b><span>'+it[1]+'</span></div></div>').join('')+
+   '<p class="fgreet">Si dice: '+h.greet+'<small>You say: '+h.greetEn+'</small></p></div></section>'+
+   '<div class="fnav"><button class="btn ghost" data-act="fprevc"'+(F.i===0?' disabled':'')+'>‹ Indietro</button><button class="btn" data-act="fnextc">'+(last?'Quiz ›':FESTE[F.i+1].name+' ›')+'</button></div></div>';
+}
+function startFesteQuiz(){
+  const ids=FESTE.map(h=>h.id);
+  F.q=0;F.qs=shuffle(FQ).map(q=>Object.assign({},q,{opts:shuffle([q.a].concat(shuffle(ids.filter(x=>x!==q.a)).slice(0,3)))}));
+  drawFesteQuiz();
+}
+function drawFesteQuiz(){
+  const q=F.qs[F.q];F.tried=false;F.ok=false;
+  stage.innerHTML='<div class="view">'+fkick(2,(F.q+1)+' / '+F.qs.length)+
+   '<div class="fbar"><i style="width:'+Math.round(F.q/F.qs.length*100)+'%"></i></div>'+
+   '<h2 class="rtitle">Che festa è?</h2><p class="how">Which holiday is it? Tap the right one.</p>'+
+   '<div class="fq"><small>La tradizione</small><p>'+q.t+'</p><span class="en">'+q.en+'</span><div class="fbtns"><button class="pill" data-say="'+qa(q.t)+'">'+IC('play')+' Ascolta</button></div></div>'+
+   '<div class="fopts">'+q.opts.map(id=>'<button class="fopt" data-fopt="'+id+'">'+fname(id)+'</button>').join('')+'</div>'+
+   '<div class="fb" id="fb" aria-live="polite"></div><div id="fx"></div></div>';
+}
+function festeQuizTap(btn){
+  if(F.ok)return;const q=F.qs[F.q];
+  if(btn.dataset.fopt===q.a){
+    F.ok=true;const first=!F.tried;btn.classList.add('yes');
+    document.querySelectorAll('.fopt').forEach(o=>{if(o!==btn)o.classList.add('no')});
+    LG.fqTotal++;if(first)LG.fqFirst++;else miss(q.t);
+    gotRight(first,btn);$('#fb').innerHTML='';
+    const last=F.q===F.qs.length-1;
+    $('#fx').innerHTML='<div class="fexp"><b>'+pick(PRAISE)[0]+' '+fname(q.a)+'.</b><small>'+q.why+'</small></div>'+
+      '<div class="row"><button class="btn" data-act="fqnext">'+(last?'Tocca a te ›':'Avanti ›')+'</button></div>';
+    say(q.t,null);
+  }else{F.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY))}
+}
+function startBuild(){F.s=0;F.e=null;drawBuild()}
+function sentence(){const s=BUILD[F.s],e=s.ends[F.e];return{it:s.it+' '+e[0].replace(/[«»]/g,'')+'.',html:s.it+' <em>'+e[0]+'.</em>',en:s.en+' '+e[1]+'.'}}
+function drawBuild(){
+  const s=BUILD[F.s],has=F.e!==null,se=has?sentence():null;
+  stage.innerHTML='<div class="view">'+fkick(3,'Frasi: '+F.mine.length)+
+   '<h2 class="rtitle">Tocca a te</h2><p class="how">Build a true sentence about YOUR holidays: pick a start, then an ending.</p>'+
+   '<div class="fbox"><small>La mia frase · My sentence</small><p class="fsent'+(has?'':' empty')+'" aria-live="polite">'+(has?se.html:s.it+' …')+'</p><small>'+(has?se.en:s.en+' …')+'</small>'+
+   '<div class="fbtns"><button class="pill" data-act="fsay"'+(has?'':' disabled')+'>'+IC('play')+' Ascolta</button><button class="pill line" data-act="fcopy"'+(has?'':' disabled')+'>Copia</button></div></div>'+
+   '<span class="flab">1 · Comincia · Start</span><div class="fstarts">'+BUILD.map((b,k)=>'<button class="fchip'+(k===F.s?' on':'')+'" data-fs="'+k+'" aria-pressed="'+(k===F.s)+'">'+b.it+'…</button>').join('')+'</div>'+
+   '<span class="flab">2 · Finisci · Finish</span><div class="fends">'+s.ends.map((e,k)=>'<button class="fchip'+(k===F.e?' on':'')+'" data-fe="'+k+'" aria-pressed="'+(k===F.e)+'">'+e[0]+'</button>').join('')+'</div>'+
+   (F.mine.length?'<span class="flab">Le mie frasi · My sentences</span><ol class="fmine">'+F.mine.map(m=>'<li>'+m+'</li>').join('')+'</ol>':'')+
+   '<div class="fsay"><b>Ora parla.</b> Say 3 of your sentences out loud. Record them on Vocaroo and turn the link in on Google Classroom.</div>'+
+   '<div class="row"><button class="btn" data-act="fdone">Finito ✓</button></div></div>';
+}
+function buildPicked(){
+  const se=sentence(),isNew=!LG.sent.has(se.it);
+  if(isNew){LG.sent.add(se.it);F.mine.push(se.it)}
+  drawBuild();say(se.it,null);
+  if(isNew)gotRight(true,document.querySelector('.fsent'));
+}
+function copySentence(btn){
+  if(F.e===null)return;const txt=sentence().it;
+  const ok=()=>{btn.textContent='Copiato ✓'},no=()=>{btn.textContent='Copy blocked'};
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}
+}
+/* ============ goals: start (Oggi impari) and end (Ho imparato) ============ */
+function goalsHTML(end){
+  const nap=ST.ver==='napoli',mk=(c,m)=>'<span class="mk" style="background:'+c+'">'+m+'</span>';
+  const OK=mk('#1e6b45','✓'),TODO=mk('#e5392b','!'),NONE=mk('#8a8578','–');
+  const w=new Set([...LG.learned,...LG.seenW]).size,
+    G=[
+     ['name 10+ Christmas words from the song.',
+      w?(w>=10?OK:TODO):NONE,
+      w?w+' words practiced ('+LG.learned.size+' right on the first try)'+(w<10?' · aim for 10':''):'Not played yet: Carte, Abbina, Ascolta'],
+     ['complete and sing lines of the song.',
+      LG.songTotal?(LG.songFirst*2>=LG.songTotal?OK:TODO):NONE,
+      LG.songTotal?LG.songFirst+' of '+LG.songTotal+' on the first try':'Not played yet: Canta'],
+     ['say what Italians do and eat on Natale, Capodanno, la Befana, Ferragosto and birthdays.',
+      LG.fqTotal?(LG.fqFirst>=Math.ceil(LG.fqTotal*.6)?OK:TODO):NONE,
+      LG.fqTotal?'Che festa è?: '+LG.fqFirst+' of '+LG.fqTotal+' on the first try':'Not played yet: Le feste'],
+     ['talk about my own holidays: A Natale mangio…',
+      LG.sent.size?(LG.sent.size>=3?OK:TODO):NONE,
+      LG.sent.size?LG.sent.size+(LG.sent.size===1?' sentence':' sentences')+(LG.sent.size<3?' · build '+(3-LG.sent.size)+' more':''):'Not played yet: Tocca a te']
+    ];
+  if(nap)G.push(['tell Neapolitan from standard Italian.',LG.napOk?(LG.napOk>=4?OK:TODO):NONE,LG.napOk?LG.napOk+' Neapolitan pairs right on the first try':'Not played yet: Napoletano?']);
+  return '<section class="goals"><h2>'+(end?'Ho imparato <small>What I learned</small>':'Oggi impari <small>Today’s goals</small>')+'</h2>'+
+    G.map((g,k)=>'<div class="goal">'+(end?g[1]:'<b>'+(k+1)+'</b>')+'<span>I can '+g[0]+(end?'<small>'+g[2]+'</small>':'')+'</span></div>').join('')+
+    (end?'':'<p class="gnote">'+(nap?'Napoli Mix adds goal 5: I can tell Neapolitan from standard Italian.':'Switch to Napoli Mix to also learn Neapolitan.')+'</p>')+'</section>';
+}
+function reviewHTML(){
+  const w=[...LG.miss].slice(0,8);
+  return '<span class="flab">Ripassa · Review these</span>'+(w.length?'<div class="rev">'+w.map(x=>'<button class="revb" data-say="'+qa(x)+'">'+IC('play')+' '+x+'</button>').join('')+'</div>':'<p class="how" style="margin:0">Nothing missed. Perfetto!</p>');
+}
+
+/* ============ events ============ */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='lineSpk'){sayLine(S.q,S.ok,t);return}
+  if(t.dataset.ver){if(t.dataset.ver!==ST.ver){setVersion(t.dataset.ver);hud();start();syncPlayers()}return}
+  if(t.dataset.lid){listenTap(t);return}
+  if(t.dataset.ftab!==undefined){F.i=+t.dataset.ftab;drawFeste();return}
+  if(t.dataset.fopt){festeQuizTap(t);return}
+  if(t.dataset.fs!==undefined){F.s=+t.dataset.fs;F.e=null;drawBuild();return}
+  if(t.dataset.fe!==undefined){F.e=+t.dataset.fe;buildPicked();return}
+  if(t.dataset.say){say(t.dataset.say,t);return}
+  if(t.dataset.opt){songTap(t);return}
+  if(t.dataset.side){matchTap(t);return}
+  if(t.dataset.round){ST.rstars=0;go('round',+t.dataset.round);return}
+  switch(t.dataset.act){
+    case'fprevc':if(F.i>0){F.i--;drawFeste()}break;
+    case'fnextc':if(F.i<FESTE.length-1){F.i++;drawFeste()}else startFesteQuiz();break;
+    case'fqnext':if(F.q<F.qs.length-1){F.q++;drawFesteQuiz()}else startBuild();break;
+    case'fsay':if(F.e!==null)say(sentence().it,t);break;
+    case'fcopy':copySentence(t);break;
+    case'fdone':go('done',5);break;
+    case'lnext':if(LS.i<LS.qs.length-1){LS.i++;drawListen()}else go('done',3);break;
+    case'pplay':togglePlay();break;
+    case'pback':skip(-10);break;
+    case'pfwd':skip(10);break;
+    case'ploop':song.loop=!song.loop;syncPlayers();break;
+    case'mini':ST.mini=!ST.mini;showMini();hud();break;
+    case'video':openVideo();break;
+    case'vclose':closeVideo();break;
+    case'sung':playClip(S.q,t);break;
+    case'home':ST.done=new Set();ST.streak=0;ST.stars=0;go('start');break;
+    case'begin':ST.rstars=0;ST.streak=0;ST.stars=0;ST.done=new Set();LG=LOG0();go('round',1);break;
+    case'speed':ST.slow=!ST.slow;try{localStorage.setItem('spn_slow',ST.slow?'1':'0')}catch(e){}hud();say('Sarà perché Natale',null);break;
+    case'flip':{FL.back=!FL.back;$('#flip').classList.toggle('back',FL.back);
+      if(FL.back){say(FL.cards[FL.i].say,null);FL.seen.add(FL.i);LG.flip=Math.max(LG.flip,FL.seen.size);LG.seenW.add(FL.cards[FL.i].it);burstEl($('#flip'),14,.6)}break}
+    case'fprev':if(FL.i>0){FL.i--;FL.back=false;drawFlip()}break;
+    case'fnext':if(FL.i<FL.cards.length-1){FL.i++;FL.back=false;drawFlip()}else go('done',1);break;
+    case'snext':if(S.i<S.qs.length-1){S.i++;drawSong()}else go('done',4);break;
+    case'next':ST.rstars=0;if(ST.round>=5)go('end');else go('round',ST.round+1);break;
+    case'again':ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();LG=LOG0();go('round',1);break;
+  }
+});
+setVersion(ST.ver,true);lights();hud();setScene('start',0);start();syncPlayers();
+/* v3: twinkling lights + gentle parallax (off with reduced motion) */
+(function(){const tw=document.querySelector('.twinkle');let h='';for(let i=0;i<22;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*70).toFixed(1)+'%;animation-delay:-'+(Math.random()*4).toFixed(2)+'s;animation-duration:'+(3+Math.random()*3).toFixed(2)+'s"></i>'}tw.innerHTML=h;
+ if(REDUCED)return;const img=document.querySelector('.scene-img');let tx=0,ty=0,sy=0,q=0;
+ const ap=()=>{q=0;img.style.setProperty('--px',(tx).toFixed(1)+'px');img.style.setProperty('--py',(ty+sy).toFixed(1)+'px')};
+ const sch=()=>{if(!q)q=requestAnimationFrame(ap)};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5)*-14;ty=(e.clientY/innerHeight-.5)*-10;sch()},{passive:true});
+ addEventListener('scroll',()=>{sy=Math.max(-24,-scrollY*.04);sch()},{passive:true});})();
+</script>
+</body>
+</html>

@@ -22,12 +22,12 @@
  "url":"https://appuccinohub.github.io/sara-perche-natale-vocab/v2/"}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a0b2e">
+<meta name="theme-color" content="#0f2a22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <title>Sarà perché Natale · Vocabolario — Assunta Scotto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --plum:#2a0b2e; --plum2:#4d1655; --plum3:#6e2166;
@@ -280,6 +280,148 @@ body.minion #app{padding-bottom:84px}
   .opt{min-height:58px}.choices{gap:8px;margin-top:10px}
   footer{display:none}
 }
+
+/* ================= v3 look (approved 2026-12-16): pine, paper, red, gold · Anton + Manrope ================= */
+:root{--plum:#10140f;--plum2:#16382d;--plum3:#5b5a52;--orange:#c9962b;--red:#e5392b;--gold:#f2c14e;--cream:#f6efe4;--teal:#1e6b45;
+  --pine:#0f2a22;--mist:#cfe0d6;--line:rgba(246,239,228,.3);--head:'Anton','Impact','Arial Narrow',sans-serif;
+  --disp:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--pine);font-weight:700}
+body::before,#lights,.record,.dada{display:none!important}
+.hud{padding-top:14px}
+.chip{border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.22)}
+.chip b{font-family:var(--head);font-size:24px}
+.iconbtn,.speedbtn{background:transparent;border:1px solid var(--line);border-radius:10px}
+.iconbtn.musbtn.act,.iconbtn.act{background:var(--gold);color:var(--plum);box-shadow:none}
+.pip{border-radius:8px;border:1px solid var(--line);font-family:var(--head);background:rgba(0,0,0,.22)}
+.pip.cur{background:var(--red);border-color:var(--red);transform:none;box-shadow:none;color:#fff}
+.pip.done{background:var(--gold);border-color:var(--gold);color:var(--plum)}
+.view{align-items:stretch;max-width:640px}
+.rtitle,.bigtitle,.ptitle,.stat b{font-family:var(--head);font-weight:400;text-transform:uppercase;text-shadow:none;transform:none;letter-spacing:.005em}
+.rtitle{text-align:left;font-size:clamp(36px,7vw,52px);line-height:.95;margin:10px 0 4px}
+.how{text-align:left;color:var(--mist);font-weight:500;max-width:none}
+.bigtitle{text-align:left;line-height:.92;margin:18px 0 6px;font-size:clamp(56px,13vw,96px)}
+.bigtitle span{display:inline;font-size:1em;color:var(--red)}
+.sub{text-align:left;color:var(--mist);font-weight:500;margin:8px 0 4px}
+.retro,.deck,.face.ft{box-shadow:none;border-radius:14px}
+.retro{background:var(--cream);color:var(--plum)}
+.face.bk{background:var(--gold);border-radius:14px}
+.word,.line,.opt,.vs,.sung,.btn{font-family:var(--disp);font-weight:800}
+.word{letter-spacing:-.01em}
+.btn{border-radius:12px;box-shadow:none;font-size:clamp(18px,3.6vw,22px);min-height:56px;font-weight:800}
+.btn:active{box-shadow:none;transform:translateY(2px)}
+.btn.red{box-shadow:none;color:#fff}.btn.red:active{box-shadow:none}
+.row{justify-content:flex-start}
+.spk{border:0;box-shadow:none;background:var(--plum);color:var(--cream);font-size:22px}
+.spk:active{box-shadow:none;transform:scale(.95)}
+.view>.row .spk,.choice .spk,.hook .spk{background:var(--cream);color:var(--plum)}
+.fb .good{background:var(--teal);color:#fff;border-radius:12px}
+.fb .oops{border:1px solid var(--gold);border-radius:12px;background:transparent}
+.fb span{border-radius:12px}
+.tag{border-radius:6px;letter-spacing:.02em}
+.cell{border-radius:12px;box-shadow:none;border:2px solid transparent;font-weight:800}
+.cell.sel{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.45);transform:none}
+.cell.done{background:rgba(246,239,228,.55);box-shadow:none}
+.cell.done::after{color:var(--teal)}
+.opt{border-radius:12px;box-shadow:none;font-size:clamp(22px,4.6vw,30px)}
+.opt:active{box-shadow:none;transform:translateY(2px)}
+.opt.no{background:transparent;border:1px solid var(--line);color:#8aa497}
+.opt.yes{background:var(--teal);box-shadow:none}
+.gap{border-bottom-color:var(--red)}
+.ltile{border-radius:12px;box-shadow:none}
+.ltile.yes{background:var(--gold);border-color:var(--teal);box-shadow:0 0 0 3px rgba(30,107,69,.6)}
+.vswitch{border-radius:12px;border:0;background:rgba(0,0,0,.25);padding:4px;width:100%;max-width:none}
+.vs{border-radius:9px;font-size:clamp(16px,3.6vw,19px);min-height:48px}
+.vs.on{background:var(--cream);color:var(--plum);box-shadow:none}
+.player{border-radius:14px}
+.ptitle{color:var(--plum);font-size:clamp(22px,4.4vw,28px)}
+.pl-line{font-family:var(--disp);font-weight:800}
+.pb{border-radius:50%;border:0;box-shadow:none;background:var(--plum)}
+.pb.big{background:var(--red);box-shadow:none}
+.ploop{border-radius:12px;border:1px solid var(--plum);background:transparent}
+.ploop.on{background:var(--gold);box-shadow:none}
+.mini{background:var(--plum2);border-top:1px solid var(--gold);box-shadow:none}
+.mb{border:0}
+.sung{border-radius:999px;border:0;box-shadow:none;background:var(--red);color:#fff;font-size:17px}
+.stat{border-radius:12px;padding:10px 16px;text-align:left}
+.stat b{color:var(--red);font-size:44px;line-height:1}
+.streakbanner{font-family:var(--head);text-transform:uppercase;border-radius:12px;border:0;background:var(--red);box-shadow:none}
+.vbox video{border:1px solid var(--gold);box-shadow:none;border-radius:12px}
+footer{color:var(--mist)}
+.credit{text-align:left;color:var(--mist);font-weight:500}
+/* start screen */
+.kicker{font-size:14px;color:var(--gold);margin-top:14px}
+.goals{background:var(--cream);color:var(--plum);border-radius:14px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.goals h2{margin:0;font-family:var(--head);font-weight:400;font-size:28px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.goals h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--plum3);text-transform:none}
+.goal{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;border-top:1px solid #d9d0bf;padding-top:9px;font-size:16px;line-height:1.35}
+.goal b{font-family:var(--head);font-weight:400;font-size:22px;line-height:1;color:var(--red)}
+.goal .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.goal small{display:block;font-size:13px;font-weight:500;color:var(--plum3)}
+.goals .gnote{margin:0;font-size:13px;color:var(--plum3)}
+.tiles{display:flex;flex-direction:column;gap:8px;max-width:none;margin-top:16px}
+.tile{flex-direction:row;justify-content:flex-start;gap:10px;min-height:56px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);font-size:17px;text-align:left}
+.tile i{font-family:var(--head);font-size:22px;color:var(--gold);width:24px}
+.tile small{font-size:13px;font-weight:500;color:var(--mist)}
+.tile .new{margin-left:auto;font-size:12px;font-weight:800;color:var(--plum);background:var(--gold);border-radius:6px;padding:2px 7px}
+.tile.hot{border-color:var(--red);background:rgba(229,57,43,.2)}
+.hook q{font-family:var(--disp);font-weight:800}
+/* le feste */
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ftab{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.ftab.on{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.ftab.seen:not(.on){border-color:var(--gold)}
+.fcard{background:var(--cream);color:var(--plum);border-radius:14px;overflow:hidden}
+.fhead{background:var(--red);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.fhead h3{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,44px);line-height:1;text-transform:uppercase}
+.fhead span{font-size:14px;text-align:right}
+.fitems{padding:4px 16px 14px}
+.fitem{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #d9d0bf;padding:9px 0}
+.fitem .spk{width:44px;height:44px;font-size:16px}
+.fitem b{display:block;font-size:17px;line-height:1.25}
+.fitem b+span{display:block;font-size:14px;font-weight:500;color:var(--plum3);line-height:1.35}
+.stats{justify-content:flex-start}
+.fnav .btn{font-size:17px;padding:8px 12px}
+.napt{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.fgreet{margin:12px 0 0;font-size:16px;font-weight:800}
+.fgreet small{display:block;font-size:13px;font-weight:500;color:var(--plum3)}
+.fnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.btn[disabled].ghost{opacity:.4}
+.fbar{height:6px;border-radius:3px;background:rgba(246,239,228,.18);margin:4px 0 8px}
+.fbar i{display:block;height:6px;border-radius:3px;background:var(--gold)}
+.fq{background:var(--cream);color:var(--plum);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.fq small{font-size:13px;color:var(--plum3)}
+.fq p{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.05;text-transform:uppercase}
+.fq .en{font-family:var(--body);font-size:14px;font-weight:500;text-transform:none;color:var(--plum3)}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fopt{min-height:60px;border-radius:12px;border:1px solid var(--line);font-size:17px;font-weight:800;padding:4px 8px}
+.fopt.yes{background:var(--teal);border-color:var(--teal);color:#fff}
+.fopt.no{color:#8aa497;text-decoration:line-through;pointer-events:none}
+.fexp{margin-top:12px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.fexp small{display:block;font-weight:500;font-size:14px}
+.fbox{background:var(--cream);color:var(--plum);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.fbox small{font-size:13px;color:var(--plum3)}
+.fsent{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.08;text-transform:uppercase;min-height:1.1em}
+.fsent em{font-style:normal;color:var(--red)}
+.fsent.empty{color:#b9b2a3}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;background:var(--plum);color:var(--cream);font-size:14px;font-weight:800}
+.pill.line{background:transparent;color:var(--plum);border:1px solid var(--plum)}
+.pill[disabled]{opacity:.4;pointer-events:none}
+.flab{display:block;margin:14px 0 8px;font-size:14px;font-weight:800;color:var(--gold)}
+.fstarts{display:flex;flex-direction:column;gap:7px}
+.fends{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-size:15px;text-align:left}
+.fchip.on{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.fsay{margin-top:14px;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.fsay b{color:var(--gold)}
+.fmine{margin:10px 0 0;padding:0 0 0 18px;font-size:15px;font-weight:500;color:var(--mist);line-height:1.5}
+/* end screen */
+.rev{display:flex;flex-wrap:wrap;gap:7px}
+.revb{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.etu{margin-top:12px;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.etu b{color:var(--gold)}
+@media(max-height:830px),(max-width:520px){.bigtitle{font-size:clamp(50px,min(10vh,14vw),84px);margin:12px 0 4px}.goals{padding:14px}.goal{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.record{animation:none!important}}
 </style>
 </head>
@@ -438,9 +580,72 @@ const ROUNDS_N=[
  {n:1,ico:'🃏',name:'Carte',en:'Flip cards'},
  {n:2,ico:'🧩',name:'Abbina',en:'Match it'},
  {n:3,ico:'🎭',name:'Napoletano?',en:'Neapolitan or Italian?'},
- {n:4,ico:'🎤',name:'Canta!',en:'Complete the song'}
+ {n:4,ico:'🎤',name:'Canta!',en:'Complete the song'},
+ {n:5,ico:'🇮🇹',name:'Le feste in Italia',en:'Italian holidays',isNew:true}
 ];
 const ROUNDS_C=ROUNDS_N.map((r,i)=>i===2?{n:3,ico:'🎧',name:'Ascolta',en:'Listen & choose'}:r);
+/* ============ Le feste in Italia (round 5) · © 2026 Assunta Scotto ============ */
+const FESTE=[
+ {id:'natale',name:'Natale',date:'24–25 dicembre',greet:'Buon Natale! · Auguri!',greetEn:'Merry Christmas! · Best wishes!',items:[
+  ['il presepe','the nativity scene, set up in homes and churches'],
+  ['San Gregorio Armeno','the street in Naples full of nativity-scene workshops',1],
+  ['la Vigilia e il cenone di pesce','Christmas Eve and its big fish dinner'],
+  ['il capitone','eel, the classic Christmas Eve dish in Naples',1],
+  ['il panettone e il pandoro','sweet Christmas breads from Milan and Verona'],
+  ['gli struffoli','little fried honey balls, a Neapolitan Christmas sweet',1],
+  ['la tombola','Italian bingo, played with the whole family']]},
+ {id:'stefano',name:'Santo Stefano',date:'26 dicembre',greet:'Buone feste!',greetEn:'Happy holidays!',items:[
+  ['un altro giorno di festa','another day off, right after Christmas'],
+  ['il pranzo con i parenti','lunch with the relatives'],
+  ['gli avanzi di Natale','Christmas leftovers'],
+  ['una passeggiata in centro','a walk downtown']]},
+ {id:'capodanno',name:'Capodanno',date:'31 dic – 1 gen',greet:'Buon anno! · Auguri!',greetEn:'Happy New Year! · Best wishes!',items:[
+  ['il cenone di San Silvestro','the big New Year’s Eve dinner'],
+  ['le lenticchie e il cotechino','lentils (= money!) and pork sausage'],
+  ['l’intimo rosso','red underwear, for good luck'],
+  ['il brindisi a mezzanotte','the toast at midnight'],
+  ['i fuochi d’artificio e i botti','fireworks and firecrackers'],
+  ['buttare le cose vecchie dalla finestra','throwing old things out of the window: an old custom in Naples',1]]},
+ {id:'befana',name:'La Befana',date:'6 gennaio',greet:'L’Epifania tutte le feste porta via!',greetEn:'Epiphany takes all the holidays away!',items:[
+  ['l’Epifania','Epiphany, the last day of the holidays'],
+  ['la Befana','the kind old witch who flies on a broom'],
+  ['la calza','the stocking she fills on the night of January 5'],
+  ['i dolci e le caramelle','sweets and candy, for kids who were good'],
+  ['il carbone','coal, for kids who were bad (often it is made of sugar!)']]},
+ {id:'ferragosto',name:'Ferragosto',date:'15 agosto',greet:'Buon Ferragosto!',greetEn:'Happy Ferragosto!',items:[
+  ['le ferie','the summer vacation from work'],
+  ['andare al mare','going to the beach'],
+  ['la grigliata','the barbecue'],
+  ['le città vuote','empty cities: many shops close'],
+  ['i fuochi sulla spiaggia','fireworks on the beach']]},
+ {id:'compleanno',name:'Il compleanno',date:'ogni anno',greet:'Buon compleanno! · Tanti auguri!',greetEn:'Happy birthday! · Best wishes!',items:[
+  ['la torta','the cake'],
+  ['le candeline','the little candles'],
+  ['Tanti auguri a te!','the Italian Happy Birthday song'],
+  ['i regali','the presents'],
+  ['chi compie gli anni offre','the birthday person treats everyone']]}
+];
+const FQ=[
+ {t:'il presepe',en:'the nativity scene',a:'natale',why:'Italian homes and churches set one up for Christmas. Naples is famous for it.'},
+ {t:'il capitone alla Vigilia',en:'eel on Christmas Eve',a:'natale',why:'Eel on Christmas Eve is a Naples classic.'},
+ {t:'San Gregorio Armeno',en:'a famous street in Naples',a:'natale',why:'It is the Naples street of nativity-scene workshops.'},
+ {t:'le lenticchie a mezzanotte',en:'lentils at midnight',a:'capodanno',why:'Lentils look like little coins: they bring money in the new year.'},
+ {t:'buttare le cose vecchie dalla finestra',en:'throwing old things out of the window',a:'capodanno',why:'Out with the old year! An old custom in Naples. Today it is mostly fireworks.'},
+ {t:'la calza e il carbone',en:'the stocking and the coal',a:'befana',why:'La Befana brings them on the night of January 5.'},
+ {t:'il mare e le ferie d’agosto',en:'the beach and the August vacation',a:'ferragosto',why:'On August 15 many Italians go to the beach.'},
+ {t:'la torta con le candeline',en:'the cake with the candles',a:'compleanno',why:'Then everyone sings «Tanti auguri a te!»'},
+ {t:'il panettone e la tombola',en:'panettone and Italian bingo',a:'natale',why:'A Christmas sweet and a Christmas game with the family.'},
+ {t:'il pranzo del 26 dicembre',en:'lunch on December 26',a:'stefano',why:'Santo Stefano is another holiday, right after Christmas.'}
+];
+const BUILD=[
+ {it:'A Natale mangio',en:'At Christmas I eat',ends:[['gli struffoli','struffoli'],['il capitone','eel'],['il panettone','panettone'],['il pandoro','pandoro'],['il pesce','fish'],['le zeppole','zeppole']]},
+ {it:'A Capodanno mangio',en:'On New Year’s Eve I eat',ends:[['le lenticchie','lentils'],['il cotechino','cotechino'],['lo zampone','zampone'],['il panettone','panettone']]},
+ {it:'La Befana porta',en:'La Befana brings',ends:[['la calza','the stocking'],['i dolci','sweets'],['il carbone','coal']]},
+ {it:'A Ferragosto vado',en:'On Ferragosto I go',ends:[['al mare','to the beach'],['in montagna','to the mountains'],['dai nonni','to my grandparents’ house']]},
+ {it:'Per il mio compleanno la mia famiglia canta',en:'For my birthday my family sings',ends:[['«Tanti auguri a te»','“Happy Birthday”']]},
+ {it:'Per il mio compleanno mangio',en:'For my birthday I eat',ends:[['la torta','cake'],['la pizza','pizza'],['il gelato','ice cream']]}
+];
+
 let ROUNDS=ROUNDS_N;
 const PRAISE=[['Perfetto!','Perfect!'],['Bravissimo!','Super!'],['Che bello!','Nice one!'],['Uè, grande!','Hey, great!'],['Fantastico!','Fantastic!'],['Bravo!','Well done!'],['Sì sì sì!','Yes yes yes!']];
 const TRY=[['Quasi! Riprova 💛','Almost! Try again'],['Ci sei quasi! 💛','So close! Try again'],['Niente paura! 💛','No worries! Try again']];
@@ -453,6 +658,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seg=(()=>{try{const s=new Intl.Segmenter();return t=>Array.from(s.segment(t)).length}catch(e){return t=>Array.from(t).length>2?2:1}})();
 const emo=(e,cls='')=>'<span class="em '+(seg(e)>1?'two ':'')+cls+'" aria-hidden="true">'+e+'</span>';
+const LOG0=()=>({seenW:new Set(),learned:new Set(),miss:new Set(),flip:0,songFirst:0,songTotal:0,fqFirst:0,fqTotal:0,sent:new Set(),napOk:0,feste:false});
+let LG=LOG0();
 const ST={ver:'classica',mini:false,screen:'start',round:0,streak:0,best:0,stars:0,rstars:0,slow:true,done:new Set()};
 try{ST.best=+localStorage.getItem('spn_best')||0;const s=localStorage.getItem('spn_slow');if(s!==null)ST.slow=s==='1'}catch(e){}
 
@@ -743,7 +950,7 @@ setTimeout(()=>{const fs=Object.values(AUDIO);let i=0;(function n(){if(i>=fs.len
 const cv=$('#confetti'),cx=cv.getContext('2d');let P=[],raf=0;
 function fit(){cv.width=innerWidth;cv.height=innerHeight}
 addEventListener('resize',()=>{fit();lights()});fit();
-const CC=['#ffc43d','#e8650f','#d4262f','#fff2d8','#ff8fb1','#1f9e8a'];
+const CC=['#f2c14e','#e5392b','#f6efe4','#1e6b45','#cfe0d6'];
 function burst(x,y,n=40,power=1){
   if(REDUCED)return;
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(4+Math.random()*9)*power;
@@ -803,6 +1010,8 @@ function gotRight(first,el){
   }
 }
 function missed(){ST.streak=0;bump('#sk')}
+const learn=w=>{if(w){LG.learned.add(w);LG.miss.delete(w)}};
+const miss=w=>{if(w&&!LG.learned.has(w))LG.miss.add(w)};
 function fb(kind,pair){const f=$('#fb');if(!f)return;f.innerHTML='<span class="'+kind+'" key="'+Math.random()+'">'+pair[0]+'<small>'+pair[1]+'</small></span>'}
 
 /* ============ views ============ */
@@ -812,19 +1021,19 @@ function go(screen,round){
   ST.screen=screen;ST.round=round||0;if(screen!=='start'&&!song.paused)ST.mini=true;hud();showMini();
   if(screen==='start')start();else if(screen==='end')endScreen();
   else if(screen==='done')roundDone();
-  else [null,flipRound,matchRound,(ST.ver==='classica'?listenRound:napRound),songRound][round]();
+  else [null,flipRound,matchRound,(ST.ver==='classica'?listenRound:napRound),songRound,festeRound][round]();
   window.scrollTo(0,0);
 }
 function start(){setTimeout(syncPlayers,0);
   stage.innerHTML='<div class="view">'+switchHTML()+
    '<div class="record" aria-hidden="true"><div class="lab">🎄</div></div>'+
-   '<h1 class="bigtitle">Sarà perché<span>Natale</span></h1>'+
-   '<div class="dada" aria-hidden="true">da da da da!</div>'+
-   '<p class="sub">Il vocabolario del tormentone'+(ST.ver==='napoli'?' — Napoli mix':'')+'<br><small style="font-weight:700;opacity:.8;font-size:.8em">The vocab party for the Christmas hit</small></p>'+
+   '<div class="kicker">Il tormentone di Natale</div>'+
+   '<h1 class="bigtitle">Sarà perché <span>Natale</span></h1>'+
+   '<p class="sub">Learn the song, the words, and how Italians really do the holidays.</p>'+goalsHTML(false)+
    '<div class="row"><button class="btn" data-act="begin">Cominciamo! 🎶</button><button class="btn red" data-act="video">🎬 Guarda il video</button></div>'+
    playerHTML()+
    '<div class="hook"><button class="spk sm" data-say="Sarà perché Natale! Vola vola si va" aria-label="Ascolta">🔊</button><q>Sarà perché Natale!</q></div>'+
-   '<div class="tiles">'+ROUNDS.map(r=>'<button class="tile" data-round="'+r.n+'"><i>'+r.ico+'</i>'+r.name+'<small>'+r.en+'</small></button>').join('')+'</div>'+
+   '<div class="tiles">'+ROUNDS.map(r=>'<button class="tile'+(r.isNew?' hot':'')+'" data-round="'+r.n+'"><i>'+r.n+'</i><span>'+r.name+' <small>· '+r.en+'</small></span>'+(r.isNew?'<span class="new">New</span>':'')+'</button>').join('')+'</div>'+
    creditHTML+'</div>';
 }
 /* --- 1 flip cards --- */
@@ -877,12 +1086,12 @@ async function matchTap(btn){
     if(M.sel&&!M.firstHint){M.firstHint=1}return}
   const a=M.sel,ok=a.id===id;
   if(ok){
-    M.done.add(id);M.sel=null;const first=!M.miss.has(id);paintMatch();
+    M.done.add(id);M.sel=null;const first=!M.miss.has(id);paintMatch();if(first)learn(it.left);else miss(it.left);if(M.kind==='nap'&&first)LG.napOk++;
     const cell=document.querySelector('#cl [data-id="'+id+'"]');gotRight(first,cell);
     fb('good',pick(PRAISE));say(it.say,null);
     if(M.done.size===M.items.length){M.busy=true;await wait(1100);go('done',ST.round)}
   }else{
-    M.miss.add(a.id);M.miss.add(id);missed();M.busy=true;
+    M.miss.add(a.id);M.miss.add(id);missed();M.busy=true;{const L1=M.items.find(x=>x.id===(a.side==='L'?a.id:id));if(L1)miss(L1.left)}
     /* shake only the two cells the student tapped — never the correct partner */
     for(const el of document.querySelectorAll('.cell.sel,[data-side="'+side+'"][data-id="'+id+'"]'))el.classList.add('shake');
     fb('oops',pick(TRY));await wait(480);M.sel=null;M.busy=false;paintMatch();
@@ -914,7 +1123,7 @@ function lineText(q,fill){return q.pre+(fill?q.a:'… … …')+q.post}
 function songTap(btn){
   if(S.ok)return;const w=btn.dataset.opt,q=S.q;
   if(w===q.a){
-    S.ok=true;const first=!S.tried;btn.classList.add('yes');$('#gap').classList.add('filled');
+    S.ok=true;const first=!S.tried;btn.classList.add('yes');$('#gap').classList.add('filled');LG.songTotal++;if(first)LG.songFirst++;else miss(q.a);
     document.querySelectorAll('.opt').forEach(o=>{if(o!==btn)o.classList.add('no')});
     gotRight(first,btn);fb('good',pick(PRAISE));sayLine(q,true,$('#lineSpk'));
     $('#nx').innerHTML='<button class="btn" data-act="snext">'+(S.i===S.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
@@ -925,7 +1134,7 @@ function songTap(btn){
 /* --- round done / end --- */
 function roundDone(){
   ST.done.add(ST.round);hud();
-  const last=ST.round===4,m=pick(['Che bravi!','Bravi bravi!','Grande!','Che bello!']);
+  const last=ST.round===5,m=pick(['Che bravi!','Bravi bravi!','Grande!','Che bello!']);
   stage.innerHTML='<div class="view"><h2 class="bigtitle bravi" style="margin-top:36px">'+m+'</h2>'+
    '<div class="retro stat" style="margin-top:14px;min-width:220px"><b>'+(ST.rstars?'⭐ '+ST.rstars:'🎉')+'</b><span>'+(ST.rstars?'stelle in questo round':'round completato')+'</span></div>'+
    '<div class="row"><button class="btn" data-act="next">'+(last?'Fine 🎉':'Round '+(ST.round+1)+' ›')+'</button></div></div>';
@@ -933,11 +1142,11 @@ function roundDone(){
 }
 function endScreen(){
   stage.innerHTML='<div class="view"><h1 class="bigtitle bravi" style="margin-top:30px">Bravissimi!</h1>'+
-   '<div class="dada" aria-hidden="true">da da da da, da da da da!</div>'+
    '<div class="stats"><div class="retro stat"><b>⭐ '+ST.stars+'</b><span>stelle · stars</span></div><div class="retro stat"><b>🔥 '+ST.best+'</b><span>serie record · best streak</span></div></div>'+
-   '<p class="sub">Sarà perché Natale! 🎄</p>'+
-   '<div class="row"><button class="btn" data-act="again">Gioca ancora 🔁</button></div>'+
-   '<div class="row" style="margin-top:6px"><button class="btn red" style="font-size:20px;min-height:54px" data-act="home">Inizio 🏠</button></div>'+creditHTML+'</div>';
+   goalsHTML(true)+reviewHTML()+
+   '<div class="etu"><b>E tu?</b> Tell a partner 2 things about YOUR holidays: <i>A Natale mangio… · Per il mio compleanno…</i></div>'+
+   '<div class="row"><button class="btn red" data-act="again">Gioca ancora 🔁</button></div>'+
+   '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="home">Inizio 🏠</button></div>'+creditHTML+'</div>';
   rain(3200);burst(innerWidth*.25,innerHeight*.4,80,1.4);burst(innerWidth*.75,innerHeight*.4,80,1.4);
 }
 /* ============ version switch + Classica rounds ============ */
@@ -948,7 +1157,7 @@ function setVersion(v,init){
   document.body.dataset.ver=v;
   if(init)return;
   stopVoice();stopClip();song.pause();song.src=SONGSRC[v];song.load();
-  ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();ST.round=0;syncPlayers(0);
+  ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();LG=LOG0();ST.round=0;syncPlayers(0);
 }
 function switchHTML(){return '<div class="vswitch" role="radiogroup" aria-label="Versione / Version">'+
   [['classica','🎄','Classica'],['napoli','🍕','Napoli Mix']].map(x=>'<button class="vs '+(ST.ver===x[0]?'on':'')+'" role="radio" aria-checked="'+(ST.ver===x[0])+'" data-ver="'+x[0]+'"><span class="vi">'+x[1]+'</span> '+x[2]+'</button>').join('')+'</div>'}
@@ -972,24 +1181,131 @@ function drawListen(){
 function listenTap(btn){
   if(LS.ok)return;const v=LS.q.v;
   if(btn.dataset.lid===v.id){
-    LS.ok=true;const first=!LS.tried;btn.classList.add('yes');
+    LS.ok=true;const first=!LS.tried;btn.classList.add('yes');if(first)learn(v.it);else miss(v.it);
     document.querySelectorAll('[data-lid]').forEach(o=>{if(o!==btn)o.classList.add('no')});
     $('#lcont').innerHTML=emo(v.e)+'<div class="line">'+v.it+'</div><div class="gloss">'+v.en+'</div>';
     gotRight(first,btn);fb('good',pick(PRAISE));say(v.it,$('#lsn'));
     $('#nx').innerHTML='<button class="btn" data-act="lnext">'+(LS.i===LS.qs.length-1?'Finito ✓':'Avanti ›')+'</button>';
   }else{LS.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY));setTimeout(()=>{if(!LS.ok)say(v.it,$('#lsn'))},700)}
 }
+/* ============ round 5 · Le feste in Italia · © 2026 Assunta Scotto ============ */
+const qa=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fname=id=>{const h=FESTE.find(x=>x.id===id);return h?h.name:id};
+let F=null;
+function fkick(n,right){return '<div class="kicker" style="display:flex;justify-content:space-between;gap:8px"><span>Round 5 · Step '+n+' of 3</span><span style="color:var(--mist)">'+right+'</span></div>'}
+function festeRound(){F={i:0,seen:new Set(),q:0,qs:[],s:0,e:null,mine:[]};LG.feste=true;drawFeste()}
+function drawFeste(){
+  F.seen.add(F.i);const h=FESTE[F.i],last=F.i===FESTE.length-1;
+  stage.innerHTML='<div class="view">'+fkick(1,(F.i+1)+' / '+FESTE.length)+
+   '<h2 class="rtitle">Le feste in Italia</h2><p class="how">Read each tradition. Tap ▶ to hear it in Italian.</p>'+
+   '<div class="ftabs">'+FESTE.map((x,k)=>'<button class="ftab'+(k===F.i?' on':'')+(F.seen.has(k)?' seen':'')+'" data-ftab="'+k+'" aria-pressed="'+(k===F.i)+'">'+x.name+'</button>').join('')+'</div>'+
+   '<section class="fcard"><div class="fhead"><h3>'+h.name+'</h3><span>'+h.date+'</span></div><div class="fitems">'+
+   h.items.map(it=>'<div class="fitem"><button class="spk" data-say="'+qa(it[0].replace(/[«»!]/g,''))+'" aria-label="Ascolta: '+qa(it[0])+'">▶︎</button><div><b>'+it[0]+(it[2]?'<span class="napt">A Napoli</span>':'')+'</b><span>'+it[1]+'</span></div></div>').join('')+
+   '<p class="fgreet">Si dice: '+h.greet+'<small>You say: '+h.greetEn+'</small></p></div></section>'+
+   '<div class="fnav"><button class="btn ghost" data-act="fprevc"'+(F.i===0?' disabled':'')+'>‹ Indietro</button><button class="btn" data-act="fnextc">'+(last?'Quiz ›':FESTE[F.i+1].name+' ›')+'</button></div></div>';
+}
+function startFesteQuiz(){
+  const ids=FESTE.map(h=>h.id);
+  F.q=0;F.qs=shuffle(FQ).map(q=>Object.assign({},q,{opts:shuffle([q.a].concat(shuffle(ids.filter(x=>x!==q.a)).slice(0,3)))}));
+  drawFesteQuiz();
+}
+function drawFesteQuiz(){
+  const q=F.qs[F.q];F.tried=false;F.ok=false;
+  stage.innerHTML='<div class="view">'+fkick(2,(F.q+1)+' / '+F.qs.length)+
+   '<div class="fbar"><i style="width:'+Math.round(F.q/F.qs.length*100)+'%"></i></div>'+
+   '<h2 class="rtitle">Che festa è?</h2><p class="how">Which holiday is it? Tap the right one.</p>'+
+   '<div class="fq"><small>La tradizione</small><p>'+q.t+'</p><span class="en">'+q.en+'</span><div class="fbtns"><button class="pill" data-say="'+qa(q.t)+'">▶︎ Ascolta</button></div></div>'+
+   '<div class="fopts">'+q.opts.map(id=>'<button class="fopt" data-fopt="'+id+'">'+fname(id)+'</button>').join('')+'</div>'+
+   '<div class="fb" id="fb" aria-live="polite"></div><div id="fx"></div></div>';
+}
+function festeQuizTap(btn){
+  if(F.ok)return;const q=F.qs[F.q];
+  if(btn.dataset.fopt===q.a){
+    F.ok=true;const first=!F.tried;btn.classList.add('yes');
+    document.querySelectorAll('.fopt').forEach(o=>{if(o!==btn)o.classList.add('no')});
+    LG.fqTotal++;if(first)LG.fqFirst++;else miss(q.t);
+    gotRight(first,btn);$('#fb').innerHTML='';
+    const last=F.q===F.qs.length-1;
+    $('#fx').innerHTML='<div class="fexp"><b>'+pick(PRAISE)[0]+' '+fname(q.a)+'.</b><small>'+q.why+'</small></div>'+
+      '<div class="row"><button class="btn" data-act="fqnext">'+(last?'Tocca a te ›':'Avanti ›')+'</button></div>';
+    say(q.t,null);
+  }else{F.tried=true;missed();btn.classList.add('no');fb('oops',pick(TRY))}
+}
+function startBuild(){F.s=0;F.e=null;drawBuild()}
+function sentence(){const s=BUILD[F.s],e=s.ends[F.e];return{it:s.it+' '+e[0].replace(/[«»]/g,'')+'.',html:s.it+' <em>'+e[0]+'.</em>',en:s.en+' '+e[1]+'.'}}
+function drawBuild(){
+  const s=BUILD[F.s],has=F.e!==null,se=has?sentence():null;
+  stage.innerHTML='<div class="view">'+fkick(3,'Frasi: '+F.mine.length)+
+   '<h2 class="rtitle">Tocca a te</h2><p class="how">Build a true sentence about YOUR holidays: pick a start, then an ending.</p>'+
+   '<div class="fbox"><small>La mia frase · My sentence</small><p class="fsent'+(has?'':' empty')+'" aria-live="polite">'+(has?se.html:s.it+' …')+'</p><small>'+(has?se.en:s.en+' …')+'</small>'+
+   '<div class="fbtns"><button class="pill" data-act="fsay"'+(has?'':' disabled')+'>▶︎ Ascolta</button><button class="pill line" data-act="fcopy"'+(has?'':' disabled')+'>Copia</button></div></div>'+
+   '<span class="flab">1 · Comincia · Start</span><div class="fstarts">'+BUILD.map((b,k)=>'<button class="fchip'+(k===F.s?' on':'')+'" data-fs="'+k+'" aria-pressed="'+(k===F.s)+'">'+b.it+'…</button>').join('')+'</div>'+
+   '<span class="flab">2 · Finisci · Finish</span><div class="fends">'+s.ends.map((e,k)=>'<button class="fchip'+(k===F.e?' on':'')+'" data-fe="'+k+'" aria-pressed="'+(k===F.e)+'">'+e[0]+'</button>').join('')+'</div>'+
+   (F.mine.length?'<span class="flab">Le mie frasi · My sentences</span><ol class="fmine">'+F.mine.map(m=>'<li>'+m+'</li>').join('')+'</ol>':'')+
+   '<div class="fsay"><b>Ora parla.</b> Say 3 of your sentences out loud. Record them on Vocaroo and turn the link in on Google Classroom.</div>'+
+   '<div class="row"><button class="btn" data-act="fdone">Finito ✓</button></div></div>';
+}
+function buildPicked(){
+  const se=sentence(),isNew=!LG.sent.has(se.it);
+  if(isNew){LG.sent.add(se.it);F.mine.push(se.it)}
+  drawBuild();say(se.it,null);
+  if(isNew)gotRight(true,document.querySelector('.fsent'));
+}
+function copySentence(btn){
+  if(F.e===null)return;const txt=sentence().it;
+  const ok=()=>{btn.textContent='Copiato ✓'},no=()=>{btn.textContent='Copy blocked'};
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}
+}
+/* ============ goals: start (Oggi impari) and end (Ho imparato) ============ */
+function goalsHTML(end){
+  const nap=ST.ver==='napoli',mk=(c,m)=>'<span class="mk" style="background:'+c+'">'+m+'</span>';
+  const OK=mk('#1e6b45','✓'),TODO=mk('#e5392b','!'),NONE=mk('#8a8578','–');
+  const w=new Set([...LG.learned,...LG.seenW]).size,
+    G=[
+     ['name 10+ Christmas words from the song.',
+      w?(w>=10?OK:TODO):NONE,
+      w?w+' words practiced ('+LG.learned.size+' right on the first try)'+(w<10?' · aim for 10':''):'Not played yet: Carte, Abbina, Ascolta'],
+     ['complete and sing lines of the song.',
+      LG.songTotal?(LG.songFirst*2>=LG.songTotal?OK:TODO):NONE,
+      LG.songTotal?LG.songFirst+' of '+LG.songTotal+' on the first try':'Not played yet: Canta'],
+     ['say what Italians do and eat on Natale, Capodanno, la Befana, Ferragosto and birthdays.',
+      LG.fqTotal?(LG.fqFirst>=Math.ceil(LG.fqTotal*.6)?OK:TODO):NONE,
+      LG.fqTotal?'Che festa è?: '+LG.fqFirst+' of '+LG.fqTotal+' on the first try':'Not played yet: Le feste'],
+     ['talk about my own holidays: A Natale mangio…',
+      LG.sent.size?(LG.sent.size>=3?OK:TODO):NONE,
+      LG.sent.size?LG.sent.size+(LG.sent.size===1?' sentence':' sentences')+(LG.sent.size<3?' · build '+(3-LG.sent.size)+' more':''):'Not played yet: Tocca a te']
+    ];
+  if(nap)G.push(['tell Neapolitan from standard Italian.',LG.napOk?(LG.napOk>=4?OK:TODO):NONE,LG.napOk?LG.napOk+' Neapolitan pairs right on the first try':'Not played yet: Napoletano?']);
+  return '<section class="goals"><h2>'+(end?'Ho imparato <small>What I learned</small>':'Oggi impari <small>Today’s goals</small>')+'</h2>'+
+    G.map((g,k)=>'<div class="goal">'+(end?g[1]:'<b>'+(k+1)+'</b>')+'<span>I can '+g[0]+(end?'<small>'+g[2]+'</small>':'')+'</span></div>').join('')+
+    (end?'':'<p class="gnote">'+(nap?'Napoli Mix adds goal 5: I can tell Neapolitan from standard Italian.':'Switch to Napoli Mix to also learn Neapolitan.')+'</p>')+'</section>';
+}
+function reviewHTML(){
+  const w=[...LG.miss].slice(0,8);
+  return '<span class="flab">Ripassa · Review these</span>'+(w.length?'<div class="rev">'+w.map(x=>'<button class="revb" data-say="'+qa(x)+'">▶︎ '+x+'</button>').join('')+'</div>':'<p class="how" style="margin:0">Nothing missed. Perfetto!</p>');
+}
+
 /* ============ events ============ */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='lineSpk'){sayLine(S.q,S.ok,t);return}
   if(t.dataset.ver){if(t.dataset.ver!==ST.ver){setVersion(t.dataset.ver);hud();start();syncPlayers()}return}
   if(t.dataset.lid){listenTap(t);return}
+  if(t.dataset.ftab!==undefined){F.i=+t.dataset.ftab;drawFeste();return}
+  if(t.dataset.fopt){festeQuizTap(t);return}
+  if(t.dataset.fs!==undefined){F.s=+t.dataset.fs;F.e=null;drawBuild();return}
+  if(t.dataset.fe!==undefined){F.e=+t.dataset.fe;buildPicked();return}
   if(t.dataset.say){say(t.dataset.say,t);return}
   if(t.dataset.opt){songTap(t);return}
   if(t.dataset.side){matchTap(t);return}
   if(t.dataset.round){ST.rstars=0;go('round',+t.dataset.round);return}
   switch(t.dataset.act){
+    case'fprevc':if(F.i>0){F.i--;drawFeste()}break;
+    case'fnextc':if(F.i<FESTE.length-1){F.i++;drawFeste()}else startFesteQuiz();break;
+    case'fqnext':if(F.q<F.qs.length-1){F.q++;drawFesteQuiz()}else startBuild();break;
+    case'fsay':if(F.e!==null)say(sentence().it,t);break;
+    case'fcopy':copySentence(t);break;
+    case'fdone':go('done',5);break;
     case'lnext':if(LS.i<LS.qs.length-1){LS.i++;drawListen()}else go('done',3);break;
     case'pplay':togglePlay();break;
     case'pback':skip(-10);break;
@@ -1000,15 +1316,15 @@ document.addEventListener('click',async e=>{
     case'vclose':closeVideo();break;
     case'sung':playClip(S.q,t);break;
     case'home':ST.done=new Set();ST.streak=0;ST.stars=0;go('start');break;
-    case'begin':ST.rstars=0;ST.streak=0;ST.stars=0;ST.done=new Set();go('round',1);break;
+    case'begin':ST.rstars=0;ST.streak=0;ST.stars=0;ST.done=new Set();LG=LOG0();go('round',1);break;
     case'speed':ST.slow=!ST.slow;try{localStorage.setItem('spn_slow',ST.slow?'1':'0')}catch(e){}hud();say('Sarà perché Natale',null);break;
     case'flip':{FL.back=!FL.back;$('#flip').classList.toggle('back',FL.back);
-      if(FL.back){say(FL.cards[FL.i].say,null);FL.seen.add(FL.i);burstEl($('#flip'),14,.6)}break}
+      if(FL.back){say(FL.cards[FL.i].say,null);FL.seen.add(FL.i);LG.flip=Math.max(LG.flip,FL.seen.size);LG.seenW.add(FL.cards[FL.i].it);burstEl($('#flip'),14,.6)}break}
     case'fprev':if(FL.i>0){FL.i--;FL.back=false;drawFlip()}break;
     case'fnext':if(FL.i<FL.cards.length-1){FL.i++;FL.back=false;drawFlip()}else go('done',1);break;
     case'snext':if(S.i<S.qs.length-1){S.i++;drawSong()}else go('done',4);break;
-    case'next':ST.rstars=0;if(ST.round>=4)go('end');else go('round',ST.round+1);break;
-    case'again':ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();go('round',1);break;
+    case'next':ST.rstars=0;if(ST.round>=5)go('end');else go('round',ST.round+1);break;
+    case'again':ST.streak=0;ST.stars=0;ST.rstars=0;ST.done=new Set();LG=LOG0();go('round',1);break;
   }
 });
 setVersion(ST.ver,true);lights();hud();start();syncPlayers();

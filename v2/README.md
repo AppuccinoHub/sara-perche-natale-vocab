@@ -1,4 +1,4 @@
-# Sarà perché Natale · Vocabolario — v2
+# Sarà perché è Natale · Vocabolario — v2
 
 **Created by Assunta Scotto · December 14, 2026 · updated December 16, 2026**
 

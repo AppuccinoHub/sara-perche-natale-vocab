@@ -1243,7 +1243,7 @@ function drawBuild(){
    '<span class="flab">1 · Comincia · Start</span><div class="fstarts">'+BUILD.map((b,k)=>'<button class="fchip'+(k===F.s?' on':'')+'" data-fs="'+k+'" aria-pressed="'+(k===F.s)+'">'+b.it+'…</button>').join('')+'</div>'+
    '<span class="flab">2 · Finisci · Finish</span><div class="fends">'+s.ends.map((e,k)=>'<button class="fchip'+(k===F.e?' on':'')+'" data-fe="'+k+'" aria-pressed="'+(k===F.e)+'">'+e[0]+'</button>').join('')+'</div>'+
    (F.mine.length?'<span class="flab">Le mie frasi · My sentences</span><ol class="fmine">'+F.mine.map(m=>'<li>'+m+'</li>').join('')+'</ol>':'')+
-   '<div class="fsay"><b>Ora parla.</b> Say 3 of your sentences out loud. Record them on Vocaroo and turn the link in on Google Classroom.</div>'+
+   '<div class="fsay"><b>Ora parla.</b> Say 3 of your sentences out loud. Record them with your device and upload the file to Google Classroom.</div>'+
    '<div class="row"><button class="btn" data-act="fdone">Finito ✓</button></div></div>';
 }
 function buildPicked(){

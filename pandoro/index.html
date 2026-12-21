@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>La Stella del Pandoro · Natale &amp; Capodanno</title>
+<link rel="icon" type="image/svg+xml" href="../v3/art/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">★</div>
+      <div class="brand-text">
+        <h1>La Stella del Pandoro</h1>
+        <p>Natale &amp; Capodanno · Independent Unit · Tap Only</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="timer-pill" title="45-minute class period pacing timer (non-punitive)">
+        <span aria-hidden="true">⏱</span>
+        <span class="timer-val" id="timerDisplay">45:00</span>
+        <button class="timer-btn" id="timerToggle" type="button">Start</button>
+        <button class="timer-btn" id="timerReset" type="button" aria-label="Reset timer">↺</button>
+      </div>
+
+      <div class="progress-pill" aria-label="Star progress">
+        <span id="progText">0 / 6</span>
+        <span class="pips" id="topPips"></span>
+      </div>
+
+      <button class="nav-btn" id="speedBtn" type="button" title="Toggle Italian voice speed">🔊 Normale</button>
+      <button class="nav-btn active" id="homeBtn" type="button">★ Star Hub</button>
+      <button class="nav-btn" id="fineBtn" type="button">🏆 La mia pagina finale</button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- VIEW 1: PANDORO STAR HUB -->
+  <section class="view active" id="view-hub" aria-label="Pandoro Star Hub">
+    <div class="hub-grid">
+      <div class="panel">
+        <div class="hub-header">
+          <h2>Tap Your Next Point on the Pandoro Star</h2>
+          <div class="legend">
+            <span><i class="dot dot-nat"></i>4 Natale</span>
+            <span><i class="dot dot-cap"></i>2 Capodanno</span>
+          </div>
+        </div>
+
+        <div class="star-stage" id="starStage">
+          <div class="star-svg-wrap">
+            <svg class="star-svg" viewBox="-160 -160 320 320" role="img" aria-label="Six-point golden Pandoro star">
+              <defs>
+                <radialGradient id="pandoroGrad" cx="50%" cy="46%" r="58%">
+                  <stop offset="0%" stop-color="#fff4c4"/>
+                  <stop offset="38%" stop-color="#ffcf54"/>
+                  <stop offset="82%" stop-color="#e58c17"/>
+                  <stop offset="100%" stop-color="#a85307"/>
+                </radialGradient>
+                <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,204,77,.35)"/>
+                  <stop offset="70%" stop-color="rgba(255,150,40,.08)"/>
+                  <stop offset="100%" stop-color="rgba(255,150,40,0)"/>
+                </radialGradient>
+              </defs>
+              <circle cx="0" cy="0" r="148" fill="url(#haloGrad)"/>
+              <polygon
+                points="0,-130 34,-58 113,-65 67,0 113,65 34,58 0,130 -34,58 -113,65 -67,0 -113,-65 -34,-58"
+                fill="url(#pandoroGrad)" stroke="#ffe89c" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="52" fill="rgba(255,248,220,.26)" stroke="rgba(255,245,205,.65)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="0" y="-6" text-anchor="middle" fill="#2b1400" font-size="14" font-weight="900" letter-spacing="1">PANDORO</text>
+              <text x="0" y="13" text-anchor="middle" fill="#472300" font-size="9.5" font-weight="800">4 NAT · 2 CAP</text>
+              <g id="starTips"></g>
+            </svg>
+          </div>
+          <div id="hubCards"></div>
+        </div>
+      </div>
+
+      <aside class="panel panel-nat" id="previewPanel" aria-label="Selected stop preview"></aside>
+    </div>
+  </section>
+
+  <!-- VIEW 2: STOP WORKSPACE (Watch -> Identify -> Match -> Proof) -->
+  <section class="view" id="view-stop" aria-label="Stop Activity">
+    <div class="stop-shell">
+      <div class="stop-topbar">
+        <div class="stop-heading">
+          <button class="cta-sec" id="backToHubBtn" type="button">← Back to Star</button>
+          <h2 id="stopTitle">Stop</h2>
+          <span class="tag" id="stopTag">NATALE</span>
+        </div>
+      </div>
+
+      <div class="stage-strip" id="stageStrip"></div>
+      <div class="stage-card" id="stageContent"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: LA MIA PAGINA FINALE -->
+  <section class="view" id="view-fine" aria-label="La mia pagina finale">
+    <div class="fine-shell" id="fineContent"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

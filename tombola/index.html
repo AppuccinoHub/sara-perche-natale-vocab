@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tombola Blitz · Natale &amp; Capodanno</title>
+<meta name="description" content="Tombola Blitz: Italian Natale &amp; Capodanno bingo race for Italian 2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b91c1c'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23ffd76a'%3E90%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">90</div>
+      <div class="brand-text">
+        <h1>Tombola Blitz</h1>
+        <p>Natale &amp; Capodanno · Italiano 2</p>
+      </div>
+    </div>
+    <div class="top-controls" id="topControls"></div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- START -->
+  <section class="view" id="view-start" aria-label="Start">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker">🎄 Gioco di Natale · 2 giocatori 🎆</div>
+        <h2 class="hero-title">TOMBOLA <span>BLITZ!</span></h2>
+        <p class="hero-sub">La gara di tombola di Natale e Capodanno. Ascolta e guarda la chiamata, poi trova la foto sulla tua cartella <b>prima dell'altro giocatore</b>!</p>
+        <div class="hero-photos" aria-hidden="true">
+          <img src="../pandoro/art/foto-tombola.webp" alt="">
+          <img src="../pandoro/art/foto-gubbio.webp" alt="">
+          <img src="../pandoro/art/foto-struffoli.webp" alt="">
+          <img src="../pandoro/art/foto-luci.webp" alt="">
+          <img src="../pandoro/art/foto-lenticchie.webp" alt="">
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-group">
+          <div class="setup-label">Giocatori · Players</div>
+          <div class="seg" role="group" aria-label="Players">
+            <button class="seg-btn" data-set="mode" data-val="duo" type="button"><span class="seg-ico">🔴🟡</span><b>2 Players</b><small>Head-to-Head</small></button>
+            <button class="seg-btn" data-set="mode" data-val="solo" type="button"><span class="seg-ico">⏱️</span><b>1 Player</b><small>Solo Blitz · race the clock</small></button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <div class="setup-label">Partita · Match</div>
+          <div class="seg" role="group" aria-label="Match length">
+            <button class="seg-btn" data-set="goal" data-val="terno" type="button"><span class="seg-ico">⭐⭐⭐</span><b>Terno · Quick</b><small>3 in a row · ~2 min</small></button>
+            <button class="seg-btn" data-set="goal" data-val="tombola" type="button"><span class="seg-ico">🏆</span><b>TOMBOLA · Full Card</b><small>all 9 squares · ~4–5 min</small></button>
+          </div>
+        </div>
+        <div class="setup-row">
+          <div class="setup-group">
+            <div class="setup-label">Velocità voce · Voice speed</div>
+            <div class="seg seg-sm" role="group" aria-label="Voice speed">
+              <button class="seg-btn" data-set="slow" data-val="0" type="button"><b>🔊 Normale</b></button>
+              <button class="seg-btn" data-set="slow" data-val="1" type="button"><b>🐢 Lento</b></button>
+            </div>
+          </div>
+          <div class="setup-group">
+            <div class="setup-label">English Hint</div>
+            <div class="seg seg-sm" role="group" aria-label="English hint">
+              <button class="seg-btn" data-set="hint" data-val="0" type="button"><b>Hint OFF</b></button>
+              <button class="seg-btn" data-set="hint" data-val="1" type="button"><b>Hint ON</b></button>
+            </div>
+          </div>
+        </div>
+        <button class="cta-start" id="startBtn" type="button">▶ Start Tombola Blitz!</button>
+        <p class="setup-tip">Tap only · no typing · Cartelle diverse = niente copiare! 😉</p>
+      </div>
+    </div>
+
+    <div class="howto">
+      <div class="how"><span>1</span><b>Guarda e ascolta</b><small>The caller shows a photo or says the Italian word.</small></div>
+      <div class="how"><span>2</span><b>Tocca la foto giusta</b><small>Race to tap it on your 3×3 card. First = ★ +2 bonus!</small></div>
+      <div class="how"><span>3</span><b>Attenzione!</b><small>Wrong tap = ❄️ frozen 1.5 s. No guessing all 9!</small></div>
+      <div class="how"><span>4</span><b>Ambo · Terno · Tombola!</b><small>2, 3 in a line, or all 9 stamped.</small></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="view" id="view-game" aria-label="Game" hidden>
+    <div class="caller" id="caller"></div>
+    <div class="boards" id="boards"></div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="view" id="view-fine" aria-label="Risultato Finale" hidden>
+    <div class="fine" id="fine"></div>
+  </section>
+
+  <footer class="credits-footer" aria-label="Photo credits">
+    <strong>Crediti foto · Photo credits</strong> (Wikimedia Commons):
+    Gubbio — Adri08, CC BY-SA 3.0 ·
+    Mercatini di Trento — Nonunabanana, CC0 ·
+    Luci d'Artista Salerno — Roquejaw, CC BY-SA 3.0 ·
+    Luci d'Artista Torino — Archenzo, CC BY-SA 3.0 ·
+    Via San Gregorio Armeno — Photo2023, CC BY 4.0 ·
+    Struffoli — Enzo Rippa, CC BY-SA 4.0 ·
+    Tombola — Square87, CC BY-SA 3.0 ·
+    Lenticchie con cotechino — J.P.Lon, CC BY-SA 3.0 ·
+    Tuffo da Ponte Cavour — Fabrizio Bonifazi, CC BY-SA 4.0 ·
+    Balconi italiani — Irene Grassi, CC BY-SA 2.0 ·
+    L'intimo rosso — illustrazione approvata.
+    · Voce: Kokoro <i>if_sara</i>.
+  </footer>
+</main>
+
+<div class="shout" id="shout" aria-live="polite"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<script src="app.js"></script>
+</body>
+</html>

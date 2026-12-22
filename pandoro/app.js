@@ -8,7 +8,7 @@
       subtitle: "L'Albero di Natale più grande del mondo",
       shortBlurb: "Enormous 750-meter Christmas tree of lights on Monte Ingino in Umbria.",
       thumb: "art/foto-gubbio.webp", tip: [0, -130],
-      video: { url: "https://www.youtube.com/watch?v=i9ejkPtJtCs&t=557s", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=i9ejkPtJtCs&t=557s", label: "Watch Real Clip (Optional)" },
       watch: [
         { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w1.mp3", it: "Benvenuti a Gubbio, in Umbria! Sul Monte Ingino splende l'Albero di Natale più grande del mondo.", en: "Welcome to Gubbio, in Umbria! On Monte Ingino shines the largest Christmas tree in the world." },
         { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w2.mp3", it: "Questo albero gigante è alto 750 metri ed è fatto di centinaia di luci colorate sulla montagna.", en: "This giant tree is 750 meters tall and made of hundreds of colorful lights on the mountainside." },
@@ -37,7 +37,7 @@
       subtitle: "Casette di legno, cioccolata calda e regali",
       shortBlurb: "Alpine wooden holiday markets like Bolzano with handmade gifts & hot chocolate.",
       thumb: "art/foto-mercatini.webp", tip: [113, -65],
-      video: { url: "https://www.youtube.com/watch?v=KY-Fkm0mGzc", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=KY-Fkm0mGzc", label: "Watch Real Clip (Optional)" },
       watch: [
         { img: "art/foto-mercatini.webp", credit: "Foto: Wikimedia Commons · Nonunabanana · CC0", audio: "audio/merc_w1.mp3", it: "Nel nord Italia, come a Bolzano in Alto Adige, le piazze diventano magici mercatini di Natale.", en: "In northern Italy, like in Bolzano in Alto Adige, the piazzas become magical Christmas markets." },
         { img: "art/foto-mercatini.webp", credit: "Foto: Wikimedia Commons · Nonunabanana · CC0", audio: "audio/merc_w2.mp3", it: "Ci sono tante casette di legno decorate con luci calde e regali fatti a mano.", en: "There are lots of wooden stalls decorated with warm lights and handmade gifts." },
@@ -66,7 +66,7 @@
       subtitle: "Le luci di Natale in piazza",
       shortBlurb: "Towns like Salerno glowing with giant light sculptures, tunnels & piazzas.",
       thumb: "art/foto-luci.webp", tip: [113, 65],
-      video: { url: "https://www.youtube.com/watch?v=7f1pRihC7aI", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=7f1pRihC7aI", label: "Watch Real Clip (Optional)" },
       watch: [
         { img: "art/foto-luci.webp", credit: "Foto: Wikimedia Commons · Roquejaw · CC BY-SA 3.0", audio: "audio/luci_w1.mp3", it: "A Salerno, vicino al mare, l'inverno brilla con il festival chiamato Luci d'Artista.", en: "In Salerno, near the sea, winter shines with the festival called Luci d'Artista." },
         { img: "art/foto-luci2.webp", credit: "Foto: Wikimedia Commons · Archenzo · CC BY-SA 3.0", audio: "audio/luci_w2.mp3", it: "Le strade e le piazze si riempiono di tunnel luminosi, stelle giganti e sculture di luce.", en: "The streets and piazzas fill with glowing tunnels, giant stars, and sculptures of light." },
@@ -95,7 +95,7 @@
       subtitle: "Gli struffoli e la tombola",
       shortBlurb: "Honey-glazed fried dough balls (struffoli) and family holiday bingo (tombola).",
       thumb: "art/foto-struffoli.webp", tip: [0, 130],
-      video: { url: "https://www.youtube.com/watch?v=vi5jbG45aEo", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=vi5jbG45aEo", label: "Watch Real Clip (Optional)" },
       watch: [
         { img: "art/foto-gregorio.webp", credit: "Foto: Wikimedia Commons · Photo2023 · CC BY 4.0", audio: "audio/nap_w1.mp3", it: "A Natale a Napoli le famiglie si riuniscono intorno alla tavola piena di dolci e giochi.", en: "At Christmas in Naples, families gather around a table full of sweets and games." },
         { img: "art/foto-struffoli.webp", credit: "Foto: Wikimedia Commons · Enzo Rippa · CC BY-SA 4.0", audio: "audio/nap_w2.mp3", it: "Il dolce tipico sono gli struffoli: piccole palline fritte coperte di miele dolce e zuccherini colorati.", en: "The signature sweet is struffoli: little fried dough balls covered in sweet honey and colorful sprinkles." },
@@ -113,7 +113,7 @@
         { it: "la famiglia", en: "the family", audio: "audio/v_famiglia.mp3" }
       ],
       proof: [
-        { img: "art/foto-struffoli.webp", q: "Name the two classic Neapolitan holiday traditions shown here:", choices: ["Gli struffoli e la tombola", "Le lenticchie e il cotechino", "Le casette di legno e i biscotti"], correct: 0 },
+        { img: "art/foto-struffoli.webp", q: "Which sweet and holiday game are classic Neapolitan Christmas traditions?", choices: ["Gli struffoli e la tombola", "Le lenticchie e il cotechino", "Le casette di legno e i biscotti"], correct: 0 },
         { q: "What numbers are used in la tombola?", choices: ["1 to 20", "1 to 90 (da uno a novanta)", "1 to 500"], correct: 1 },
         { q: "Which Italian word means «honey»?", choices: ["Il miele", "Il ponte", "Il regalo"], correct: 0 }
       ]
@@ -124,7 +124,7 @@
       subtitle: "L'intimo rosso e le lenticchie",
       shortBlurb: "Wearing red for luck & eating lentils with cotechino at midnight for wealth.",
       thumb: "art/foto-lenticchie.webp", tip: [-113, 65],
-      video: { url: "https://www.corriere.it/tecnologia/cards/tradizioni-capodanno-lenticchie-vischio/perche-mangiamo-le-lenticchie-e-il-cotechino_principale.shtml", label: "Leggi di più: tradizioni di Capodanno (Corriere.it) ↗" },
+      video: { url: "https://www.corriere.it/tecnologia/cards/tradizioni-capodanno-lenticchie-vischio/perche-mangiamo-le-lenticchie-e-il-cotechino_principale.shtml", label: "Read More: Capodanno traditions (Optional)" },
       watch: [
         { img: "../v3/art/i/capo-rosso.webp", credit: "Illustrazione approvata · Sue's approved school-safe art", audio: "audio/cap1_w1.mp3", it: "A Capodanno in tutta Italia la gente segue tradizioni divertenti per avere buona fortuna nel nuovo anno.", en: "On New Year's Eve across Italy, people follow fun traditions to have good luck in the new year." },
         { img: "../v3/art/i/capo-rosso.webp", credit: "Illustrazione approvata · Sue's approved school-safe art", audio: "audio/cap1_w2.mp3", it: "Prima di mezzanotte molti indossano l'intimo rosso come simbolo di fortuna, energia e amore.", en: "Before midnight many people wear red underwear/undershirts as a symbol of luck, energy, and love." },
@@ -153,7 +153,7 @@
       subtitle: "Il tuffo nel Tevere e cose vecchie dalla finestra",
       shortBlurb: "Rome's New Year's Day Tiber dive (since 1946) & tossing old things out for a fresh start.",
       thumb: "art/foto-tevere.webp", tip: [-113, -65],
-      video: { url: "https://www.youtube.com/watch?v=KbcaNVJWtjM", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=KbcaNVJWtjM", label: "Watch Real Clip (Optional)" },
       watch: [
         { img: "art/foto-tevere.webp", credit: "Foto: Wikimedia Commons · Fabrizio Bonifazi · CC BY-SA 4.0", audio: "audio/cap2_w1.mp3", it: "Il primo gennaio a Roma, dal 1946, i tuffatori coraggiosi fanno il tuffo nel fiume Tevere!", en: "On January 1 in Rome, since 1946, brave divers take the plunge into the Tiber River!" },
         { img: "art/foto-tevere.webp", credit: "Foto: Wikimedia Commons · Fabrizio Bonifazi · CC BY-SA 4.0", audio: "audio/cap2_w2.mp3", it: "Si lanciano dal Ponte Cavour nell'acqua gelida mentre centinaia di persone applaudono dal ponte.", en: "They leap from Ponte Cavour into the freezing water while hundreds of people cheer from the bridge." },
@@ -336,31 +336,31 @@
 
   /* HUB */
   function renderHub() {
+    var TIPS = [[50.0, 9.8], [84.0, 26.8], [88.4, 74.0], [59.1, 90.2], [15.1, 66.6], [17.5, 28.0]];
     var tipsHtml = "";
+    var nextIdx = firstIncompleteIdx();
     for (var i = 0; i < STOPS.length; i++) {
       var st = STOPS[i];
       var done = isDone(i);
       var unlocked = isUnlocked(i);
       var selected = i === selectedStopIdx;
-      var fill = done ? (st.type === "cap" ? "#7f1d3a" : "#b91c1c") : (unlocked ? (st.type === "cap" ? "#9f1239" : "#dc2626") : "#f3e9d8");
-      var stroke = selected ? "#7c3a06" : (done ? "#f5b93a" : (unlocked ? "#fff8e6" : "#a8916f"));
-      var cx = st.tip[0], cy = st.tip[1];
-      tipsHtml += '<g class="star-tip-btn" data-idx="' + i + '" role="button" tabindex="0" aria-label="Stop ' + st.num + ": " + st.title + '">';
-      if (selected) {
-        tipsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="' + (st.type === "cap" ? "#7f1d3a" : "#b91c1c") + '" stroke-width="2.5" opacity=".75"/>';
-      }
-      tipsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="11.5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4"/>';
-      tipsHtml += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" fill="' + (done || unlocked ? "#ffffff" : "#4a3933") + '" font-size="10" font-weight="900">' + (done ? "✓" : st.num) + "</text></g>";
+      var cls = "tip-badge " + st.type + (done ? " done" : (unlocked ? " unlocked" : " locked")) + (selected ? " selected" : "") + (unlocked && !done && i === nextIdx ? " next" : "");
+      tipsHtml += '<button type="button" class="' + cls + '" data-idx="' + i + '" style="left:' + TIPS[i][0] + '%;top:' + TIPS[i][1] + '%" aria-label="Slice ' + st.num + ": " + st.title + (done ? " (lit up)" : (unlocked ? "" : " (locked)")) + '">';
+      tipsHtml += '<span class="tip-num">' + (done ? "★" : (unlocked ? st.num : "🔒")) + "</span></button>";
     }
     var tipsEl = document.getElementById("starTips");
     tipsEl.innerHTML = tipsHtml;
-    var tipBtns = tipsEl.querySelectorAll(".star-tip-btn");
+    var tipBtns = tipsEl.querySelectorAll(".tip-badge");
     for (var t = 0; t < tipBtns.length; t++) {
       tipBtns[t].addEventListener("click", function () {
         selectedStopIdx = Number(this.dataset.idx);
         renderHub();
       });
     }
+    var cc = document.getElementById("cakeCount");
+    if (cc) cc.textContent = doneCount() + "/6";
+    var cakeBox = document.getElementById("cakeBox");
+    if (cakeBox) cakeBox.classList.toggle("all-lit", doneCount() === STOPS.length);
 
     var cardsHtml = "";
     for (var j = 0; j < STOPS.length; j++) {
@@ -369,12 +369,15 @@
       var u = isUnlocked(j);
       var sel = j === selectedStopIdx;
       var sc = state.completed[s.id];
-      cardsHtml += '<button type="button" class="stop-card ' + s.type + (d ? " done" : "") + (!u ? " locked" : "") + (sel ? " selected" : "") + '" data-pos="' + j + '" data-idx="' + j + '">';
-      cardsHtml += '<img class="stop-thumb" src="' + s.thumb + '" alt="' + s.title + '" loading="lazy">';
-      cardsHtml += '<div class="stop-meta"><div class="stop-top"><span class="stop-name">' + s.num + ". " + s.title + '</span><span class="tag tag-' + s.type + '">' + s.typeLabel + "</span>";
-      if (d) cardsHtml += '<span class="tag tag-done">✓ ' + sc.proofScore + "/" + sc.total + "</span>";
-      else if (!u) cardsHtml += '<span class="tag tag-lock">🔒</span>';
-      cardsHtml += '</div><div class="stop-sub">' + (u ? s.shortBlurb : ("Finish Point " + (s.num - 1) + " to unlock")) + "</div></div></button>";
+      var isNext = u && !d && j === nextIdx;
+      cardsHtml += '<button type="button" class="stop-card ' + s.type + (d ? " done" : "") + (!u ? " locked" : "") + (sel ? " selected" : "") + (isNext ? " next" : "") + '" data-pos="' + j + '" data-idx="' + j + '">';
+      cardsHtml += '<span class="stop-thumb-wrap"><img class="stop-thumb" src="' + s.thumb + '" alt="' + s.title + '" loading="lazy"><span class="stop-num ' + s.type + '">' + (d ? "★" : s.num) + "</span></span>";
+      cardsHtml += '<div class="stop-meta"><div class="stop-top"><span class="stop-name">' + s.title + '</span><span class="tag tag-' + s.type + '">' + s.typeLabel + "</span></div>";
+      cardsHtml += '<div class="stop-sub">' + (u ? s.shortBlurb : ("🔒 Finish Point " + (s.num - 1) + " to unlock")) + "</div>";
+      if (d) cardsHtml += '<span class="play-chip done-chip">✓ Done · Proof ' + sc.proofScore + "/" + sc.total + "</span>";
+      else if (isNext) cardsHtml += '<span class="play-chip">▶ PLAY NOW</span>';
+      else if (u) cardsHtml += '<span class="play-chip replay-chip">▶ Play</span>';
+      cardsHtml += "</div></button>";
     }
     var cardsEl = document.getElementById("hubCards");
     cardsEl.innerHTML = cardsHtml;
@@ -404,7 +407,7 @@
     pHtml += '<div class="preview-img-wrap"><img src="' + cur.thumb + '" alt="' + cur.title + '"><span class="preview-img-badge">📷 Foto reali · Real photos + Recall</span></div>';
     pHtml += '<div class="pacing-strip"><div class="pace-box"><strong>1. Watch</strong><span>30s story</span></div><div class="pace-box"><strong>2. Identify</strong><span>3 tap Qs</span></div><div class="pace-box"><strong>3. Match</strong><span>4 vocab pairs</span></div><div class="pace-box"><strong>4. Proof</strong><span>Recall check</span></div></div>';
     if (curUnl) {
-      pHtml += '<button type="button" class="cta-btn cta-' + cur.type + '" id="launchStopBtn">' + (curDone ? "Replay Point " : "Start Point ") + cur.num + ": " + cur.title + " →</button>";
+      pHtml += '<button type="button" class="cta-btn cta-' + cur.type + '" id="launchStopBtn">' + (curDone ? "↻ Replay Point " : "▶ PLAY NOW · Point ") + cur.num + ": " + cur.title + (curDone ? " →" : "") + "</button>";
     } else {
       pHtml += '<button type="button" class="cta-btn cta-sec" disabled>🔒 Complete Point ' + (cur.num - 1) + " (" + STOPS[selectedStopIdx - 1].title + ") to unlock</button>";
     }
@@ -418,6 +421,7 @@
   function openStop(idx) {
     activeStop = STOPS[idx];
     activeStage = 0;
+    streak = 0;
     showView("stop");
     document.getElementById("stopTitle").textContent = activeStop.num + ". " + activeStop.title;
     var tag = document.getElementById("stopTag");
@@ -433,6 +437,8 @@
       var cls = i < activeStage ? "done" : (i === activeStage ? ("active " + activeStop.type) : "");
       html += '<div class="stage-pill ' + cls + '">' + (i < activeStage ? "✓ " : "") + names[i] + "</div>";
     }
+    var pct = Math.round((Math.min(activeStage, 4) / 4) * 100);
+    html += '<div class="stage-progress" aria-hidden="true"><div class="stage-progress-bar ' + activeStop.type + '" style="width:' + (activeStage >= 4 ? 100 : Math.max(6, pct)) + '%"></div></div>';
     document.getElementById("stageStrip").innerHTML = html;
   }
 
@@ -472,7 +478,7 @@
       h += '<p class="caption-it">' + f.it + "</p>";
       h += '<p class="caption-en">' + f.en + "</p>";
       h += '<div class="watch-controls"><button type="button" class="audio-btn ' + activeStop.type + '" id="watchPlayAudio">🔊 Ascolta in italiano</button><button type="button" class="cta-sec" id="watchAutoBtn">▶ Play Full Story</button></div>';
-      if (activeStop.video) h += '<div class="video-link-row"><a class="video-link" href="' + activeStop.video.url + '" target="_blank" rel="noopener noreferrer">🎬 ' + activeStop.video.label + '</a><span class="video-note">Optional · Facoltativo</span></div>';
+      if (activeStop.video) h += '<div class="video-link-row"><a class="video-link" href="' + activeStop.video.url + '" target="_blank" rel="noopener noreferrer">' + (activeStop.video.url.indexOf("youtube") !== -1 ? "🎬 " : "📖 ") + activeStop.video.label + ' ↗</a></div>';
       h += '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">';
       if (fIdx > 0) h += '<button type="button" class="cta-sec" id="watchPrev">← Back</button>';
       if (fIdx < frames.length - 1) {
@@ -535,7 +541,7 @@
       for (var i = 0; i < q.choices.length; i++) {
         cHtml += '<button type="button" class="choice-btn" data-i="' + i + '"><span>' + q.choices[i] + '</span><span class="ch-ico"></span></button>';
       }
-      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 2 · IDENTIFY</span><span class="q-badge">Question ' + (qIdx + 1) + " of " + qs.length + "</span></div>";
+      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 2 · IDENTIFY</span><span class="q-badge">Question ' + (qIdx + 1) + " of " + qs.length + "</span>' + streakBadgeHtml() + '</div>";
       h += '<p class="q-prompt">' + q.q + "</p>";
       if (q.audio) h += '<div style="margin-bottom:14px"><button type="button" class="audio-btn ' + activeStop.type + '" id="qAudioBtn">🔊 ' + q.audioLabel + "</button></div>";
       h += '<div class="choices" id="idChoices">' + cHtml + "</div>";
@@ -559,13 +565,15 @@
             this.querySelector(".ch-ico").textContent = "✓";
             for (var k = 0; k < btns.length; k++) btns[k].disabled = true;
             fb.className = "feedback show ok";
-            fb.textContent = q.explain;
+            fb.innerHTML = '<strong class="shout-inline">' + SHOUTS[shoutIdx % SHOUTS.length] + "</strong> " + q.explain;
+            goodHit(this);
             document.getElementById("idNextWrap").style.display = "block";
           } else {
             var self = this;
             self.classList.add("wrong");
             setTimeout(function () { self.classList.remove("wrong"); }, 420);
             fb.className = "feedback show err";
+            missHit();
             fb.textContent = "Not quite — try another answer!";
           }
         });
@@ -601,7 +609,7 @@
         var mr = !!matched[ro.idx];
         rHtml += '<button type="button" class="match-item ' + (mr ? "matched" : "") + '" data-side="R" data-i="' + ro.idx + '"' + (mr ? " disabled" : "") + '><span>' + ro.en + "</span><span>" + (mr ? "✓" : "") + "</span></button>";
       }
-      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 3 · MATCH VOCABULARY</span><span class="q-badge">' + matchedCount + " / " + pairs.length + " matched</span></div>";
+      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 3 · MATCH VOCABULARY</span><span class="q-badge">' + matchedCount + " / " + pairs.length + " matched</span>' + streakBadgeHtml() + '</div>";
       h += '<p class="q-prompt" style="font-size:1.08rem;margin-bottom:6px">Tap an Italian word on the left to hear it, then tap its English match on the right.</p>';
       h += '<div class="match-grid"><div class="match-col"><div class="match-col-title">Italiano (tap to listen)</div>' + lHtml + '</div><div class="match-col"><div class="match-col-title">English meaning</div>' + rHtml + "</div></div>";
       h += '<div class="feedback" id="matchFb"></div>';
@@ -633,11 +641,15 @@
               matchedCount++;
               selLeft = null;
               draw();
+              goodHit(document.getElementById("matchFb"));
+              var mfb = document.getElementById("matchFb");
+              if (mfb) { mfb.className = "feedback show ok"; mfb.innerHTML = '<strong class="shout-inline">' + SHOUTS[(shoutIdx + SHOUTS.length - 1) % SHOUTS.length] + "</strong> " + (matchedCount === pairs.length ? "All matched! ⭐" : matchedCount + " / " + pairs.length + " matched"); }
             } else {
               var self = this;
               self.classList.add("wrong");
               setTimeout(function () { self.classList.remove("wrong"); }, 400);
               fb.className = "feedback show err";
+              missHit();
               fb.textContent = "Try again — listen to the Italian word and pick its match!";
             }
           }
@@ -664,7 +676,7 @@
       for (var i = 0; i < q.choices.length; i++) {
         cHtml += '<button type="button" class="choice-btn" data-i="' + i + '"><span>' + q.choices[i] + '</span><span class="ch-ico"></span></button>';
       }
-      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 4 · PROOF (RECALL FROM MEMORY)</span><span class="q-badge">Check ' + (qIdx + 1) + " of " + qs.length + " · No hints</span></div>";
+      var h = '<div class="q-meta"><span class="tag tag-' + activeStop.type + '">STAGE 4 · PROOF (RECALL FROM MEMORY)</span><span class="q-badge">Check ' + (qIdx + 1) + " of " + qs.length + " · No hints</span>' + streakBadgeHtml() + '</div>";
       if (q.img) h += '<img class="q-img" src="' + q.img + '" alt="Identify this Italian holiday tradition">';
       h += '<p class="q-prompt">' + q.q + "</p>";
       h += '<div class="choices">' + cHtml + "</div>";
@@ -685,7 +697,8 @@
             this.querySelector(".ch-ico").textContent = "✓";
             for (var k = 0; k < btns.length; k++) btns[k].disabled = true;
             fb.className = "feedback show ok";
-            fb.textContent = triedWrong ? "Got it!" : "Esatto! First-try recall ★";
+            fb.innerHTML = '<strong class="shout-inline">' + SHOUTS[shoutIdx % SHOUTS.length] + "</strong> " + (triedWrong ? "Got it! ★" : "First-try recall ★");
+            goodHit(this);
             document.getElementById("proofNextWrap").style.display = "block";
           } else {
             triedWrong = true;
@@ -693,6 +706,7 @@
             self.classList.add("wrong");
             setTimeout(function () { self.classList.remove("wrong"); }, 400);
             fb.className = "feedback show err";
+            missHit();
             fb.textContent = "Try again from memory!";
           }
         });
@@ -723,7 +737,8 @@
     selectedStopIdx = nextIdx !== -1 ? nextIdx : activeStop.num - 1;
 
     var h = '<div class="complete-box"><div class="complete-star" aria-hidden="true">' + (activeStop.type === "cap" ? "🌟" : "⭐") + "</div>";
-    h += "<h3>Point " + activeStop.num + " Complete: " + activeStop.title + "!</h3>";
+    h += '<div class="complete-shout">★ Stella accesa! · Slice ' + activeStop.num + ' lit up!</div>';
+    h += "<h3>Bravissimo! Point " + activeStop.num + " Complete: " + activeStop.title + "!</h3>";
     h += "<p>Proof Recall Score: <strong>" + lastProofScore + " / " + activeStop.proof.length + "</strong> · " + (allDone ? "All 6 Pandoro Star points are lit up!" : ("Point " + (activeStop.num + 1) + " (" + STOPS[nextIdx].title + ") is now unlocked!")) + "</p>";
     h += '<div class="complete-actions">';
     if (allDone) {
@@ -813,6 +828,74 @@
         renderFine();
       }
     });
+  }
+
+
+  /* GAME FEEL: streak + shoutouts (positive only) */
+  var streak = 0;
+  var SHOUTS = ["Bravissimo!", "Perfetto!", "Stella accesa!", "Esatto!", "Fantastico!", "Grandioso!"];
+  var shoutIdx = 0;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function streakBadgeHtml() {
+    return '<span class="streak-badge' + (streak >= 2 ? " hot" : "") + '" id="streakBadge" aria-live="polite">' + (streak >= 2 ? "🔥 " + streak + " in a row!" : "⭐ Streak: " + streak) + "</span>";
+  }
+  function updateStreakBadge() {
+    var b = document.getElementById("streakBadge");
+    if (!b) return;
+    b.outerHTML = streakBadgeHtml();
+    var nb = document.getElementById("streakBadge");
+    if (nb && !reduceMotion) { nb.classList.add("pop"); }
+  }
+  function shout(anchor, big) {
+    var word = SHOUTS[shoutIdx % SHOUTS.length];
+    shoutIdx++;
+    var el = document.createElement("div");
+    el.className = "shout" + (big ? " big" : "");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<span class="shout-star">★</span> ' + word;
+    var host = anchor || document.getElementById("stageContent");
+    if (!host) return;
+    host.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, big ? 2200 : 1500);
+  }
+  function burstAt(el) {
+    if (reduceMotion || !el) return;
+    var r = el.getBoundingClientRect();
+    var cvs = document.getElementById("confetti");
+    var ctx = cvs.getContext("2d");
+    cvs.width = window.innerWidth; cvs.height = window.innerHeight;
+    var colors = ["#d97706", "#f59e0b", "#c41e3a", "#9e1422", "#047857", "#fde68a", "#ffffff"];
+    var parts = [];
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < 26; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 5;
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 3 + Math.random() * 4, rot: Math.random() * 6, drot: (Math.random() - .5) * .3, col: colors[i % colors.length], star: i % 3 === 0 });
+    }
+    var frames = 0;
+    function star(c, R) { c.beginPath(); for (var k = 0; k < 10; k++) { var rr = k % 2 ? R * .45 : R; var an = -Math.PI / 2 + k * Math.PI / 5; c.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } c.closePath(); c.fill(); }
+    function tick() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.rot += p.drot;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.globalAlpha = Math.max(0, 1 - frames / 55);
+        if (p.star) star(ctx, p.r * 1.6); else ctx.fillRect(-p.r, -p.r * .5, p.r * 2, p.r);
+        ctx.restore();
+      }
+      frames++;
+      if (frames < 55) requestAnimationFrame(tick); else ctx.clearRect(0, 0, cvs.width, cvs.height);
+    }
+    requestAnimationFrame(tick);
+  }
+  function goodHit(btn, stageCard) {
+    streak++;
+    updateStreakBadge();
+    burstAt(btn);
+    shout(stageCard || document.getElementById("stageContent"), false);
+  }
+  function missHit() {
+    streak = 0;
+    updateStreakBadge();
   }
 
   /* CONFETTI */

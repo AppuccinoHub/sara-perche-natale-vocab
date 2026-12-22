@@ -16,7 +16,7 @@
       <div class="brand-badge" aria-hidden="true">★</div>
       <div class="brand-text">
         <h1>La Stella del Pandoro</h1>
-        <p>Natale &amp; Capodanno · Independent Unit · Tap Only</p>
+        <p>Natale &amp; Capodanno · Pandoro · Italy's star-shaped Christmas cake · Tap Only</p>
       </div>
     </div>
 
@@ -46,7 +46,7 @@
     <div class="hub-grid">
       <div class="panel">
         <div class="hub-header">
-          <h2>Tap Your Next Point on the Pandoro Star</h2>
+          <div><h2>Light up all 6 slices of the Pandoro Star!</h2><p class="hub-sub">Tap a cake tip or a stop card to start. Finish a point to light up its slice. ✨</p></div>
           <div class="legend">
             <span><i class="dot dot-nat"></i>4 Natale</span>
             <span><i class="dot dot-cap"></i>2 Capodanno</span>
@@ -54,30 +54,13 @@
         </div>
 
         <div class="star-stage" id="starStage">
-          <div class="star-svg-wrap">
-            <svg class="star-svg" viewBox="-160 -160 320 320" role="img" aria-label="Six-point golden Pandoro star">
-              <defs>
-                <radialGradient id="pandoroGrad" cx="50%" cy="46%" r="58%">
-                  <stop offset="0%" stop-color="#fff3bd"/>
-                  <stop offset="38%" stop-color="#f8c94a"/>
-                  <stop offset="82%" stop-color="#e0921a"/>
-                  <stop offset="100%" stop-color="#b56a08"/>
-                </radialGradient>
-                <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="rgba(245,190,70,.40)"/>
-                  <stop offset="70%" stop-color="rgba(240,170,50,.16)"/>
-                  <stop offset="100%" stop-color="rgba(255,150,40,0)"/>
-                </radialGradient>
-              </defs>
-              <circle cx="0" cy="0" r="148" fill="url(#haloGrad)"/>
-              <polygon
-                points="0,-130 34,-58 113,-65 67,0 113,65 34,58 0,130 -34,58 -113,65 -67,0 -113,-65 -34,-58"
-                fill="url(#pandoroGrad)" stroke="#9a5a06" stroke-width="3.5" stroke-linejoin="round"/>
-              <circle cx="0" cy="0" r="52" fill="rgba(255,250,230,.40)" stroke="rgba(122,66,4,.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <text x="0" y="-6" text-anchor="middle" fill="#2b1400" font-size="14" font-weight="900" letter-spacing="1">PANDORO</text>
-              <text x="0" y="13" text-anchor="middle" fill="#3d1c00" font-size="9.5" font-weight="800">4 NAT · 2 CAP</text>
-              <g id="starTips"></g>
-            </svg>
+          <div class="star-svg-wrap cake-wrap">
+            <div class="cake-box" id="cakeBox">
+              <img class="pandoro-cake" src="art/pandoro-cake.webp" alt="Pandoro: a golden, star-shaped Italian Christmas cake dusted with powdered sugar, seen from above" width="900" height="900">
+              <div class="cake-center" aria-hidden="true"><span class="cake-center-count" id="cakeCount">0/6</span><span class="cake-center-label">slices lit</span></div>
+              <div id="starTips"></div>
+            </div>
+            <div class="cake-pill" id="cakePill"><span aria-hidden="true">🍰</span> Pandoro · Italy's star-shaped Christmas cake</div>
           </div>
           <div id="hubCards"></div>
         </div>

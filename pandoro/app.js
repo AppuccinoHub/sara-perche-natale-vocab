@@ -336,7 +336,7 @@
 
   /* HUB */
   function renderHub() {
-    var TIPS = [[50.0, 9.8], [84.0, 26.8], [88.4, 74.0], [59.1, 90.2], [15.1, 66.6], [17.5, 28.0]];
+    var TIPS = [[50.0, 13.5], [81.6, 31.8], [81.6, 68.2], [50.0, 86.5], [18.4, 68.2], [18.4, 31.8]];
     var tipsHtml = "";
     var nextIdx = firstIncompleteIdx();
     for (var i = 0; i < STOPS.length; i++) {

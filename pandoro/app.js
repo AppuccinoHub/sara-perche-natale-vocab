@@ -8,7 +8,7 @@
       subtitle: "L'Albero di Natale più grande del mondo",
       shortBlurb: "Enormous 750-meter Christmas tree of lights on Monte Ingino in Umbria.",
       thumb: "art/foto-gubbio.webp", tip: [0, -130],
-      video: { url: "https://www.youtube.com/watch?v=-QWM4qtLqu4", label: "Guarda un breve video reale ↗" },
+      video: { url: "https://www.youtube.com/watch?v=i9ejkPtJtCs&t=557s", label: "Guarda un breve video reale ↗" },
       watch: [
         { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w1.mp3", it: "Benvenuti a Gubbio, in Umbria! Sul Monte Ingino splende l'Albero di Natale più grande del mondo.", en: "Welcome to Gubbio, in Umbria! On Monte Ingino shines the largest Christmas tree in the world." },
         { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w2.mp3", it: "Questo albero gigante è alto 750 metri ed è fatto di centinaia di luci colorate sulla montagna.", en: "This giant tree is 750 meters tall and made of hundreds of colorful lights on the mountainside." },

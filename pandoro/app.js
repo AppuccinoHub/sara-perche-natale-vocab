@@ -7,11 +7,12 @@
       title: "Gubbio",
       subtitle: "L'Albero di Natale più grande del mondo",
       shortBlurb: "Enormous 750-meter Christmas tree of lights on Monte Ingino in Umbria.",
-      thumb: "art/gubbio.webp", tip: [0, -130],
+      thumb: "art/foto-gubbio.webp", tip: [0, -130],
+      video: { url: "https://www.youtube.com/watch?v=-QWM4qtLqu4", label: "Guarda un breve video reale ↗" },
       watch: [
-        { img: "art/gubbio.webp", audio: "audio/gubbio_w1.mp3", it: "Benvenuti a Gubbio, in Umbria! Sul Monte Ingino splende l'Albero di Natale più grande del mondo.", en: "Welcome to Gubbio, in Umbria! On Monte Ingino shines the largest Christmas tree in the world." },
-        { img: "art/gubbio.webp", audio: "audio/gubbio_w2.mp3", it: "Questo albero gigante è alto 750 metri ed è fatto di centinaia di luci colorate sulla montagna.", en: "This giant tree is 750 meters tall and made of hundreds of colorful lights on the mountainside." },
-        { img: "art/gubbio.webp", audio: "audio/gubbio_w3.mp3", it: "Ogni anno il 7 dicembre tutta la città guarda le luci accendersi sotto il cielo d'inverno.", en: "Every year on December 7, the whole town watches the lights turn on under the winter sky." }
+        { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w1.mp3", it: "Benvenuti a Gubbio, in Umbria! Sul Monte Ingino splende l'Albero di Natale più grande del mondo.", en: "Welcome to Gubbio, in Umbria! On Monte Ingino shines the largest Christmas tree in the world." },
+        { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w2.mp3", it: "Questo albero gigante è alto 750 metri ed è fatto di centinaia di luci colorate sulla montagna.", en: "This giant tree is 750 meters tall and made of hundreds of colorful lights on the mountainside." },
+        { img: "art/foto-gubbio.webp", credit: "Foto: Wikimedia Commons · Adri08 · CC BY-SA 3.0", audio: "audio/gubbio_w3.mp3", it: "Ogni anno il 7 dicembre tutta la città guarda le luci accendersi sotto il cielo d'inverno.", en: "Every year on December 7, the whole town watches the lights turn on under the winter sky." }
       ],
       identify: [
         { q: "Where is the giant Christmas tree in Gubbio located?", audio: "audio/v_montagna.mp3", audioLabel: "la montagna", choices: ["On the slope of Monte Ingino (a mountain)", "Inside a shopping mall", "Floating on a boat in the sea"], correct: 0, explain: "Sì! The 750-meter tree of lights is built right across the slope of Monte Ingino." },
@@ -25,7 +26,7 @@
         { it: "il sette dicembre", en: "December 7", audio: "audio/v_sette_dic.mp3" }
       ],
       proof: [
-        { img: "art/gubbio.webp", q: "Which Italian town is famous for this giant mountainside tree of lights?", choices: ["Gubbio", "Napoli", "Roma"], correct: 0 },
+        { img: "art/foto-gubbio.webp", q: "Which Italian town is famous for this giant mountainside tree of lights?", choices: ["Gubbio", "Napoli", "Roma"], correct: 0 },
         { q: "In which Italian region is Gubbio located?", choices: ["Sicilia", "Umbria", "Alto Adige"], correct: 1 },
         { q: "What does «l'albero più grande del mondo» mean?", choices: ["The biggest tree in the world", "The coldest mountain in Italy", "The oldest bridge in Rome"], correct: 0 }
       ]
@@ -35,11 +36,12 @@
       title: "Mercatini di Natale",
       subtitle: "Casette di legno, cioccolata calda e regali",
       shortBlurb: "Alpine wooden holiday markets like Bolzano with handmade gifts & hot chocolate.",
-      thumb: "art/mercatini.webp", tip: [113, -65],
+      thumb: "art/foto-mercatini.webp", tip: [113, -65],
+      video: { url: "https://www.youtube.com/watch?v=KY-Fkm0mGzc", label: "Guarda un breve video reale ↗" },
       watch: [
-        { img: "art/mercatini.webp", audio: "audio/merc_w1.mp3", it: "Nel nord Italia, come a Bolzano in Alto Adige, le piazze diventano magici mercatini di Natale.", en: "In northern Italy, like in Bolzano in Alto Adige, the piazzas become magical Christmas markets." },
-        { img: "art/mercatini.webp", audio: "audio/merc_w2.mp3", it: "Ci sono tante casette di legno decorate con luci calde e regali fatti a mano.", en: "There are lots of wooden stalls decorated with warm lights and handmade gifts." },
-        { img: "art/mercatini.webp", audio: "audio/merc_w3.mp3", it: "Le persone passeggiano nella piazza, bevono la cioccolata calda e mangiano i biscotti d'inverno.", en: "People stroll through the piazza, drink hot chocolate, and eat winter cookies." }
+        { img: "art/foto-mercatini.webp", credit: "Foto: Wikimedia Commons · Nonunabanana · CC0", audio: "audio/merc_w1.mp3", it: "Nel nord Italia, come a Bolzano in Alto Adige, le piazze diventano magici mercatini di Natale.", en: "In northern Italy, like in Bolzano in Alto Adige, the piazzas become magical Christmas markets." },
+        { img: "art/foto-mercatini.webp", credit: "Foto: Wikimedia Commons · Nonunabanana · CC0", audio: "audio/merc_w2.mp3", it: "Ci sono tante casette di legno decorate con luci calde e regali fatti a mano.", en: "There are lots of wooden stalls decorated with warm lights and handmade gifts." },
+        { img: "art/foto-mercatini.webp", credit: "Foto: Wikimedia Commons · Nonunabanana · CC0", audio: "audio/merc_w3.mp3", it: "Le persone passeggiano nella piazza, bevono la cioccolata calda e mangiano i biscotti d'inverno.", en: "People stroll through the piazza, drink hot chocolate, and eat winter cookies." }
       ],
       identify: [
         { q: "Which northern Italian city is famous for its alpine mercatino di Natale?", audio: "audio/v_mercatino.mp3", audioLabel: "il mercatino di Natale", choices: ["Bolzano (Alto Adige)", "Napoli", "Palermo"], correct: 0, explain: "Esatto! Bolzano in Alto Adige hosts one of Italy's most famous alpine Christmas markets." },
@@ -53,7 +55,7 @@
         { it: "i regali fatti a mano", en: "handmade gifts", audio: "audio/v_regali.mp3" }
       ],
       proof: [
-        { img: "art/mercatini.webp", q: "Which Italian holiday tradition is shown in this alpine piazza?", choices: ["I mercatini di Natale", "La tombola", "Il tuffo nel Tevere"], correct: 0 },
+        { img: "art/foto-mercatini.webp", q: "Which Italian holiday tradition is shown in this alpine piazza?", choices: ["I mercatini di Natale", "La tombola", "Il tuffo nel Tevere"], correct: 0 },
         { q: "What does «fatti a mano» mean when shopping at the wooden stalls?", choices: ["Made of snow", "Handmade", "Very cold"], correct: 1 },
         { q: "Which Italian phrase means «the wooden stalls»?", choices: ["Le casette di legno", "Gli struffoli", "Le lenticchie"], correct: 0 }
       ]
@@ -63,11 +65,12 @@
       title: "Luci d'Artista",
       subtitle: "Le luci di Natale in piazza",
       shortBlurb: "Towns like Salerno glowing with giant light sculptures, tunnels & piazzas.",
-      thumb: "art/luci.webp", tip: [113, 65],
+      thumb: "art/foto-luci.webp", tip: [113, 65],
+      video: { url: "https://www.youtube.com/watch?v=7f1pRihC7aI", label: "Guarda un breve video reale ↗" },
       watch: [
-        { img: "art/luci.webp", audio: "audio/luci_w1.mp3", it: "A Salerno, vicino al mare, l'inverno brilla con il festival chiamato Luci d'Artista.", en: "In Salerno, near the sea, winter shines with the festival called Luci d'Artista." },
-        { img: "art/luci.webp", audio: "audio/luci_w2.mp3", it: "Le strade e le piazze si riempiono di tunnel luminosi, stelle giganti e sculture di luce.", en: "The streets and piazzas fill with glowing tunnels, giant stars, and sculptures of light." },
-        { img: "art/luci.webp", audio: "audio/luci_w3.mp3", it: "Le famiglie e gli amici fanno una passeggiata la sera per vedere l'arte luminosa all'aperto.", en: "Families and friends take an evening stroll to see the glowing outdoor art." }
+        { img: "art/foto-luci.webp", credit: "Foto: Wikimedia Commons · Roquejaw · CC BY-SA 3.0", audio: "audio/luci_w1.mp3", it: "A Salerno, vicino al mare, l'inverno brilla con il festival chiamato Luci d'Artista.", en: "In Salerno, near the sea, winter shines with the festival called Luci d'Artista." },
+        { img: "art/foto-luci2.webp", credit: "Foto: Wikimedia Commons · Archenzo · CC BY-SA 3.0", audio: "audio/luci_w2.mp3", it: "Le strade e le piazze si riempiono di tunnel luminosi, stelle giganti e sculture di luce.", en: "The streets and piazzas fill with glowing tunnels, giant stars, and sculptures of light." },
+        { img: "art/foto-luci.webp", credit: "Foto: Wikimedia Commons · Roquejaw · CC BY-SA 3.0", audio: "audio/luci_w3.mp3", it: "Le famiglie e gli amici fanno una passeggiata la sera per vedere l'arte luminosa all'aperto.", en: "Families and friends take an evening stroll to see the glowing outdoor art." }
       ],
       identify: [
         { q: "Which coastal Italian city is famous for the Luci d'Artista winter light festival?", audio: "audio/v_luci_art.mp3", audioLabel: "le luci d'artista", choices: ["Salerno", "Gubbio", "Bolzano"], correct: 0, explain: "Esatto! Salerno lights up every winter with giant open-air light sculptures." },
@@ -81,7 +84,7 @@
         { it: "le stelle luminose", en: "the glowing stars", audio: "audio/v_stelle.mp3" }
       ],
       proof: [
-        { img: "art/luci.webp", q: "Which Italian festival transforms Salerno's streets with giant glowing art?", choices: ["Luci d'Artista", "Il tuffo nel Tevere", "I mercatini di Bolzano"], correct: 0 },
+        { img: "art/foto-luci.webp", q: "Which Italian festival transforms Salerno's streets with giant glowing art?", choices: ["Luci d'Artista", "Il tuffo nel Tevere", "I mercatini di Bolzano"], correct: 0 },
         { q: "Where do people experience Luci d'Artista?", choices: ["Inside a movie theater", "Outdoors in the streets and piazzas (all'aperto)", "On top of Monte Ingino"], correct: 1 },
         { q: "Which Italian word means «the town square»?", choices: ["La piazza", "La finestra", "La montagna"], correct: 0 }
       ]
@@ -91,11 +94,12 @@
       title: "Napoli",
       subtitle: "Gli struffoli e la tombola",
       shortBlurb: "Honey-glazed fried dough balls (struffoli) and family holiday bingo (tombola).",
-      thumb: "art/napoli.webp", tip: [0, 130],
+      thumb: "art/foto-struffoli.webp", tip: [0, 130],
+      video: { url: "https://www.youtube.com/watch?v=vi5jbG45aEo", label: "Guarda un breve video reale ↗" },
       watch: [
-        { img: "art/napoli.webp", audio: "audio/nap_w1.mp3", it: "A Natale a Napoli le famiglie si riuniscono intorno alla tavola piena di dolci e giochi.", en: "At Christmas in Naples, families gather around a table full of sweets and games." },
-        { img: "art/napoli.webp", audio: "audio/nap_w2.mp3", it: "Il dolce tipico sono gli struffoli: piccole palline fritte coperte di miele dolce e zuccherini colorati.", en: "The signature sweet is struffoli: little fried dough balls covered in sweet honey and colorful sprinkles." },
-        { img: "art/napoli.webp", audio: "audio/nap_w3.mp3", it: "Dopo cena tutti giocano a tombola, il famoso bingo italiano con i numeri da 1 a 90.", en: "After dinner everyone plays tombola, the famous Italian bingo game with numbers from 1 to 90." }
+        { img: "art/foto-gregorio.webp", credit: "Foto: Wikimedia Commons · Photo2023 · CC BY 4.0", audio: "audio/nap_w1.mp3", it: "A Natale a Napoli le famiglie si riuniscono intorno alla tavola piena di dolci e giochi.", en: "At Christmas in Naples, families gather around a table full of sweets and games." },
+        { img: "art/foto-struffoli.webp", credit: "Foto: Wikimedia Commons · Enzo Rippa · CC BY-SA 4.0", audio: "audio/nap_w2.mp3", it: "Il dolce tipico sono gli struffoli: piccole palline fritte coperte di miele dolce e zuccherini colorati.", en: "The signature sweet is struffoli: little fried dough balls covered in sweet honey and colorful sprinkles." },
+        { img: "art/foto-tombola.webp", credit: "Foto: Wikimedia Commons · Square87 · CC BY-SA 3.0", audio: "audio/nap_w3.mp3", it: "Dopo cena tutti giocano a tombola, il famoso bingo italiano con i numeri da 1 a 90.", en: "After dinner everyone plays tombola, the famous Italian bingo game with numbers from 1 to 90." }
       ],
       identify: [
         { q: "What are gli struffoli coated with?", audio: "audio/v_struffoli.mp3", audioLabel: "gli struffoli", choices: ["Sweet honey (miele) and colorful sprinkles", "Tomato sauce and basil", "Hot chocolate only"], correct: 0, explain: "Sì! Gli struffoli are stacked into a golden pyramid glazed with sweet honey and sprinkles." },
@@ -109,7 +113,7 @@
         { it: "la famiglia", en: "the family", audio: "audio/v_famiglia.mp3" }
       ],
       proof: [
-        { img: "art/napoli.webp", q: "Name the two classic Neapolitan holiday traditions shown here:", choices: ["Gli struffoli e la tombola", "Le lenticchie e il cotechino", "Le casette di legno e i biscotti"], correct: 0 },
+        { img: "art/foto-struffoli.webp", q: "Name the two classic Neapolitan holiday traditions shown here:", choices: ["Gli struffoli e la tombola", "Le lenticchie e il cotechino", "Le casette di legno e i biscotti"], correct: 0 },
         { q: "What numbers are used in la tombola?", choices: ["1 to 20", "1 to 90 (da uno a novanta)", "1 to 500"], correct: 1 },
         { q: "Which Italian word means «honey»?", choices: ["Il miele", "Il ponte", "Il regalo"], correct: 0 }
       ]
@@ -119,11 +123,12 @@
       title: "Capodanno: Fortuna",
       subtitle: "L'intimo rosso e le lenticchie",
       shortBlurb: "Wearing red for luck & eating lentils with cotechino at midnight for wealth.",
-      thumb: "../v3/art/i/capo-lenticchie.webp", tip: [-113, 65],
+      thumb: "art/foto-lenticchie.webp", tip: [-113, 65],
+      video: { url: "https://www.corriere.it/tecnologia/cards/tradizioni-capodanno-lenticchie-vischio/perche-mangiamo-le-lenticchie-e-il-cotechino_principale.shtml", label: "Leggi di più: tradizioni di Capodanno (Corriere.it) ↗" },
       watch: [
-        { img: "../v3/art/i/capo-rosso.webp", audio: "audio/cap1_w1.mp3", it: "A Capodanno in tutta Italia la gente segue tradizioni divertenti per avere buona fortuna nel nuovo anno.", en: "On New Year's Eve across Italy, people follow fun traditions to have good luck in the new year." },
-        { img: "../v3/art/i/capo-rosso.webp", audio: "audio/cap1_w2.mp3", it: "Prima di mezzanotte molti indossano l'intimo rosso come simbolo di fortuna, energia e amore.", en: "Before midnight many people wear red underwear/undershirts as a symbol of luck, energy, and love." },
-        { img: "../v3/art/i/capo-lenticchie.webp", audio: "audio/cap1_w3.mp3", it: "A mezzanotte si mangiano le lenticchie con il cotechino: le lenticchie sembrano piccole monete e portano soldi e fortuna!", en: "At midnight people eat lentils with cotechino: lentils look like little coins and bring money and luck!" }
+        { img: "../v3/art/i/capo-rosso.webp", credit: "Illustrazione approvata · Sue's approved school-safe art", audio: "audio/cap1_w1.mp3", it: "A Capodanno in tutta Italia la gente segue tradizioni divertenti per avere buona fortuna nel nuovo anno.", en: "On New Year's Eve across Italy, people follow fun traditions to have good luck in the new year." },
+        { img: "../v3/art/i/capo-rosso.webp", credit: "Illustrazione approvata · Sue's approved school-safe art", audio: "audio/cap1_w2.mp3", it: "Prima di mezzanotte molti indossano l'intimo rosso come simbolo di fortuna, energia e amore.", en: "Before midnight many people wear red underwear/undershirts as a symbol of luck, energy, and love." },
+        { img: "art/foto-lenticchie.webp", credit: "Foto: Wikimedia Commons · J.P.Lon · CC BY-SA 3.0", audio: "audio/cap1_w3.mp3", it: "A mezzanotte si mangiano le lenticchie con il cotechino: le lenticchie sembrano piccole monete e portano soldi e fortuna!", en: "At midnight people eat lentils with cotechino: lentils look like little coins and bring money and luck!" }
       ],
       identify: [
         { q: "Why do Italians eat le lenticchie (lentils) at midnight on Capodanno?", audio: "audio/v_lenticchie.mp3", audioLabel: "le lenticchie", choices: ["They look like little coins (monete) and bring money & luck", "They keep away winter snow", "They taste like sweet pandoro"], correct: 0, explain: "Esatto! Round flat lentils look like tiny coins, symbolizing prosperity in the new year." },
@@ -137,7 +142,7 @@
         { it: "la buona fortuna", en: "good luck", audio: "audio/v_fortuna.mp3" }
       ],
       proof: [
-        { img: "../v3/art/i/capo-lenticchie.webp", q: "What do le lenticchie symbolize at midnight on Capodanno?", choices: ["Coins (monete), money & luck", "Falling winter snow", "A mountainside tree"], correct: 0 },
+        { img: "art/foto-lenticchie.webp", q: "What do le lenticchie symbolize at midnight on Capodanno?", choices: ["Coins (monete), money & luck", "Falling winter snow", "A mountainside tree"], correct: 0 },
         { img: "../v3/art/i/capo-rosso.webp", q: "What is the Italian phrase for wearing red for New Year's luck?", choices: ["Le luci d'artista", "L'intimo rosso", "La tombola"], correct: 1 },
         { q: "When do Italians eat le lenticchie con il cotechino?", choices: ["At midnight on New Year's Eve (a mezzanotte)", "On December 7", "On Christmas morning"], correct: 0 }
       ]
@@ -147,11 +152,12 @@
       title: "Capodanno: Roma e Sud",
       subtitle: "Il tuffo nel Tevere e cose vecchie dalla finestra",
       shortBlurb: "Rome's New Year's Day Tiber dive (since 1946) & tossing old things out for a fresh start.",
-      thumb: "../v3/art/i/capo-tevere.webp", tip: [-113, -65],
+      thumb: "art/foto-tevere.webp", tip: [-113, -65],
+      video: { url: "https://www.youtube.com/watch?v=KbcaNVJWtjM", label: "Guarda un breve video reale ↗" },
       watch: [
-        { img: "../v3/art/i/capo-tevere.webp", audio: "audio/cap2_w1.mp3", it: "Il primo gennaio a Roma, dal 1946, i tuffatori coraggiosi fanno il tuffo nel fiume Tevere!", en: "On January 1 in Rome, since 1946, brave divers take the plunge into the Tiber River!" },
-        { img: "../v3/art/i/capo-tevere.webp", audio: "audio/cap2_w2.mp3", it: "Si lanciano dal Ponte Cavour nell'acqua gelida mentre centinaia di persone applaudono dal ponte.", en: "They leap from Ponte Cavour into the freezing water while hundreds of people cheer from the bridge." },
-        { img: "../v3/art/i/capo-finestra.webp", audio: "audio/cap2_w3.mp3", it: "Nel Sud Italia, un'antica tradizione simbolica era buttare cose vecchie dalla finestra per fare spazio al nuovo anno!", en: "In Southern Italy, an old symbolic tradition was tossing old things out the window to make room for the new year!" }
+        { img: "art/foto-tevere.webp", credit: "Foto: Wikimedia Commons · Fabrizio Bonifazi · CC BY-SA 4.0", audio: "audio/cap2_w1.mp3", it: "Il primo gennaio a Roma, dal 1946, i tuffatori coraggiosi fanno il tuffo nel fiume Tevere!", en: "On January 1 in Rome, since 1946, brave divers take the plunge into the Tiber River!" },
+        { img: "art/foto-tevere.webp", credit: "Foto: Wikimedia Commons · Fabrizio Bonifazi · CC BY-SA 4.0", audio: "audio/cap2_w2.mp3", it: "Si lanciano dal Ponte Cavour nell'acqua gelida mentre centinaia di persone applaudono dal ponte.", en: "They leap from Ponte Cavour into the freezing water while hundreds of people cheer from the bridge." },
+        { img: "art/foto-finestra.webp", credit: "Foto: Wikimedia Commons · Irene Grassi from Italy · CC BY-SA 2.0", audio: "audio/cap2_w3.mp3", it: "Nel Sud Italia, un'antica tradizione simbolica era buttare cose vecchie dalla finestra per fare spazio al nuovo anno!", en: "In Southern Italy, an old symbolic tradition was tossing old things out the window to make room for the new year!" }
       ],
       identify: [
         { q: "From which famous bridge in Rome do divers jump during il tuffo nel Tevere?", audio: "audio/v_ponte.mp3", audioLabel: "il ponte", choices: ["Ponte Cavour", "Ponte di Rialto", "Monte Ingino"], correct: 0, explain: "Esatto! Divers leap off Ponte Cavour into the icy Tiber River every January 1." },
@@ -165,8 +171,8 @@
         { it: "le cose vecchie", en: "old things", audio: "audio/v_cose_vecchie.mp3" }
       ],
       proof: [
-        { img: "../v3/art/i/capo-tevere.webp", q: "In which Italian city does this famous January 1 river dive take place?", choices: ["Roma", "Salerno", "Gubbio"], correct: 0 },
-        { img: "../v3/art/i/capo-finestra.webp", q: "Which Italian phrase describes this old Southern Italian New Year's tradition?", choices: ["Mangiare gli struffoli", "Buttare cose vecchie dalla finestra", "Accendere l'albero gigante"], correct: 1 },
+        { img: "art/foto-tevere.webp", q: "In which Italian city does this famous January 1 river dive take place?", choices: ["Roma", "Salerno", "Gubbio"], correct: 0 },
+        { img: "art/foto-finestra.webp", q: "Which Italian phrase describes this old Southern Italian New Year's tradition?", choices: ["Mangiare gli struffoli", "Buttare cose vecchie dalla finestra", "Accendere l'albero gigante"], correct: 1 },
         { q: "What date does il tuffo nel Tevere happen every year?", choices: ["January 1 (il primo gennaio)", "December 7", "December 24"], correct: 0 }
       ]
     }
@@ -336,15 +342,15 @@
       var done = isDone(i);
       var unlocked = isUnlocked(i);
       var selected = i === selectedStopIdx;
-      var fill = done ? (st.type === "cap" ? "#ff5eb8" : "#ffe082") : (unlocked ? (st.type === "cap" ? "#d92a89" : "#f5a623") : "#322647");
-      var stroke = selected ? "#ffffff" : (done ? "#ffffff" : "rgba(255,255,255,.55)");
+      var fill = done ? (st.type === "cap" ? "#7f1d3a" : "#b91c1c") : (unlocked ? (st.type === "cap" ? "#9f1239" : "#dc2626") : "#f3e9d8");
+      var stroke = selected ? "#7c3a06" : (done ? "#f5b93a" : (unlocked ? "#fff8e6" : "#a8916f"));
       var cx = st.tip[0], cy = st.tip[1];
       tipsHtml += '<g class="star-tip-btn" data-idx="' + i + '" role="button" tabindex="0" aria-label="Stop ' + st.num + ": " + st.title + '">';
       if (selected) {
-        tipsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="' + (st.type === "cap" ? "#ff7ec6" : "#ffe082") + '" stroke-width="2.5" opacity=".75"/>';
+        tipsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="' + (st.type === "cap" ? "#7f1d3a" : "#b91c1c") + '" stroke-width="2.5" opacity=".75"/>';
       }
       tipsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="11.5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4"/>';
-      tipsHtml += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" fill="' + (done || unlocked ? "#190c22" : "#a89cc0") + '" font-size="10" font-weight="900">' + (done ? "✓" : st.num) + "</text></g>";
+      tipsHtml += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" fill="' + (done || unlocked ? "#ffffff" : "#4a3933") + '" font-size="10" font-weight="900">' + (done ? "✓" : st.num) + "</text></g>";
     }
     var tipsEl = document.getElementById("starTips");
     tipsEl.innerHTML = tipsHtml;
@@ -395,7 +401,7 @@
     pHtml += "</div>";
     pHtml += '<h3 class="preview-title">' + cur.title + "</h3>";
     pHtml += '<p class="preview-sub">' + cur.subtitle + "</p>";
-    pHtml += '<div class="preview-img-wrap"><img src="' + cur.thumb + '" alt="' + cur.title + '"><span class="preview-img-badge">🎬 30s Italian Visual Story + Recall</span></div>';
+    pHtml += '<div class="preview-img-wrap"><img src="' + cur.thumb + '" alt="' + cur.title + '"><span class="preview-img-badge">📷 Foto reali · Real photos + Recall</span></div>';
     pHtml += '<div class="pacing-strip"><div class="pace-box"><strong>1. Watch</strong><span>30s story</span></div><div class="pace-box"><strong>2. Identify</strong><span>3 tap Qs</span></div><div class="pace-box"><strong>3. Match</strong><span>4 vocab pairs</span></div><div class="pace-box"><strong>4. Proof</strong><span>Recall check</span></div></div>';
     if (curUnl) {
       pHtml += '<button type="button" class="cta-btn cta-' + cur.type + '" id="launchStopBtn">' + (curDone ? "Replay Point " : "Start Point ") + cur.num + ": " + cur.title + " →</button>";
@@ -459,11 +465,14 @@
       var h = '<div class="watch-grid"><div>';
       h += '<div class="cinema-frame ' + (playNow ? "playing" : "") + '" id="cinemaFrame"><img src="' + f.img + '" alt="' + activeStop.title + '"><span class="frame-counter">Scene ' + (fIdx + 1) + " / " + frames.length + "</span></div>";
       h += '<div class="watch-progress"><div class="watch-progress-bar ' + activeStop.type + '" style="width:' + pct + '%"></div></div>';
-      h += '<div class="frame-dots">' + dots + "</div></div><div>";
+      h += '<div class="frame-dots">' + dots + "</div>";
+      if (f.credit) h += '<div class="photo-credit">' + f.credit + "</div>";
+      h += '</div><div>';
       h += '<span class="tag tag-' + activeStop.type + '" style="margin-bottom:10px">STAGE 1 · WATCH &amp; LISTEN</span>';
       h += '<p class="caption-it">' + f.it + "</p>";
       h += '<p class="caption-en">' + f.en + "</p>";
       h += '<div class="watch-controls"><button type="button" class="audio-btn ' + activeStop.type + '" id="watchPlayAudio">🔊 Ascolta in italiano</button><button type="button" class="cta-sec" id="watchAutoBtn">▶ Play Full Story</button></div>';
+      if (activeStop.video) h += '<div class="video-link-row"><a class="video-link" href="' + activeStop.video.url + '" target="_blank" rel="noopener noreferrer">🎬 ' + activeStop.video.label + '</a><span class="video-note">Optional · Facoltativo</span></div>';
       h += '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">';
       if (fIdx > 0) h += '<button type="button" class="cta-sec" id="watchPrev">← Back</button>';
       if (fIdx < frames.length - 1) {
@@ -812,7 +821,7 @@
     var ctx = cvs.getContext("2d");
     cvs.width = window.innerWidth;
     cvs.height = window.innerHeight;
-    var colors = ["#ffd66b", "#f7b93c", "#ff70c0", "#e93d9d", "#35d49a", "#ffffff"];
+    var colors = ["#d97706", "#f59e0b", "#b91c1c", "#7f1d3a", "#047857", "#fde68a"];
     var parts = [];
     for (var i = 0; i < 85; i++) {
       parts.push({

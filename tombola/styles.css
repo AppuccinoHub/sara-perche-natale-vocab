@@ -257,3 +257,9 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 10px;position:relative}
   .letters button{min-height:27px}
   .fine-actions button{min-height:42px;padding:6px 22px}
 }
+
+@media (max-width: 760px){
+  .cell .stamp{bottom:2.3em}
+  .cell .stamp b{font-size:1.35rem;-webkit-text-stroke-width:1.5px}
+  .cell .lbl{font-size:.58rem}
+}
